@@ -6,14 +6,22 @@ const title = "Google Ads para advogados: da intenção de busca ao contrato | S
 const description =
   "O que priorizar em campanhas de pesquisa para atrair oportunidades qualificadas para o seu escritório.";
 
+const publishedAt = "2026-08-18T18:08:48-03:00";
+const updatedAt = "2026-08-20T15:22:38-03:00";
+
 export const metadata: Metadata = {
   title,
   description,
+  authors: [{ name: "Scale Company" }],
   alternates: { canonical: "/conteudos/google-ads-para-advogados" },
   openGraph: {
     title,
     description,
     url: "/conteudos/google-ads-para-advogados",
+    type: "article",
+    publishedTime: publishedAt,
+    modifiedTime: updatedAt,
+    authors: ["Scale Company"],
     images: [siteOgImage],
   },
 };
@@ -22,6 +30,9 @@ export default function GoogleAdsForLawyersArticle() {
   return (
     <ArticleTemplate
       number="03"
+      path="/conteudos/google-ads-para-advogados"
+      publishedAt={publishedAt}
+      updatedAt={updatedAt}
       category="Tráfego pago"
       title="Google Ads para advogados: da intenção de busca ao contrato."
       description="O que priorizar em campanhas de pesquisa para atrair oportunidades com contexto e potencial real de contratação."

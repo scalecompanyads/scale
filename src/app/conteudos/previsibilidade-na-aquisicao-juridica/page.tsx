@@ -9,20 +9,34 @@ import {
   CheckCircleIcon,
   ClockIcon,
 } from "@/components/icons";
+import ArticleByline from "@/components/ArticleByline";
+import JsonLd from "@/components/JsonLd";
+import { articleSchema, breadcrumbSchema, schemaGraph } from "@/lib/schema";
 import { siteOgImage } from "@/lib/site-og";
 
 const title = "Como construir previsibilidade na aquisição do seu escritório | Scale Company";
 const description =
   "Um guia prático para transformar aquisição jurídica em uma rotina de canais, atendimento e acompanhamento.";
 
+const path = "/conteudos/previsibilidade-na-aquisicao-juridica";
+const headline = "Como construir previsibilidade na aquisição do seu escritório.";
+const cover = "/images/article-predictability/cover.png";
+const publishedAt = "2026-08-18T18:08:48-03:00";
+const updatedAt = "2026-08-22T15:55:48-03:00";
+
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/conteudos/previsibilidade-na-aquisicao-juridica" },
+  authors: [{ name: "Scale Company" }],
+  alternates: { canonical: path },
   openGraph: {
     title,
     description,
-    url: "/conteudos/previsibilidade-na-aquisicao-juridica",
+    url: path,
+    type: "article",
+    publishedTime: publishedAt,
+    modifiedTime: updatedAt,
+    authors: ["Scale Company"],
     images: [siteOgImage],
   },
 };
@@ -37,6 +51,24 @@ const ARTICLE_SECTIONS = [
 export default function PredictableAcquisitionArticle() {
   return (
     <main className="flex-1 bg-white">
+      <JsonLd
+        schema={schemaGraph(
+          articleSchema({
+            path,
+            headline,
+            description,
+            image: cover,
+            section: "Aquisição jurídica",
+            publishedAt,
+            updatedAt,
+          }),
+          breadcrumbSchema([
+            { name: "Início", path: "/" },
+            { name: "Notícias", path: "/noticias" },
+            { name: headline, path },
+          ]),
+        )}
+      />
       <Header />
 
       <article>
@@ -66,6 +98,7 @@ export default function PredictableAcquisitionArticle() {
                 Os fundamentos para transformar procura em uma operação com
                 processo, acompanhamento e critério de decisão.
               </p>
+              <ArticleByline publishedAt={publishedAt} updatedAt={updatedAt} />
             </div>
           </div>
         </header>

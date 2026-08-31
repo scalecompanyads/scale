@@ -6,14 +6,22 @@ const title = "Landing pages jurídicas que conduzem a conversa certa | Scale Co
 const description =
   "Como criar uma landing page jurídica com mensagem, autoridade e um caminho simples até o atendimento.";
 
+const publishedAt = "2026-08-18T18:08:48-03:00";
+const updatedAt = "2026-08-20T15:22:38-03:00";
+
 export const metadata: Metadata = {
   title,
   description,
+  authors: [{ name: "Scale Company" }],
   alternates: { canonical: "/conteudos/landing-pages-juridicas" },
   openGraph: {
     title,
     description,
     url: "/conteudos/landing-pages-juridicas",
+    type: "article",
+    publishedTime: publishedAt,
+    modifiedTime: updatedAt,
+    authors: ["Scale Company"],
     images: [siteOgImage],
   },
 };
@@ -22,6 +30,9 @@ export default function LegalLandingPagesArticle() {
   return (
     <ArticleTemplate
       number="04"
+      path="/conteudos/landing-pages-juridicas"
+      publishedAt={publishedAt}
+      updatedAt={updatedAt}
       category="Conversão"
       title="Landing pages jurídicas que conduzem a conversa certa."
       description="Uma página eficiente equilibra mensagem, autoridade e um caminho simples até o atendimento."

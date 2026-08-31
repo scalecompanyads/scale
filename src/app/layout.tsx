@@ -5,7 +5,9 @@ import { siteOgImage } from "@/lib/site-og";
 import { ContactFormProvider } from "@/contexts/ContactFormContext";
 import ContactFormModal from "@/components/ContactFormModal";
 import GoogleTagManager from "@/components/GoogleTagManager";
+import JsonLd from "@/components/JsonLd";
 import MicrosoftClarity from "@/components/MicrosoftClarity";
+import { organizationSchema, schemaGraph, websiteSchema } from "@/lib/schema";
 import "./globals.css";
 
 const inter = Inter({
@@ -77,6 +79,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MicrosoftClarity />
       </head>
       <body className="min-h-full flex flex-col bg-black">
+        {/* Identidade da empresa declarada uma única vez para todo o site: é o
+            que permite às páginas referenciarem a organização por @id. */}
+        <JsonLd schema={schemaGraph(organizationSchema(), websiteSchema())} />
         <GoogleTagManager />
         <ContactFormProvider>
           {children}

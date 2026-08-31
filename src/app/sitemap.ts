@@ -6,6 +6,13 @@ type Entry = {
   path: string;
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
   priority: number;
+  /**
+   * Data real da última alteração de conteúdo (ISO 8601). Quando ausente, cai na
+   * data do build. Preenchemos onde a data é conhecida porque um `lastmod` que
+   * muda a cada deploy, mesmo sem o conteúdo mudar, faz o Google descartar o
+   * campo — e aí ele deixa de ajudar exatamente onde importa.
+   */
+  lastModified?: string;
 };
 
 const ROUTES: Entry[] = [
@@ -22,13 +29,25 @@ const ROUTES: Entry[] = [
     path: "/conteudos/aquisicao-juridica-operacao-continua",
     changeFrequency: "monthly",
     priority: 0.6,
+    lastModified: "2026-08-22T15:55:48-03:00",
   },
-  { path: "/conteudos/google-ads-para-advogados", changeFrequency: "monthly", priority: 0.6 },
-  { path: "/conteudos/landing-pages-juridicas", changeFrequency: "monthly", priority: 0.6 },
+  {
+    path: "/conteudos/google-ads-para-advogados",
+    changeFrequency: "monthly",
+    priority: 0.6,
+    lastModified: "2026-08-20T15:22:38-03:00",
+  },
+  {
+    path: "/conteudos/landing-pages-juridicas",
+    changeFrequency: "monthly",
+    priority: 0.6,
+    lastModified: "2026-08-20T15:22:38-03:00",
+  },
   {
     path: "/conteudos/previsibilidade-na-aquisicao-juridica",
     changeFrequency: "monthly",
     priority: 0.6,
+    lastModified: "2026-08-22T15:55:48-03:00",
   },
   { path: "/scale-advogados", changeFrequency: "monthly", priority: 0.5 },
   { path: "/politica-de-privacidade", changeFrequency: "yearly", priority: 0.3 },
@@ -36,11 +55,11 @@ const ROUTES: Entry[] = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  const buildDate = new Date();
 
-  return ROUTES.map(({ path, changeFrequency, priority }) => ({
+  return ROUTES.map(({ path, changeFrequency, priority, lastModified }) => ({
     url: `${BASE_URL}${path}`,
-    lastModified,
+    lastModified: lastModified ? new Date(lastModified) : buildDate,
     changeFrequency,
     priority,
   }));

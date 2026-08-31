@@ -10,20 +10,34 @@ import {
   ClockIcon,
   MapPinIcon,
 } from "@/components/icons";
+import ArticleByline from "@/components/ArticleByline";
+import JsonLd from "@/components/JsonLd";
+import { articleSchema, breadcrumbSchema, schemaGraph } from "@/lib/schema";
 import { siteOgImage } from "@/lib/site-og";
 
 const title = "A aquisição jurídica não pode depender apenas de indicação | Scale Company";
 const description =
   "Entenda como estruturar uma operação contínua de aquisição para o seu escritório, com canal, processo e acompanhamento.";
 
+const path = "/conteudos/aquisicao-juridica-operacao-continua";
+const headline = "A aquisição jurídica não pode depender apenas de indicação.";
+const cover = "/images/article-acquisition-cover.png";
+const publishedAt = "2026-08-18T18:08:48-03:00";
+const updatedAt = "2026-08-22T15:55:48-03:00";
+
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/conteudos/aquisicao-juridica-operacao-continua" },
+  authors: [{ name: "Scale Company" }],
+  alternates: { canonical: path },
   openGraph: {
     title,
     description,
-    url: "/conteudos/aquisicao-juridica-operacao-continua",
+    url: path,
+    type: "article",
+    publishedTime: publishedAt,
+    modifiedTime: updatedAt,
+    authors: ["Scale Company"],
     images: [siteOgImage],
   },
 };
@@ -38,6 +52,24 @@ const ARTICLE_SECTIONS = [
 export default function LegalAcquisitionArticle() {
   return (
     <main className="flex-1 bg-white">
+      <JsonLd
+        schema={schemaGraph(
+          articleSchema({
+            path,
+            headline,
+            description,
+            image: cover,
+            section: "Estratégia",
+            publishedAt,
+            updatedAt,
+          }),
+          breadcrumbSchema([
+            { name: "Início", path: "/" },
+            { name: "Notícias", path: "/noticias" },
+            { name: headline, path },
+          ]),
+        )}
+      />
       <Header />
 
       <article>
@@ -67,6 +99,7 @@ export default function LegalAcquisitionArticle() {
                 O que muda quando o escritório passa a tratar aquisição como
                 uma operação contínua, com canal, processo e acompanhamento.
               </p>
+              <ArticleByline publishedAt={publishedAt} updatedAt={updatedAt} />
             </div>
           </div>
         </header>

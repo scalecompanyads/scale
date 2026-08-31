@@ -8,7 +8,10 @@ import {
   CheckCircleIcon,
   ClockIcon,
 } from "@/components/icons";
+import ArticleByline from "@/components/ArticleByline";
+import JsonLd from "@/components/JsonLd";
 import NewsletterForm from "@/components/NewsletterForm";
+import { articleSchema, breadcrumbSchema, schemaGraph } from "@/lib/schema";
 
 type IconName = "clock" | "check" | "chart";
 
@@ -58,6 +61,11 @@ export type ArticleTemplateProps = {
   intro: string;
   sections: ArticleSection[];
   related: RelatedArticle[];
+  /** Caminho do artigo, começando com "/". Usado no schema e no breadcrumb. */
+  path: string;
+  /** ISO 8601 — data real de publicação, não a data do build. */
+  publishedAt: string;
+  updatedAt?: string;
 };
 
 const METRIC_ICONS = {
@@ -76,9 +84,30 @@ export default function ArticleTemplate({
   intro,
   sections,
   related,
+  path,
+  publishedAt,
+  updatedAt,
 }: ArticleTemplateProps) {
   return (
     <main className="flex-1 bg-white">
+      <JsonLd
+        schema={schemaGraph(
+          articleSchema({
+            path,
+            headline: title,
+            description,
+            image: cover,
+            section: category,
+            publishedAt,
+            updatedAt,
+          }),
+          breadcrumbSchema([
+            { name: "Início", path: "/" },
+            { name: "Notícias", path: "/noticias" },
+            { name: title, path },
+          ]),
+        )}
+      />
       <Header />
 
       <article>
@@ -110,6 +139,7 @@ export default function ArticleTemplate({
               <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/70 sm:text-xl">
                 {description}
               </p>
+              <ArticleByline publishedAt={publishedAt} updatedAt={updatedAt} />
             </div>
           </div>
         </header>
