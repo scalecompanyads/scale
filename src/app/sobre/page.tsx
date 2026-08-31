@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main className="flex-1 bg-white">
-      <Header theme="light" logoSrc="/images/scale-logo-about.svg" />
+      <Header theme="light" logoSrc="/images/scale-logo-about.png" />
 
       <article>
         <section className="bg-white px-6 pb-20 pt-28 sm:px-8 sm:pb-24 lg:px-[5%] lg:pb-32 lg:pt-32">

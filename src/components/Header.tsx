@@ -50,7 +50,7 @@ export default function Header({ theme = "dark", logoSrc }: HeaderProps) {
       }`}
     >
       <div className="flex items-center justify-between px-6 py-6 sm:px-8 lg:px-[5%]">
-        <Logo src={logoSrc ?? (isLight ? "/images/scale-logo-about.svg" : undefined)} />
+        <Logo src={logoSrc ?? (isLight ? "/images/scale-logo-about.png" : undefined)} />
 
         <nav className="hidden items-center gap-8 lg:flex">
           {NAV_LINKS.map((link) => {
