@@ -40,3 +40,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# dados brutos da coleta do Indice de Maturidade Digital (nao versionar)
+/scripts/imd/data/
+/scripts/imd/samples/amostra.csv
