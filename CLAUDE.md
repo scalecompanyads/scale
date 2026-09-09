@@ -100,6 +100,54 @@ recebia a afirmação e a registrava como se fosse rastreamento — e a coluna
 inclusive para lead que chegou por outra URL. A `/scale-class` era pior: não
 mandava URL nenhuma, e todo inscrito de live entrava sem origem de página.
 
+**09/09/2026: os formulários do institucional também.** Contato, blog e cases
+não mandavam rastreio nenhum — nem URL, nem UTM, nem referrer — e o silêncio
+era nas três camadas ao mesmo tempo: o formulário não media, a rota não
+repassava, e os schemas do CRM (`blogLeadSchema`, `casesLeadSchema`,
+`contatoLeadSchema`) não tinham os campos. Essa terceira é a pior de
+diagnosticar, porque **zod descarta chave desconhecida sem reclamar**: um
+payload com rastreio completo entra, o webhook devolve 201, e nada da origem é
+gravado. Hoje os quatro formulários do site usam a mesma peça em cada ponto —
+`capturarTracking()` no navegador, `rastreioDoBody()` no repasse
+(`src/lib/crm.ts`) e `CAMPOS_DE_RASTREIO` do lado do CRM — e a atribuição vai
+para `lead_attribution` também no caminho orgânico, que é o que responde "qual
+artigo trouxe esse lead".
+
+**E a `origem` passou a sair do rastreio também** (pedido do usuário no mesmo
+dia: *"origem de acordo o rastreio"*). Os três webhooks do institucional
+gravavam `ORIGEM_ORGANICO` fixo, então o formulário de contato afirmava
+"Orgânico" para quem havia clicado num anúncio da Meta cinco segundos antes —
+lead de tráfego sentado no Quadro Orgânico. Agora é
+`origemMedida(utm_source, utm_medium) ?? ORIGEM_ORGANICO`, o mesmo helper do
+webhook de LP.
+
+O fallback é o detalhe que importa, e ele é **diferente do da LP de
+propósito**: lá, link sem UTM é anomalia (a LP só existe como destino de
+anúncio) e cai em `Outros`; aqui é o caso comum e é a própria definição de
+orgânico — busca, link direto, alguém digitando o endereço. Cair em `Outros`
+no institucional esvaziaria o Quadro Orgânico, cujo recorte é
+`origem = Orgânico`. Consequências de gravar o canal medido, todas dentro de
+`ORIGENS_MONDAY`: lead de contato que veio de anúncio agora entra no **Quadro
+de Tráfego** e sai do Orgânico (é onde ele deve estar), e `Google Ads`,
+`Google Orgânico` e `Bio Insta` não são recorte de quadro nenhum — aparecem
+no Quadro principal, que não tem filtro. Lead que **volta** tem a origem
+atualizada e a troca registrada em `lead_updates` (regra de 07/09/2026, em
+`criarOuCompletarLead`).
+
+**O aviso do grupo acompanha.** As três portas continuam caindo no
+`notifyLeadGroup()` do CRM enquanto ninguém configurar nada em Configurações →
+Avisos de lead, mas o cabeçalho dele deixou de ser a string literal "🔔 NOVO
+LEAD ORGANICO 🔔": ele sai de `cabecalhoDoAviso(lead.origem)`, ou seja, do
+canal medido. Um lead de contato medido como `Meta Ads` é gravado certo E
+anunciado como tráfego. Pedido do usuário no mesmo dia — *"só 'novo lead
+organico' se realmente for organico"*.
+
+Isso não afrouxou a regra de "Lead de LP não é lead orgânico" mais acima: o
+cabeçalho continua sem ser parâmetro de ninguém, e para o aviso dizer ORGANICO
+o rastreio daquele lead tem de dizer orgânico. E não há aviso em dobro — o
+grupo de tráfego é avisado pelo Make a partir do submit das LPs, que não passa
+pelas portas do institucional.
+
 O que o helper devolve, e por que os dois campos de página:
 
 - **`pagina`** — `location.pathname`, o formato curto que o Make mapeia para a

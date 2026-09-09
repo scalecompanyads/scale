@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useContactForm } from "@/contexts/ContactFormContext";
 import { ArrowUpRightIcon, CheckCircleIcon, CloseIcon, InstagramIcon } from "@/components/icons";
+import { capturarTracking } from "@/lib/tracking";
 
 const FATURAMENTO_OPTIONS = [
   "Até R$ 20 mil",
@@ -115,6 +116,13 @@ export default function ContactFormModal() {
           email: form.email.trim() || undefined,
           instagram: form.instagram.trim() || undefined,
           faturamento_mensal: form.faturamento_mensal || undefined,
+          // A origem do lead, MEDIDA agora (URL real, referrer, UTMs) e nunca
+          // declarada — ver src/lib/tracking.ts. Este formulário é orgânico,
+          // mas orgânico não quer dizer "sem origem": quem chegava num artigo
+          // pela busca e clicava em "falar com a Scale" entrava no CRM sem
+          // página nenhuma, e a pergunta "qual conteúdo trouxe esse lead" não
+          // tinha resposta em lugar algum.
+          ...capturarTracking(),
         }),
       });
       const data = await res.json().catch(() => null);

@@ -2,6 +2,7 @@
 
 import { useId, useState, type FormEvent } from "react";
 import { ArrowUpRightIcon } from "@/components/icons";
+import { capturarTracking } from "@/lib/tracking";
 
 type NewsletterFormProps = {
   endpoint: "/api/lead-cases" | "/api/lead-blog";
@@ -45,7 +46,13 @@ export default function NewsletterForm({
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        // A origem MEDIDA vai junto do e-mail — ver src/lib/tracking.ts.
+        // Este é o formulário que aparece em toda página de conteúdo e de
+        // case, e era exatamente aqui que a informação mais útil se perdia:
+        // sem `pagina`, uma captação de newsletter não dizia por qual
+        // artigo a pessoa se inscreveu, e o mesmo componente serve quatro
+        // lugares diferentes do site.
+        body: JSON.stringify({ email, ...capturarTracking() }),
       });
       const data = await res.json().catch(() => null);
 

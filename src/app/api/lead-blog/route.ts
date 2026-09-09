@@ -1,4 +1,4 @@
-import { cleanString, postToCrmWebhook } from "@/lib/crm";
+import { cleanString, postToCrmWebhook, rastreioDoBody } from "@/lib/crm";
 
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
@@ -12,5 +12,8 @@ export async function POST(request: Request) {
   return postToCrmWebhook("blog", {
     email,
     nome: cleanString(body?.nome),
+    // O rastreio medido pelo navegador, repassado inteiro — é o que responde
+    // "por qual artigo essa pessoa assinou".
+    ...rastreioDoBody(body),
   });
 }
