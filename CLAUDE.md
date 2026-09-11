@@ -50,11 +50,17 @@ ninguém.
 
 Os formulários deste repo não são todos a mesma coisa. Quem manda para onde:
 
-| Formulário | Endpoint local | Vira no CRM | Natureza |
+| Formulário | Endpoint local | Vira no CRM (`origem` / `tipo`) | Natureza |
 |---|---|---|---|
-| Contato, blog, cases (institucional) | `/api/lead-contato`, `/api/lead-blog`, `/api/lead-cases` (via `postToCrmWebhook` de `src/lib/crm.ts`) | `Site — Contato` / `Blog` / `Cases` | **orgânico** |
-| `/scale-advogados*` | `/api/lead-lp` (+ Make + Excel, no submit da própria página) | `LP — *` | **tráfego** |
-| `/scale-class` | `/api/live-signup` | `Site — Live` → **Quadro Live** | **tráfego (live)** |
+| Contato, blog, cases (institucional) | `/api/lead-contato`, `/api/lead-blog`, `/api/lead-cases` (via `postToCrmWebhook` de `src/lib/crm.ts`) | canal medido da UTM, senão `Orgânico` / `Site institucional`, `Newsletter`, `Cases` | **orgânico** |
+| `/scale-advogados*`, `/mktjuris` | `/api/lead-lp` (+ Make + Excel, no submit da própria página) | canal medido da UTM (`Meta Ads`...), senão `Outros` / `LP` | **tráfego** |
+| `/scale-class` | `/api/live-signup` | `Evento` / `LP` → **Quadro Live** | **tráfego (live)** |
+
+Os rótulos `LP — Scale Advogados 3`, `Site — Blog`, `Site — Live` que os
+webhooks gravavam foram aposentados no CRM em 01/09/2026: `origem` responde só
+"por qual canal veio", e a página fica na coluna **LP** (caminho medido da
+URL) e a natureza na coluna **Tipo**. Regra do usuário, 10/09/2026: *"origem é
+meta ads, tipo é lp, formulário só vai mandar a url da página"*.
 
 A `/scale-class` é a fácil de errar: tem cara de formulário do institucional
 (nome, email, WhatsApp, faturamento, email de confirmação bonitinho), mas é
@@ -77,10 +83,12 @@ Detalhes que andam junto:
   uma live nova? Atualize junto com a data do badge, o título e o link do
   grupo — e lembre que o conteúdo do email de confirmação mora no CRM
   (`app/api/v1/webhooks/live/route.ts`), não aqui.
-- **LP nova precisa de entrada nova no CRM.** O Quadro de Tráfego filtra por
-  lista exata de origem (`ORIGEM_TRAFEGO` em
-  `components/crm/leads-workspace.tsx`); LP que não estiver lá entra no banco
-  e some do quadro.
+- **LP nova não precisa de entrada em lugar nenhum — precisa de UTM nos
+  links dos anúncios.** O Quadro de Tráfego é `origem = Meta Ads`, e essa
+  origem o CRM lê da `utm_source`/`utm_medium` que o formulário mediu
+  (`origemMedida`, `lib/origens.ts` do CRM). Link sem UTM cai em `Outros`,
+  que não é recorte de quadro nenhum: o lead entra no banco e só aparece no
+  Quadro principal.
 
 # Rastreio é medido, não declarado
 
@@ -170,8 +178,9 @@ o helper, o repasse (`src/app/api/lead-lp/route.ts`, `/api/live-signup`) e o
 schema do webhook no CRM (`lib/api/schemas/webhooks.ts`), senão ele é
 capturado e jogado fora silenciosamente.
 
-Derivar de dado medido é permitido; chutar não é. `LP_SOURCES` em
-`/api/lead-lp` transforma o **caminho real** em rótulo de origem (`LP — Scale
-Advogados 3`) e cai em "Landing Page" quando não conhece a rota — nunca
-inventa a rota. E campo de rastreio que não veio vai **vazio**: um `lp` nulo
-diz "não sabemos", um `lp` chutado diz uma mentira indistinguível da verdade.
+Derivar de dado medido é permitido; chutar não é. Quem deriva é o CRM, em
+cima do que chegou: canal da UTM, caminho da `pagina_url`. O `origem: "LP"`
+que `/api/lead-lp` ainda manda é vestígio — o schema do webhook o exige como
+string não vazia e o CRM não o lê; sai daqui quando o schema o tornar
+opcional. E campo de rastreio que não veio vai **vazio**: um `lp` nulo diz
+"não sabemos", um `lp` chutado diz uma mentira indistinguível da verdade.

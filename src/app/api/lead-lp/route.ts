@@ -1,36 +1,20 @@
 import { cleanString, postToCrmWebhook } from "@/lib/crm";
 
-// Rótulo de origem por ROTA REAL da página (o que `capturarTracking()` mediu
-// no navegador, nunca o que o código da LP achava que ela era). O valor vira
-// `LP — <rótulo>` no CRM e precisa existir em `ORIGEM_TRAFEGO`
-// (components/crm/leads-workspace.tsx, no repo do CRM), que é um `.in()`
-// exato: LP nova sem entrada aqui E lá entra no banco e some do Quadro de
-// Tráfego. O fallback "Landing Page" existe justamente para esse caso —
-// "LP — Landing Page" está na lista, então o lead aparece mesmo quando a
-// rota é desconhecida daqui.
-const LP_SOURCES: Record<string, string> = {
-  "/scale-advogados": "Scale Advogados",
-  "/scale-advogados-2": "Scale Advogados 2",
-  "/scale-advogados-3": "Scale Advogados 3",
-  "/scale-advogados-topo": "Scale Advogados Topo",
-};
-
-/** A rota de onde o lead veio, tirada da URL medida. Da URL completa quando
- *  ela veio (é a fonte mais confiável: traz domínio e query), do pathname
- *  medido quando não. Nunca de uma constante — ver src/lib/tracking.ts. */
-function rotaDe(paginaUrl: string | undefined, pagina: string | undefined): string | undefined {
-  let caminho = pagina;
-  if (paginaUrl) {
-    try {
-      caminho = new URL(paginaUrl).pathname;
-    } catch {
-      // URL ilegível: fica com o pathname que o cliente mediu, se houver.
-    }
-  }
-  if (!caminho) return undefined;
-  const semBarraFinal = caminho.replace(/\/+$/, "");
-  return (semBarraFinal || "/").toLowerCase();
-}
+// O que o CRM grava de um lead de LP sai todo do rastreio MEDIDO que vai no
+// payload: a origem é o canal lido da UTM (`origemMedida` em lib/origens.ts
+// do CRM — `Meta Ads`, `Bio Insta`, `Google Ads`... e `Outros` sem UTM), o
+// tipo é `LP`, e a coluna LP é o caminho tirado de `pagina_url`. Nada aqui
+// nomeia a página: LP nova não precisa de entrada em lugar nenhum — precisa
+// que os links dos anúncios dela carreguem as UTMs, senão cai em `Outros`,
+// que não é recorte de quadro nenhum.
+//
+// Até 01/09/2026 esta rota mandava um rótulo por rota (`LP — Scale Advogados
+// 3`) que o CRM gravava como origem; o vocabulário foi aposentado lá. O
+// campo `origem` continua no payload só porque o schema do webhook
+// (`landingPageLeadSchema`, lib/api/schemas/webhooks.ts) ainda o exige como
+// string não vazia — sem ele o webhook responde 400 e o lead some do CRM.
+// O CRM não lê o valor. Quando o schema o tornar opcional, ele sai daqui.
+const ORIGEM_VESTIGIAL = "LP";
 
 // The browser still posts directly to Make for Monday. This route is a
 // second, server-authenticated delivery to the CRM, so its secret never
@@ -48,15 +32,13 @@ export async function POST(request: Request) {
     return Response.json({ error: "Nome, WhatsApp e e-mail são obrigatórios." }, { status: 400 });
   }
 
-  const rota = rotaDe(paginaUrl, pagina);
-
   return postToCrmWebhook("lp", {
     nome,
     whatsapp,
     email,
     instagram: cleanString(body?.perfilArroba),
     faturamento_mensal: cleanString(body?.faturamentoLabel) ?? cleanString(body?.faturamento),
-    origem: (rota && LP_SOURCES[rota]) || "Landing Page",
+    origem: ORIGEM_VESTIGIAL,
     pagina,
     pagina_url: paginaUrl,
     referrer: cleanString(body?.referrer),
