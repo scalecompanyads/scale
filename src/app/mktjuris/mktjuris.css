@@ -319,16 +319,25 @@ html:has(.mj-page) {
     position: absolute;
     inset: 0;
     z-index: 0;
+    overflow: hidden; /* a foto é mais larga que a tela (abaixo) */
   }
 
+  /* A pessoa está em ~70% da largura da foto e o usuário a quer mais à
+   * direita do que isso ("mas não muito"). A foto é exibida 9% mais larga
+   * que a tela, ancorada à esquerda: o que sai pela direita é fundo
+   * desfocado, e a pessoa vai para ~76% da tela (o braço direito dela, em
+   * ~83% da foto, fica em ~91%). Custo: a foto é ampliada em 9%, o que é
+   * invisível no fundo desfocado e quase invisível na pessoa. Se um dia
+   * vier uma foto já enquadrada com a pessoa mais à direita, volta a 100%. */
   .mj-hero__media img {
+    width: 109%;
+    max-width: none; /* o preflight do Tailwind trava <img> em 100% */
     height: 100%;
     max-height: none;
     aspect-ratio: auto;
-    /* 69% é a coluna da pessoa na foto (rosto em ~70%, tronco em ~68%):
-     * mantém-na nessa posição em qualquer proporção de tela, e o texto fica
-     * sempre à esquerda dela. */
-    object-position: 69% 50%;
+    /* Ancorada à esquerda; na vertical puxa para cima, para tela mais larga
+     * que 16:9 (que corta em altura) preservar a cabeça antes dos ombros. */
+    object-position: 0 30%;
   }
 
   .mj-hero__content {
@@ -338,8 +347,10 @@ html:has(.mj-page) {
     max-width: 52%;
     margin-top: 0;
     /* O padding de baixo reserva o espaço das faixas: o conteúdo continua
-     * centralizado, mas nunca desce em cima delas. */
-    padding: 3rem var(--mj-gutter) 6.5rem;
+     * centralizado, mas nunca desce em cima delas. À esquerda o texto entra
+     * um pouco mais que o recuo das outras dobras (94px em 1440, 125px em
+     * 1920, contra 65 e 86), acompanhando a pessoa que foi para a direita. */
+    padding: 3rem var(--mj-gutter) 6.5rem clamp(var(--mj-gutter), 6.5vw, 8rem);
     text-align: left;
   }
 
