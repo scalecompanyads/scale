@@ -354,9 +354,11 @@ html:has(.mj-page) {
     position: relative;
     z-index: 1;
     width: 100%;
-    /* Coluna de texto de 36rem a partir do recuo; a pessoa começa em ~62%
-     * da tela, então até 1920 não há disputa. */
-    max-width: calc(var(--mj-hero-inset) + 36rem);
+    /* Coluna de texto de 45rem a partir do recuo: é o que a linha mais
+     * larga da head ("Transforme seu escritório", ~13,2em) precisa para a
+     * head fechar em 3 linhas até no teto da fonte. A pessoa começa em ~58%
+     * da tela, e a head nunca chega lá (o sub tem 34rem). */
+    max-width: calc(var(--mj-hero-inset) + 45rem);
     margin-top: 0;
     /* O padding de baixo reserva o espaço das faixas: o conteúdo continua
      * centralizado, mas nunca desce em cima delas. */
@@ -389,9 +391,12 @@ html:has(.mj-page) {
   }
 
   .mj-hero__title {
-    /* 30px em 1024, 38px em 1280, 42px em 1440, teto de 54px a partir de 1830.
-     * Numa coluna de 36rem, os 71 caracteres fecham em 4 linhas. */
-    font-size: clamp(1.875rem, 2.95vw, 3.375rem);
+    /* 30px em 1024, 38px em 1280, 42px em 1440, teto de 52px a partir de 1763. */
+    font-size: clamp(1.875rem, 2.95vw, 3.25rem);
+    /* Sempre 3 linhas: a linha mais larga do arranjo em 3 ("Transforme seu
+     * escritório") mede ~11,7em, e o arranjo em 2 linhas precisaria de
+     * ~16,3em. Em em, o corte vale igual em qualquer largura de tela. */
+    max-width: 13.5em;
     line-height: 1.06;
   }
 
