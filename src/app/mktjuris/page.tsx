@@ -193,27 +193,28 @@ export default function MktJurisPage() {
             className="mj-hero__logo"
           />
 
+          {/* Sem <br/> forçado: a head tem 71 caracteres e quebra em 3 ou 4
+              linhas conforme a largura; o text-wrap: balance do CSS equilibra.
+              Só o destaque não se parte (white-space: nowrap no accent). */}
           <h1 id="mj-hero-title" className="mj-hero__title">
-            De Agenda Vazia a
-            <br />
-            <span className="mj-hero__accent">Reuniões Diárias</span>
-            <br />
-            em 15 Dias.
+            Transforme Seu Escritório em uma{" "}
+            <span className="mj-hero__accent">Máquina Previsível</span> de Novos Contratos
           </h1>
 
           <p className="mj-hero__sub">
-            Não vendemos postagens, vendemos <strong>previsibilidade</strong>. Implementamos um{" "}
-            <strong>sistema completo de aquisição</strong> (tráfego, funil e CRM) que trabalha{" "}
-            <strong>24h por dia</strong> para prospectar clientes para você.
+            Advogado, pare de começar todo mês do zero. Conheça o{" "}
+            <strong>Método Scale de Marketing Jurídico</strong>, validado por{" "}
+            <strong>+200 escritórios</strong>, criado para uma operação contínua de geração de
+            novos contratos.
           </p>
 
           <a href="#formulario" className="mj-btn mj-hero__cta">
-            Quero captar mais clientes
+            Quero Captar mais clientes
             <CtaIcon />
           </a>
 
           <p className="mj-hero__note">
-            A agenda lotada de amanhã depende do passo que você dá hoje.
+            Seu escritório 24h com uma máquina de novos clientes
           </p>
         </div>
 

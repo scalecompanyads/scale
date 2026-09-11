@@ -10,9 +10,9 @@ const roboto = Roboto({
   weight: "variable",
 });
 
-const title = "De Agenda Vazia a Reuniões Diárias em 15 Dias | Scale Company";
+const title = "Transforme Seu Escritório em uma Máquina Previsível de Novos Contratos | Scale Company";
 const description =
-  "Não vendemos postagens, vendemos previsibilidade. Um sistema completo de aquisição (tráfego, funil e CRM) trabalhando 24h por dia para prospectar clientes para o seu escritório.";
+  "Advogado, pare de começar todo mês do zero. Conheça o Método Scale de Marketing Jurídico, validado por +200 escritórios, criado para uma operação contínua de geração de novos contratos.";
 
 export const metadata: Metadata = {
   title,

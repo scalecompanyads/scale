@@ -87,10 +87,12 @@ html:has(.mj-page) {
   margin: 0;
   font-family: var(--font-roboto), Roboto, var(--font-inter), system-ui, sans-serif;
   font-weight: 700;
-  /* Escala com a largura: 35px em 320, 42px em 390, teto de 52px no tablet.
-   * A linha mais larga ("De Agenda Vazia a") mede ~8em: em 350px cabe até 43px. */
-  font-size: clamp(2.125rem, 10.8vw, 3.25rem);
-  line-height: 1.06;
+  /* Escala com a largura: 28px em 320, 33px em 390, teto de 44px no tablet.
+   * A head tem 71 caracteres; nesse tamanho cabem ~20 por linha em 350px e
+   * ela fecha em 4 linhas. O destaque ("Máquina Previsível", 18 caracteres,
+   * que não se parte) precisa caber numa linha até em 320px. */
+  font-size: clamp(1.75rem, 8.4vw, 2.75rem);
+  line-height: 1.08;
   letter-spacing: -0.025em;
   color: #fff;
   text-wrap: balance;
@@ -103,7 +105,8 @@ html:has(.mj-page) {
  * do background-clip, text-shadow apareceria por dentro das letras. */
 .mj-hero__accent {
   font-weight: 800;
-  /* O destaque nunca se parte: quebra antes ("a" / "Reuniões Diárias"). */
+  /* O destaque nunca se parte: "Máquina Previsível" quebra antes ou depois,
+   * nunca no meio. */
   white-space: nowrap;
   background: linear-gradient(
     100deg,
@@ -365,9 +368,11 @@ html:has(.mj-page) {
   }
 
   .mj-hero__title {
-    /* 45px em 1024, 56px em 1280, 63px em 1440, teto de 80px a partir de 1818. */
-    font-size: clamp(2.75rem, 4.4vw, 5rem);
-    line-height: 1.04;
+    /* 38px em 1024, 48px em 1280, 54px em 1440, teto de 68px a partir de 1813.
+     * A coluna de texto tem 52% da tela menos o recuo; com 71 caracteres a
+     * head fecha em 3 linhas a partir de 1440 e em 4 abaixo disso. */
+    font-size: clamp(2.375rem, 3.75vw, 4.25rem);
+    line-height: 1.06;
   }
 
   .mj-hero__sub {
