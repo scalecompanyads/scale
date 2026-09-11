@@ -1,0 +1,66 @@
+/* /mktjuris — Dobra "time": foto da equipe de fundo com parallax e um
+ * título só. A trilha da foto é maior que a seção (inset negativo) para o
+ * parallax ter margem sem mostrar borda. */
+
+.mj-team {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 62svh;
+  padding: 4rem 1.25rem;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  text-align: center;
+}
+
+.mj-team__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.mj-team__track {
+  position: absolute;
+  inset: -12% 0;
+  will-change: transform;
+}
+
+/* A foto é retrato; 62% na vertical mantém os rostos em quadro no corte largo. */
+.mj-team__img {
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
+/* Escurecimento para o título ler por cima de uma foto cheia de detalhe. */
+.mj-team__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.45) 50%, rgba(0, 0, 0, 0.75) 100%);
+}
+
+.mj-team__title {
+  position: relative;
+  max-width: 22ch;
+  margin: 0;
+  font-family: var(--font-roboto), Roboto, var(--font-inter), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 7.2vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
+}
+
+@media (min-width: 1024px) {
+  .mj-team {
+    min-height: 72vh;
+    padding: 6rem clamp(1.5rem, 3.5vw, 4rem);
+  }
+
+  .mj-team__title {
+    max-width: 26ch;
+    font-size: clamp(2.5rem, 3.6vw, 3.5rem);
+  }
+}

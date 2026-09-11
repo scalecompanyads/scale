@@ -1,0 +1,167 @@
+/* /mktjuris — Rodapé, no padrão do institucional (src/components/Footer.tsx):
+ * preto, logo + chamada grande, coluna de contato, quadrados sociais que
+ * ficam azuis no hover e a faixa de baixo com fio, direitos e políticas. */
+
+.mj-footer {
+  background: #000;
+  color: #f7f8fc;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mj-footer__top {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 4rem 1.25rem 3rem;
+}
+
+.mj-footer__logo {
+  display: block;
+  width: 9rem;
+  height: auto;
+}
+
+.mj-footer__headline {
+  margin: 1.25rem 0 0;
+  font-family: var(--font-roboto), Roboto, var(--font-inter), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 8vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.mj-footer__text {
+  max-width: 28rem;
+  margin: 1.25rem 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #f7f8fc;
+  text-wrap: pretty;
+}
+
+.mj-footer__cta {
+  margin-top: 1.75rem;
+}
+
+.mj-footer__label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7ea6ff;
+}
+
+.mj-footer__lines {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: #f7f8fc;
+}
+
+.mj-footer__lines p {
+  margin: 0;
+}
+
+.mj-footer__lines a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.mj-footer__lines a:hover {
+  color: #8fb8ff;
+}
+
+.mj-footer__social {
+  display: flex;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Quadrado translúcido que vira azul da marca no hover, como no institucional. */
+.mj-footer__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.mj-footer__social-link:hover {
+  background: #3a43e3;
+  transform: translateY(-1px);
+}
+
+.mj-footer__social-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.mj-footer__bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.75rem;
+  color: #f7f8fc;
+  text-align: center;
+}
+
+.mj-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.mj-footer__legal a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.mj-footer__legal a:hover {
+  color: #8fb8ff;
+}
+
+@media (min-width: 1024px) {
+  .mj-footer__top {
+    grid-template-columns: 1.4fr 1fr auto;
+    gap: 4rem;
+    padding: 6rem clamp(1.5rem, 3.5vw, 4rem) 4rem;
+  }
+
+  .mj-footer__logo {
+    width: 10rem;
+  }
+
+  .mj-footer__headline {
+    font-size: clamp(2.5rem, 3.2vw, 3.25rem);
+  }
+
+  .mj-footer__social {
+    flex-direction: column;
+  }
+
+  .mj-footer__bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 2rem clamp(1.5rem, 3.5vw, 4rem);
+    text-align: left;
+  }
+}
