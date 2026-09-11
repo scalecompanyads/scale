@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
 
-// Rotas que nenhum crawler deve varrer: API e as LPs não indexadas.
+// Rotas que nenhum crawler deve varrer: API, as LPs não indexadas e a
+// página de apresentação /corus-credito.
 const BLOQUEIO_GERAL = [
   "/api/",
+  "/corus-credito",
   "/scale-advogados-2",
   "/scale-advogados-3",
   "/scale-advogados-topo",
