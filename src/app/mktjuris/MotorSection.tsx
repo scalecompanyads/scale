@@ -132,7 +132,7 @@ function SimFiltro() {
 
 const motores = [
   {
-    titulo: "Tráfego de Precisão Cirúrgica",
+    titulo: "Tráfego de precisão cirúrgica",
     Sim: SimTrafego,
     bullets: [
       "Monitoramento implacável 24/7 para que o seu orçamento não seja desperdiçado com cliques inúteis.",
@@ -141,7 +141,7 @@ const motores = [
     ],
   },
   {
-    titulo: "Anúncios Que Convertem Curiosos",
+    titulo: "Anúncios que convertem curiosos",
     Sim: SimCriativos,
     bullets: [
       "Criação acelerada para colocar sua máquina para rodar (e dar lucro) em tempo recorde.",
@@ -150,7 +150,7 @@ const motores = [
     ],
   },
   {
-    titulo: "Filtro Automático de Curiosos (24h)",
+    titulo: "Filtro automático de curiosos (24h)",
     Sim: SimFiltro,
     bullets: [
       "Atendimento imediato nos primeiros segundos, seja de madrugada ou nos finais de semana.",
@@ -165,7 +165,7 @@ export function MotorSection() {
     <section className="mj-motor" aria-labelledby="mj-motor-title">
       <div className="mj-motor__head">
         <h2 id="mj-motor-title" className="mj-motor__title">
-          O Motor da Sua Máquina: Como Garantimos Reuniões Diárias.
+          O motor da sua máquina: como garantimos reuniões diárias.
         </h2>
         <p className="mj-motor__sub">
           Esqueça o &ldquo;achismo&rdquo; das agências tradicionais. Unimos nossa metodologia de

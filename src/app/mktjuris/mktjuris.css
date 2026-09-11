@@ -70,16 +70,16 @@ html:has(.mj-page) {
   position: relative; /* pinta por cima da foto */
   /* Sobe para dentro do fade da foto: o logo nasce sobre a base dos braços
    * já escurecida, então a hero encurta sem cortar a foto. */
-  margin-top: -7rem;
+  margin-top: -8rem;
   padding: 0 var(--mj-gutter) 3rem;
   text-align: center;
 }
 
 .mj-hero__logo {
   display: block;
-  width: 9.5rem;
+  width: 8.5rem;
   height: auto;
-  margin: 0 auto 1.75rem;
+  margin: 0 auto 1.25rem;
 }
 
 /* Título em Roboto (carregada no layout desta rota); o resto fica na Inter. */
@@ -87,11 +87,12 @@ html:has(.mj-page) {
   margin: 0;
   font-family: var(--font-roboto), Roboto, var(--font-inter), system-ui, sans-serif;
   font-weight: 700;
-  /* Escala com a largura: 28px em 320, 33px em 390, teto de 44px no tablet.
-   * A head tem 71 caracteres; nesse tamanho cabem ~20 por linha em 350px e
-   * ela fecha em 4 linhas. O destaque ("Máquina Previsível", 18 caracteres,
-   * que não se parte) precisa caber numa linha até em 320px. */
-  font-size: clamp(1.75rem, 8.4vw, 2.75rem);
+  /* Escala com a largura: 25px em 320, 30px em 390, teto de 40px no tablet.
+   * A head tem 71 caracteres e fecha em 4 linhas; o tamanho é o que deixa o
+   * CTA aparecer na primeira tela junto com a foto (celular de 844px de
+   * altura com folga, 667px no limite). O destaque ("máquina previsível",
+   * 18 caracteres, que não se parte) precisa caber numa linha até em 320px. */
+  font-size: clamp(1.5625rem, 7.7vw, 2.5rem);
   line-height: 1.08;
   letter-spacing: -0.025em;
   color: #fff;
@@ -144,10 +145,10 @@ html:has(.mj-page) {
 }
 
 .mj-hero__sub {
-  margin: 1.25rem auto 0;
+  margin: 1rem auto 0;
   max-width: 34rem;
-  font-size: 1.0625rem;
-  line-height: 1.55;
+  font-size: 0.9375rem;
+  line-height: 1.5;
   color: #f7f8fc;
   text-wrap: pretty;
 }
@@ -223,13 +224,16 @@ html:has(.mj-page) {
    * que um elemento inline deixaria embaixo. */
   display: flex;
   width: 100%;
-  margin-top: 1.75rem;
+  margin-top: 1.5rem;
 }
 
 .mj-hero__note {
   margin: 0.9rem 0 0;
-  font-size: 0.875rem;
+  /* Uma linha só no celular: 51 caracteres cabem em 350px a ~13px, em 320px
+   * a ~12px. Escala com a tela e não quebra. */
+  font-size: clamp(0.65rem, 3.3vw, 0.875rem);
   line-height: 1.5;
+  white-space: nowrap;
   color: #f7f8fc;
 }
 
@@ -410,6 +414,7 @@ html:has(.mj-page) {
 
   .mj-hero__note {
     font-size: 0.9375rem;
+    white-space: normal;
   }
 }
 
@@ -423,9 +428,6 @@ html:has(.mj-page) {
   background: #000;
 }
 
-/* Título e subtítulo abrem a coluna da esquerda (acima dos passos). No
- * celular, centralizados como os títulos das outras dobras; no desktop,
- * alinhados à esquerda com os passos e com o formulário ao lado. */
 .mj-form__head {
   max-width: 54rem;
   margin: 0 auto;
@@ -461,16 +463,16 @@ html:has(.mj-page) {
 .mj-form__grid {
   display: grid;
   gap: 2.5rem;
+  margin-top: 2.5rem;
 }
 
-/* Coluna da esquerda: o cabeçalho da dobra e os dois passos. */
-
-/* Passos: dois painéis simples, título e texto. */
+/* Passos: dois painéis simples, título e texto. No desktop eles são a coluna
+ * da esquerda e esticam para fechar na altura do formulário ao lado. */
 
 .mj-steps {
   display: grid;
   gap: 1rem;
-  margin: 2rem 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -696,35 +698,33 @@ html:has(.mj-page) {
     padding: 5rem var(--mj-gutter) 6rem;
   }
 
-  .mj-form__head {
-    max-width: none;
-    margin: 0;
-    text-align: left;
-  }
-
   .mj-form__title {
-    /* Numa coluna de ~33rem, 44 caracteres fecham em 3 linhas. */
-    font-size: clamp(2rem, 2.6vw, 2.75rem);
+    font-size: clamp(2.25rem, 3vw, 3rem);
   }
 
   .mj-form__sub {
-    margin-inline: 0;
+    /* Largura calibrada para o texto fechar em duas linhas iguais. */
+    max-width: 52rem;
+    margin-inline: auto;
     font-size: 1.125rem;
-    text-wrap: pretty;
+    text-wrap: balance;
   }
 
-  /* Dobra centralizada, com respiro nas laterais (diferente da hero). */
+  /* Dobra centralizada, com respiro nas laterais (diferente da hero). As
+   * duas colunas têm a mesma altura (stretch): topo e base dos passos
+   * batem com o topo e a base do formulário. */
   .mj-form__grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
     gap: clamp(3rem, 6vw, 6rem);
-    align-items: start;
+    align-items: stretch;
     max-width: 68rem;
-    margin: 0 auto;
+    margin: 3.5rem auto 0;
   }
 
+  /* Os dois painéis dividem a altura da coluna em partes iguais. */
   .mj-steps {
+    grid-template-rows: 1fr 1fr;
     gap: 1.25rem;
-    margin-top: 2.5rem;
   }
 
   .mj-steps__item {

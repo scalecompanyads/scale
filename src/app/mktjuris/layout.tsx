@@ -10,7 +10,7 @@ const roboto = Roboto({
   weight: "variable",
 });
 
-const title = "Transforme Seu Escritório em uma Máquina Previsível de Novos Contratos | Scale Company";
+const title = "Transforme seu escritório em uma máquina previsível de novos contratos | Scale Company";
 const description =
   "Advogado, pare de começar todo mês do zero. Conheça o Método Scale de Marketing Jurídico, validado por +200 escritórios, criado para uma operação contínua de geração de novos contratos.";
 

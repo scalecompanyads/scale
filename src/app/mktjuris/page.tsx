@@ -109,7 +109,7 @@ function CtaIcon() {
 
 const passos = [
   {
-    titulo: "Mapeamento de Cenário",
+    titulo: "Mapeamento de cenário",
     descricao:
       "Preencha os dados ao lado com atenção. Usamos essas informações para avaliar se o seu escritório tem o perfil e a estrutura necessários para rodar a nossa tecnologia.",
     // Alvo: mapear e mirar o cenário.
@@ -122,7 +122,7 @@ const passos = [
     ),
   },
   {
-    titulo: "Reunião Estratégica",
+    titulo: "Reunião estratégica",
     descricao:
       "Em poucos minutos (em horário comercial), um de nossos especialistas fará contato. Vamos agendar a reunião onde desenharemos o plano exato para encher sua agenda nos próximos 15 dias.",
     // Calendário com check: a reunião agendada.
@@ -139,35 +139,33 @@ const passos = [
 function FormSection() {
   return (
     <section className="mj-form" id="formulario" aria-labelledby="mj-form-title">
-      <div className="mj-form__grid">
-        {/* O título da dobra abre a coluna da esquerda, alinhado com os passos e
-            com o formulário ao lado (no desktop; no celular fica centralizado
-            como os títulos das outras dobras). */}
-        <div className="mj-form__aside">
-          <div className="mj-form__head">
-            <h2 id="mj-form-title" className="mj-form__title">
-              Solicite Seu Plano de Captação Personalizado
-            </h2>
-            <p className="mj-form__sub">
-              Responda rapidamente às perguntas abaixo para que nosso time entenda o gargalo
-              atual do seu escritório e prepare o projeto da sua nova engrenagem de clientes.
-            </p>
-          </div>
+      <div className="mj-form__head">
+        <h2 id="mj-form-title" className="mj-form__title">
+          Solicite seu plano de captação personalizado
+        </h2>
+        <p className="mj-form__sub">
+          Responda rapidamente às perguntas abaixo para que nosso time entenda o gargalo atual
+          do seu escritório e prepare o projeto da sua nova engrenagem de clientes.
+        </p>
+      </div>
 
-          <ol className="mj-steps">
-            {passos.map((passo) => (
-              <li className="mj-panel mj-steps__item" key={passo.titulo}>
-                <span className="mj-steps__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    {passo.icone}
-                  </svg>
-                </span>
-                <h3 className="mj-steps__title">{passo.titulo}</h3>
-                <p className="mj-steps__text">{passo.descricao}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
+      {/* Duas colunas no desktop: os dois passos à esquerda, o formulário à
+          direita, nivelados no topo e na base (os passos esticam para fechar
+          na altura do formulário). */}
+      <div className="mj-form__grid">
+        <ol className="mj-steps">
+          {passos.map((passo) => (
+            <li className="mj-panel mj-steps__item" key={passo.titulo}>
+              <span className="mj-steps__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  {passo.icone}
+                </svg>
+              </span>
+              <h3 className="mj-steps__title">{passo.titulo}</h3>
+              <p className="mj-steps__text">{passo.descricao}</p>
+            </li>
+          ))}
+        </ol>
 
         <LeadForm />
       </div>
@@ -195,8 +193,8 @@ export default function MktJurisPage() {
               linhas conforme a largura; o text-wrap: balance do CSS equilibra.
               Só o destaque não se parte (white-space: nowrap no accent). */}
           <h1 id="mj-hero-title" className="mj-hero__title">
-            Transforme Seu Escritório em uma{" "}
-            <span className="mj-hero__accent">Máquina Previsível</span> de Novos Contratos
+            Transforme seu escritório em uma{" "}
+            <span className="mj-hero__accent">máquina previsível</span> de novos contratos
           </h1>
 
           <p className="mj-hero__sub">
