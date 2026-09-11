@@ -12,6 +12,13 @@ import "./mktjuris.css";
 // desfocada) e a de mobile (pessoa centralizada, texto abaixo) são arquivos
 // diferentes. O <picture> escolhe pela mesma media query que muda o layout
 // no CSS — se uma mudar, a outra precisa acompanhar.
+//
+// Trocou uma foto? Troque o NOME do arquivo junto. O otimizador de imagem
+// guarda a versão otimizada pela URL por 31 dias (`minimumCacheTTL` no
+// next.config.ts), na edge da Vercel e no navegador de quem já abriu a
+// página: substituir o arquivo mantendo o nome deixa a foto antiga no ar por
+// um mês para essas pessoas. Foi o que aconteceu em 11/09/2026 com a de
+// desktop, daí o "-2".
 const DESKTOP_MEDIA = "(min-width: 1024px) and (orientation: landscape)";
 
 function HeroPicture() {
@@ -20,7 +27,7 @@ function HeroPicture() {
     props: { srcSet: desktop },
   } = getImageProps({
     ...common,
-    src: "/images/desktop-mktjuris.png",
+    src: "/images/desktop-mktjuris-2.png",
     width: 1920,
     height: 1080,
   });
