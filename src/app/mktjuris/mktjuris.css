@@ -345,16 +345,22 @@ html:has(.mj-page) {
   }
 
   .mj-hero__content {
+    /* A borda esquerda do texto alinha com a borda do CONTEÚDO das outras
+     * dobras, que no desktop é um container centralizado de 72rem (Motor,
+     * depoimentos, rodapé): (tela − 72rem) / 2 — 144px em 1440, 384px em
+     * 1920. Em tela estreita, onde essa conta fica menor que o recuo comum,
+     * vale o recuo comum. */
+    --mj-hero-inset: max(var(--mj-gutter), calc((100% - 72rem) / 2));
     position: relative;
     z-index: 1;
     width: 100%;
-    max-width: 52%;
+    /* Coluna de texto de 36rem a partir do recuo; a pessoa começa em ~62%
+     * da tela, então até 1920 não há disputa. */
+    max-width: calc(var(--mj-hero-inset) + 36rem);
     margin-top: 0;
     /* O padding de baixo reserva o espaço das faixas: o conteúdo continua
-     * centralizado, mas nunca desce em cima delas. Nas laterais, o mesmo
-     * recuo das outras dobras: a borda esquerda do texto alinha com o resto
-     * da página. */
-    padding: 3rem var(--mj-gutter) 6.5rem;
+     * centralizado, mas nunca desce em cima delas. */
+    padding: 3rem var(--mj-gutter) 6.5rem var(--mj-hero-inset);
     text-align: left;
   }
 
