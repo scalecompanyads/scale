@@ -139,22 +139,20 @@ const passos = [
 function FormSection() {
   return (
     <section className="mj-form" id="formulario" aria-labelledby="mj-form-title">
-      <div className="mj-form__head">
-        <h2 id="mj-form-title" className="mj-form__title">
-          Solicite Seu Plano de Captação Personalizado
-        </h2>
-        <p className="mj-form__sub">
-          Responda rapidamente às perguntas abaixo para que nosso time entenda o gargalo atual
-          do seu escritório e prepare o projeto da sua nova engrenagem de clientes.
-        </p>
-      </div>
-
       <div className="mj-form__grid">
+        {/* O título da dobra abre a coluna da esquerda, alinhado com os passos e
+            com o formulário ao lado (no desktop; no celular fica centralizado
+            como os títulos das outras dobras). */}
         <div className="mj-form__aside">
-          <p className="mj-form__tag">Próximo passo</p>
-          <p className="mj-form__headline">
-            Faltam poucos segundos para você deixar a estagnação para trás.
-          </p>
+          <div className="mj-form__head">
+            <h2 id="mj-form-title" className="mj-form__title">
+              Solicite Seu Plano de Captação Personalizado
+            </h2>
+            <p className="mj-form__sub">
+              Responda rapidamente às perguntas abaixo para que nosso time entenda o gargalo
+              atual do seu escritório e prepare o projeto da sua nova engrenagem de clientes.
+            </p>
+          </div>
 
           <ol className="mj-steps">
             {passos.map((passo) => (

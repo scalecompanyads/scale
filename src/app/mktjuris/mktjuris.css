@@ -423,6 +423,9 @@ html:has(.mj-page) {
   background: #000;
 }
 
+/* Título e subtítulo abrem a coluna da esquerda (acima dos passos). No
+ * celular, centralizados como os títulos das outras dobras; no desktop,
+ * alinhados à esquerda com os passos e com o formulário ao lado. */
 .mj-form__head {
   max-width: 54rem;
   margin: 0 auto;
@@ -458,31 +461,9 @@ html:has(.mj-page) {
 .mj-form__grid {
   display: grid;
   gap: 2.5rem;
-  margin-top: 2.5rem;
 }
 
-/* Coluna da esquerda: tagline, headline em caixa alta e os dois passos. */
-
-.mj-form__tag {
-  margin: 0 0 0.75rem;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #7ea6ff;
-}
-
-.mj-form__headline {
-  margin: 0;
-  font-family: var(--font-roboto), Roboto, var(--font-inter), system-ui, sans-serif;
-  font-weight: 800;
-  font-size: clamp(1.25rem, 5vw, 1.625rem);
-  line-height: 1.2;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  color: #fff;
-  text-wrap: balance;
-}
+/* Coluna da esquerda: o cabeçalho da dobra e os dois passos. */
 
 /* Passos: dois painéis simples, título e texto. */
 
@@ -715,16 +696,21 @@ html:has(.mj-page) {
     padding: 5rem var(--mj-gutter) 6rem;
   }
 
+  .mj-form__head {
+    max-width: none;
+    margin: 0;
+    text-align: left;
+  }
+
   .mj-form__title {
-    font-size: clamp(2.25rem, 3vw, 3rem);
+    /* Numa coluna de ~33rem, 44 caracteres fecham em 3 linhas. */
+    font-size: clamp(2rem, 2.6vw, 2.75rem);
   }
 
   .mj-form__sub {
-    /* Largura calibrada para o texto fechar em duas linhas iguais. */
-    max-width: 52rem;
-    margin-inline: auto;
+    margin-inline: 0;
     font-size: 1.125rem;
-    text-wrap: balance;
+    text-wrap: pretty;
   }
 
   /* Dobra centralizada, com respiro nas laterais (diferente da hero). */
@@ -733,11 +719,7 @@ html:has(.mj-page) {
     gap: clamp(3rem, 6vw, 6rem);
     align-items: start;
     max-width: 68rem;
-    margin: 3.5rem auto 0;
-  }
-
-  .mj-form__headline {
-    font-size: clamp(1.5rem, 1.9vw, 2rem);
+    margin: 0 auto;
   }
 
   .mj-steps {
