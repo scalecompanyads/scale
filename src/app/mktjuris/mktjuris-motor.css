@@ -9,7 +9,7 @@
  * desfoca por trás, senão o glass some no branco chapado. */
 .mj-motor {
   position: relative;
-  padding: 4rem 1.25rem 4.5rem;
+  padding: 4rem var(--mj-gutter) 4.5rem;
   background:
     radial-gradient(38rem 24rem at 12% 70%, rgba(88, 141, 255, 0.14), transparent 70%),
     radial-gradient(34rem 22rem at 88% 35%, rgba(58, 67, 227, 0.12), transparent 70%),
@@ -571,7 +571,7 @@
 
 @media (min-width: 1024px) {
   .mj-motor {
-    padding: 6rem clamp(1.5rem, 3.5vw, 4rem) 7rem;
+    padding: 6rem var(--mj-gutter) 7rem;
   }
 
   .mj-motor__title {

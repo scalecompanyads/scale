@@ -15,10 +15,22 @@ html:has(.mj-page) {
 }
 
 .mj-page {
+  /* Recuo lateral de TODAS as dobras (hero, formulário, motor, depoimentos,
+   * time, FAQ, rodapé). Definido uma vez para que as bordas do conteúdo
+   * alinhem de cima a baixo; quem quiser mexer no respiro lateral mexe aqui. */
+  --mj-gutter: 1.25rem;
   min-height: 100svh;
   background: #000;
   color: #f7f8fc;
   font-family: var(--font-inter), Inter, system-ui, sans-serif;
+}
+
+@media (min-width: 1024px) {
+  .mj-page {
+    /* 65px em 1440, 86px em 1920, teto de 96px (era 3.5vw com teto de 64px:
+     * 50px em 1440, 64px em 1920). */
+    --mj-gutter: clamp(2rem, 4.5vw, 6rem);
+  }
 }
 
 .mj-hero {
@@ -59,7 +71,7 @@ html:has(.mj-page) {
   /* Sobe para dentro do fade da foto: o logo nasce sobre a base dos braços
    * já escurecida, então a hero encurta sem cortar a foto. */
   margin-top: -7rem;
-  padding: 0 1.25rem 3rem;
+  padding: 0 var(--mj-gutter) 3rem;
   text-align: center;
 }
 
@@ -310,9 +322,10 @@ html:has(.mj-page) {
     height: 100%;
     max-height: none;
     aspect-ratio: auto;
-    /* 64% é a coluna da pessoa na foto: mantém-na nessa posição em qualquer
-     * proporção de tela, e o texto fica sempre à esquerda dela. */
-    object-position: 64% 50%;
+    /* 69% é a coluna da pessoa na foto (rosto em ~70%, tronco em ~68%):
+     * mantém-na nessa posição em qualquer proporção de tela, e o texto fica
+     * sempre à esquerda dela. */
+    object-position: 69% 50%;
   }
 
   .mj-hero__content {
@@ -323,7 +336,7 @@ html:has(.mj-page) {
     margin-top: 0;
     /* O padding de baixo reserva o espaço das faixas: o conteúdo continua
      * centralizado, mas nunca desce em cima delas. */
-    padding: 3rem clamp(1.5rem, 3.5vw, 4rem) 6.5rem;
+    padding: 3rem var(--mj-gutter) 6.5rem;
     text-align: left;
   }
 
@@ -390,7 +403,7 @@ html:has(.mj-page) {
 
 .mj-form {
   position: relative;
-  padding: 3.5rem 1.25rem 4rem;
+  padding: 3.5rem var(--mj-gutter) 4rem;
   background: #000;
 }
 
@@ -683,7 +696,7 @@ html:has(.mj-page) {
 
 @media (min-width: 1024px) {
   .mj-form {
-    padding: 5rem clamp(1.5rem, 3.5vw, 4rem) 6rem;
+    padding: 5rem var(--mj-gutter) 6rem;
   }
 
   .mj-form__title {

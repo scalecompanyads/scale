@@ -7,7 +7,7 @@
   display: grid;
   place-items: center;
   min-height: 62svh;
-  padding: 4rem 1.25rem;
+  padding: 4rem var(--mj-gutter);
   overflow: hidden;
   background: #000;
   color: #fff;
@@ -56,7 +56,7 @@
 @media (min-width: 1024px) {
   .mj-team {
     min-height: 72vh;
-    padding: 6rem clamp(1.5rem, 3.5vw, 4rem);
+    padding: 6rem var(--mj-gutter);
   }
 
   .mj-team__title {

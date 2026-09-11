@@ -14,7 +14,7 @@
 .mj-dep__head {
   max-width: 54rem;
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 var(--mj-gutter);
   text-align: center;
 }
 
@@ -52,10 +52,10 @@
   display: flex;
   gap: 0.75rem;
   margin: 2rem 0 0;
-  padding: 0 1.25rem 0.75rem;
+  padding: 0 var(--mj-gutter) 0.75rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: 1.25rem;
+  scroll-padding-inline: var(--mj-gutter);
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
@@ -111,7 +111,7 @@
     gap: 1rem;
     max-width: 72rem;
     margin: 2.5rem auto 0;
-    padding: 0 1.5rem;
+    padding: 0 var(--mj-gutter);
     overflow: visible;
   }
 
@@ -166,7 +166,7 @@
   .mj-dep__layout {
     gap: 1.25rem;
     margin-top: 3.5rem;
-    padding: 0 clamp(1.5rem, 3.5vw, 4rem);
+    padding: 0 var(--mj-gutter);
   }
 
   .mj-dep__row {
@@ -192,7 +192,7 @@
   display: flex;
   justify-content: center;
   margin-top: 2.5rem;
-  padding: 0 1.25rem;
+  padding: 0 var(--mj-gutter);
 }
 
 @media (min-width: 1024px) {
