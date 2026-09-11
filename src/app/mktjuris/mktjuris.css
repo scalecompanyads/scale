@@ -351,10 +351,10 @@ html:has(.mj-page) {
     max-width: 52%;
     margin-top: 0;
     /* O padding de baixo reserva o espaço das faixas: o conteúdo continua
-     * centralizado, mas nunca desce em cima delas. À esquerda o texto entra
-     * um pouco mais que o recuo das outras dobras (94px em 1440, 125px em
-     * 1920, contra 65 e 86), acompanhando a pessoa que foi para a direita. */
-    padding: 3rem var(--mj-gutter) 6.5rem clamp(var(--mj-gutter), 6.5vw, 8rem);
+     * centralizado, mas nunca desce em cima delas. Nas laterais, o mesmo
+     * recuo das outras dobras: a borda esquerda do texto alinha com o resto
+     * da página. */
+    padding: 3rem var(--mj-gutter) 6.5rem;
     text-align: left;
   }
 
@@ -383,10 +383,10 @@ html:has(.mj-page) {
   }
 
   .mj-hero__title {
-    /* 38px em 1024, 48px em 1280, 54px em 1440, teto de 68px a partir de 1813.
+    /* 34px em 1024, 42px em 1280, 48px em 1440, teto de 60px a partir de 1818.
      * A coluna de texto tem 52% da tela menos o recuo; com 71 caracteres a
-     * head fecha em 3 linhas a partir de 1440 e em 4 abaixo disso. */
-    font-size: clamp(2.375rem, 3.75vw, 4.25rem);
+     * head fecha em 3 ou 4 linhas. */
+    font-size: clamp(2.125rem, 3.3vw, 3.75rem);
     line-height: 1.06;
   }
 
