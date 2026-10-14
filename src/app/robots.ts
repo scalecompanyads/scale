@@ -10,6 +10,7 @@ const BLOQUEIO_GERAL = [
   "/scale-advogados-topo",
   "/scale-class",
   "/mktjuris",
+  "/mktjuris-2",
 ];
 
 // ---------------------------------------------------------------------------

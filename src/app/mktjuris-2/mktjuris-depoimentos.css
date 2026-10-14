@@ -1,0 +1,264 @@
+/* /mktjuris — Dobra 4: depoimentos (prints de WhatsApp).
+ *
+ * Nenhum print é cortado, nunca: a imagem sempre ocupa a largura do card e a
+ * altura natural (width 100%, height auto). Desktop em mosaico de colunas,
+ * que acomoda retrato, paisagem e quadrado lado a lado; mobile em carrossel
+ * com snap, um print inteiro por vez. Clique abre o lightbox. */
+
+.mj-dep {
+  padding: 4rem 0 4.5rem;
+  background: #000;
+  color: #f7f8fc;
+}
+
+.mj-dep__head {
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: 0 var(--mj-gutter);
+  text-align: center;
+}
+
+.mj-dep__title {
+  margin: 0;
+  font-family: var(--font-roboto), Roboto, var(--font-inter), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 7.2vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  background: linear-gradient(100deg, #4f7dff 0%, #8fb8ff 30%, #4c6cf5 55%, #8fb8ff 80%, #3a43e3 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.mj-dep__sub {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #f7f8fc;
+  text-wrap: pretty;
+}
+
+/* --- Mobile: carrossel com snap ----------------------------------------- */
+/* As duas linhas e a pilha viram uma faixa horizontal só: cada card é um
+ * slide de 82vw, e a pilha das paisagens é "achatada" (display: contents)
+ * para que seus dois cards também sejam slides. */
+
+.mj-dep__layout {
+  display: flex;
+  gap: 0.75rem;
+  margin: 2rem 0 0;
+  padding: 0 var(--mj-gutter) 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--mj-gutter);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.mj-dep__layout::-webkit-scrollbar {
+  display: none;
+}
+
+.mj-dep__row,
+.mj-dep__pilha {
+  display: contents;
+}
+
+.mj-dep__card {
+  display: block;
+  flex: 0 0 82vw;
+  max-width: 24rem;
+  align-self: center;
+  scroll-snap-align: start;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: #101317;
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.mj-dep__card:hover,
+.mj-dep__card:focus-visible {
+  border-color: rgba(88, 141, 255, 0.6);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* A regra da seção: nada cortado. No mobile o print inteiro tem de caber na
+ * tela, então a altura é limitada a 72svh e a largura acompanha (retrato
+ * fica centralizado no card; paisagem ocupa a largura toda). */
+.mj-dep__img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 72svh;
+  margin: 0 auto;
+}
+
+/* --- Tablet: duas colunas ------------------------------------------------ */
+
+@media (min-width: 640px) {
+  .mj-dep__layout {
+    display: grid;
+    gap: 1rem;
+    max-width: 72rem;
+    margin: 2.5rem auto 0;
+    padding: 0 var(--mj-gutter);
+    overflow: visible;
+  }
+
+  .mj-dep__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .mj-dep__pilha {
+    display: grid;
+    grid-column: 1 / -1;
+    gap: 1rem;
+  }
+
+  .mj-dep__card {
+    flex: none;
+    max-width: none;
+    align-self: auto;
+  }
+
+  /* Do tablet para cima volta a regra simples: largura do card, altura natural. */
+  .mj-dep__img {
+    width: 100%;
+    max-height: none;
+  }
+}
+
+/* --- Desktop: duas linhas fechadas -------------------------------------- */
+/* Linha 1: os quatro retratos, mesma proporção, mesma altura.
+ * Linha 2: quadrado | duas paisagens empilhadas | quadrado. Com três colunas
+ * iguais, as proporções dos prints (1:1, 2,4:1 sobre 1,9:1, 1:1) fecham na
+ * mesma altura, a menos de alguns pixels. */
+
+@media (min-width: 1024px) {
+  .mj-dep {
+    padding: 6rem 0 7rem;
+  }
+
+  .mj-dep__title {
+    font-size: clamp(2.25rem, 3vw, 3rem);
+  }
+
+  .mj-dep__sub {
+    max-width: 48rem;
+    margin-inline: auto;
+    font-size: 1.125rem;
+    text-wrap: balance;
+  }
+
+  .mj-dep__layout {
+    gap: 1.25rem;
+    margin-top: 3.5rem;
+    padding: 0 var(--mj-gutter);
+  }
+
+  .mj-dep__row {
+    gap: 1.25rem;
+  }
+
+  .mj-dep__row--retratos {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .mj-dep__row--mistos {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+  }
+
+  .mj-dep__pilha {
+    grid-column: auto;
+    gap: 1.25rem;
+  }
+}
+
+.mj-dep__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.5rem;
+  padding: 0 var(--mj-gutter);
+}
+
+@media (min-width: 1024px) {
+  .mj-dep__cta {
+    margin-top: 3.5rem;
+  }
+}
+
+/* --- Lightbox ------------------------------------------------------------ */
+
+.mj-dep__lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.9);
+  cursor: zoom-out;
+  animation: mj-dep-fade 0.18s ease-out;
+}
+
+@keyframes mj-dep-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* A imagem inteira, do tamanho que a tela permitir, sem corte. */
+.mj-dep__zoom {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100svh - 2rem);
+  border-radius: 8px;
+  cursor: default;
+}
+
+.mj-dep__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(16, 19, 23, 0.9);
+  color: #fff;
+  cursor: pointer;
+}
+
+.mj-dep__close svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mj-dep__lightbox {
+    animation: none;
+  }
+
+  .mj-dep__card,
+  .mj-dep__card:hover {
+    transform: none;
+  }
+}
