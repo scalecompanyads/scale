@@ -19,12 +19,12 @@ const perguntas = [
   {
     pergunta: "O que exatamente vocês entregam?",
     resposta:
-      "Tudo, em um lugar só: marketing e posicionamento, tráfego pago no Google e na Meta, landing page de conversão, criativos (artes e vídeos), clone digital, inteligência artificial na triagem e no atendimento 24h, CRM para acompanhar cada lead e treinamento comercial para a sua equipe fechar mais.",
+      "Tudo, em um lugar só: marketing e posicionamento, tráfego pago no Google e no Instagram, landing page, criativos (artes e vídeos), clone digital, atendimento e triagem com IA 24h, CRM para acompanhar cada cliente e treinamento comercial para a sua equipe fechar mais.",
   },
   {
     pergunta: "Vou precisar contratar outra empresa junto?",
     resposta:
-      "Não. É exatamente isso que a Scale elimina. Marketing, tráfego, comercial, CRM, IA e clone ficam com um time só, que responde pelo resultado inteiro. Sem agência de um lado, software do outro e você no meio tentando fazer tudo conversar.",
+      "Não. Marketing jurídico, tráfego pago, atendimento com IA, CRM, treinamento comercial e clone digital ficam com a Scale. Você não precisa de uma agência, um sistema e um freelancer separados, e um time só responde pelo resultado.",
   },
   {
     pergunta: "Como funciona o filtro de curiosos?",
@@ -34,7 +34,7 @@ const perguntas = [
   {
     pergunta: "Preciso ter equipe de marketing ou aparecer em vídeo?",
     resposta:
-      "Não. A operação é nossa: estratégia, criação, mídia, tecnologia, IA e otimização. Você recebe os leads qualificados e participa das decisões e aprovações. Para o vídeo, existe o clone digital: a sua imagem e a sua voz no conteúdo, sem você precisar gravar toda semana.",
+      "Não. A operação é nossa: estratégia, criação, anúncios, tecnologia e IA. Você recebe os contatos já triados e aprova o que vai ao ar. Para os vídeos, existe o clone digital: criado com IA a partir da sua imagem e da sua voz, sem você precisar gravar toda semana.",
   },
   {
     pergunta: "Vocês atendem qualquer área do direito?",

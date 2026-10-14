@@ -30,45 +30,45 @@ const momentos: Momento[] = [
   {
     hora: "02:14",
     frentes: ["IA"],
-    titulo: "Um lead chama de madrugada. A IA atende antes de ele procurar outro advogado.",
+    titulo: "Um cliente manda mensagem de madrugada. A IA responde na hora.",
     texto:
-      "Ela entende o caso, faz a triagem da sua área, preenche a ficha e marca a consulta na sua agenda. Você acorda com o compromisso marcado, não com uma mensagem sem resposta.",
+      "Ela pergunta o que aconteceu, faz as perguntas de triagem da sua área de atuação e marca a consulta na sua agenda. Você acorda com a consulta marcada, e o cliente não foi procurar outro advogado.",
     midia: "loop",
     video: "ia",
   },
   {
     hora: "08:00",
     frentes: ["CRM"],
-    titulo: "Você chega ao escritório e o funil já está em dia.",
+    titulo: "Você abre o CRM e vê em que etapa está cada cliente.",
     texto:
-      "Cada lead na etapa certa: novo, consulta marcada, contrato assinado. Ninguém se perde numa conversa de WhatsApp e nada depende da memória da secretária.",
+      "Novo contato, consulta marcada, contrato assinado. Nenhum cliente se perde no WhatsApp e você sabe quantos contratos estão perto de fechar.",
     midia: "loop",
     video: "funil",
   },
   {
     hora: "10:30",
     frentes: ["Comercial"],
-    titulo: "Sua equipe só conversa com quem já quer contratar.",
+    titulo: "Sua equipe atende quem já está pronto para contratar.",
     texto:
-      "Os casos chegam triados, com o histórico inteiro da conversa. E o nosso treinamento comercial ensina o seu time a ir do “quanto custa?” ao contrato assinado.",
+      "A conversa chega com todo o histórico do caso. E o nosso treinamento comercial ensina você e a sua equipe a responder o “quanto custa?” e fechar o contrato de honorários.",
     midia: "loop",
     video: "atendimento",
   },
   {
     hora: "15:00",
     frentes: ["Clone"],
-    titulo: "O vídeo de hoje foi ao ar. Você não gravou.",
+    titulo: "Um vídeo seu foi publicado hoje. Você não precisou gravar.",
     texto:
-      "Esse advogado não estava na frente da câmera. É o clone dele, feito pela Scale: o rosto, a voz e o jeito de falar, chamando pelo nome a cidade de quem assiste. Ative o som e tente achar a diferença.",
+      "O clone digital é criado com IA a partir da sua imagem e da sua voz. Você aprova o roteiro e o vídeo fica pronto, sem tirar tempo de audiência e atendimento. O vídeo ao lado foi feito assim. Ative o som.",
     midia: "clone",
     video: "clone",
   },
   {
     hora: "19:00",
-    frentes: ["Tráfego", "Marketing"],
-    titulo: "A verba de amanhã vai para o anúncio que deu contrato hoje.",
+    frentes: ["Tráfego pago", "Marketing"],
+    titulo: "Você sabe quanto custou cada cliente que fechou.",
     texto:
-      "Você vê quanto custou cada contrato, campanha por campanha, Meta e Google lado a lado. O que não fecha é cortado, o que fecha recebe mais. Criativo, landing page e mídia ficam com a gente.",
+      "Anúncios no Google e no Instagram para a sua área de atuação, dentro das regras da OAB. Você vê quanto investiu em cada campanha e quantos contratos ela trouxe. O que não traz cliente é cortado.",
     midia: "loop",
     video: "campanhas",
   },
@@ -233,11 +233,11 @@ export function DiaSection() {
       <div className="mj-dia__head">
         <p className="mj-dia__kicker">Marketing · Tráfego · Comercial · CRM · IA · Clone</p>
         <h2 id="mj-dia-title" className="mj-dia__title">
-          Imagine amanhã, no seu escritório, com as seis frentes rodando.
+          Como fica o dia do seu escritório com a Scale
         </h2>
         <p className="mj-dia__sub">
-          Nada aqui é promessa de slide. São as telas da nossa ferramenta, um clone que nós
-          fizemos e o print de quem já usa.
+          Veja cada parte funcionando: as telas da nossa ferramenta, um vídeo feito com clone
+          digital e o relato de uma cliente.
         </p>
       </div>
 
@@ -271,10 +271,10 @@ export function DiaSection() {
 
       <div className="mj-dia__fim">
         <p className="mj-dia__fim-texto">
-          E amanhã começa de novo, sem você coordenar fornecedor nenhum.
+          Tudo isso com uma empresa só, que responde pelo resultado.
         </p>
         <a href="#formulario" className="mj-btn">
-          Quero esse dia no meu escritório
+          Quero isso no meu escritório
           <svg className="mj-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M7 17 17 7" />
             <path d="M8 7h9v9" />

@@ -26,13 +26,13 @@ export function LpFooter() {
             className="mj-footer__logo"
           />
           <p className="mj-footer__headline">
-            Seis frentes.
+            Vamos cuidar da
             <br />
-            Um contrato.
+            sua captação?
           </p>
           <p className="mj-footer__text">
-            Agende o diagnóstico e descubra onde o seu escritório perde contrato hoje. Sem
-            compromisso, sem achismo.
+            Agende o diagnóstico e receba o plano de captação do seu escritório. Sem
+            compromisso.
           </p>
           <a href="#formulario" className="mj-btn mj-footer__cta">
             Agendar diagnóstico

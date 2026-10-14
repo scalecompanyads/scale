@@ -58,7 +58,7 @@ export function TeamSection() {
       </div>
 
       <h2 id="mj-team-title" className="mj-team__title">
-        Não é software com suporte por ticket. É gente, um time inteiro, cuidando do seu escritório.
+        Por trás da tecnologia, um time inteiro cuidando do seu escritório.
       </h2>
     </section>
   );

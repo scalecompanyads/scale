@@ -94,11 +94,11 @@ export function DepoimentosSection() {
     <section className="mj-dep" id="depoimentos" aria-labelledby="mj-dep-title">
       <div className="mj-dep__head">
         <h2 id="mj-dep-title" className="mj-dep__title">
-          R$ 144 mil num contrato só. 21 contratos em seis semanas.
+          Escritórios que já trabalham com a Scale
         </h2>
         <p className="mj-dep__sub">
-          Os números estão nos prints, direto do WhatsApp de escritórios que já têm a Scale
-          cuidando de tudo. Toque em um print para ler de perto.
+          Resultados enviados pelos próprios advogados no WhatsApp, como um contrato de R$ 144 mil
+          e 21 contratos fechados em seis semanas. Toque em um print para ler de perto.
         </p>
       </div>
 

@@ -53,11 +53,11 @@ function HeroPicture() {
 // Nesta variante as faixas alternam o que a Scale entrega com os números
 // da /mktjuris: a mensagem é "tudo em um lugar só".
 const numeros = [
-  "Marketing",
+  "Marketing jurídico",
   "Tráfego pago",
-  "Comercial",
+  "Atendimento com IA",
   "CRM",
-  "Inteligência artificial",
+  "Treinamento comercial",
   "Clone digital",
   "+700 clientes",
   "+ de 100M em honorários gerados",
@@ -115,9 +115,9 @@ function CtaIcon() {
 
 const passos = [
   {
-    titulo: "Mapeamento de cenário",
+    titulo: "Você preenche o formulário",
     descricao:
-      "Preencha os dados ao lado. Com eles vemos como o seu escritório capta hoje e se ele tem estrutura para receber as seis frentes de uma vez.",
+      "Com essas informações entendemos o tamanho do seu escritório e como ele consegue clientes hoje.",
     // Alvo: mapear e mirar o cenário.
     icone: (
       <>
@@ -128,9 +128,9 @@ const passos = [
     ),
   },
   {
-    titulo: "Reunião estratégica",
+    titulo: "Um especialista chama você",
     descricao:
-      "Em poucos minutos (em horário comercial), um especialista chama você no WhatsApp. Na reunião, apontamos onde o seu lead está morrendo hoje e saímos com o plano para tudo rodar em até 15 dias.",
+      "Em poucos minutos (em horário comercial), falamos com você pelo WhatsApp para marcar a reunião. Nela você recebe o plano do seu escritório, pronto para começar em até 15 dias.",
     // Calendário com check: a reunião agendada.
     icone: (
       <>
@@ -147,11 +147,11 @@ function FormSection() {
     <section className="mj-form" id="formulario" aria-labelledby="mj-form-title">
       <div className="mj-form__head">
         <h2 id="mj-form-title" className="mj-form__title">
-          Descubra quantos contratos você perde entre um fornecedor e outro
+          Solicite o diagnóstico da captação do seu escritório
         </h2>
         <p className="mj-form__sub">
-          São cinco perguntas. Com elas nosso time enxerga em que ponto, do anúncio ao contrato, o
-          seu escritório deixa dinheiro na mesa.
+          Responda cinco perguntas rápidas. Um especialista analisa como o seu escritório consegue
+          clientes hoje e mostra o que falta para crescer.
         </p>
       </div>
 
@@ -195,23 +195,23 @@ export default function MktJuris2Page() {
             className="mj-hero__logo"
           />
 
-          {/* Sem <br/> forçado: a head tem 70 caracteres e quebra em 3 ou 4
+          {/* Sem <br/> forçado: a head tem 72 caracteres e quebra em 3 ou 4
               linhas conforme a largura; o text-wrap: balance do CSS equilibra.
               Só o destaque não se parte (white-space: nowrap no accent). */}
           <h1 id="mj-hero-title" className="mj-hero__title">
-            Tráfego, marketing, comercial, CRM, IA e o seu clone.{" "}
-            <span className="mj-hero__accent">Num contrato só.</span>
+            Toda a captação de clientes do seu escritório, feita por{" "}
+            <span className="mj-hero__accent">uma empresa só</span>.
           </h1>
 
           <p className="mj-hero__sub">
-            Agência entrega lead. E quem atende às 2h da manhã? Quem cobra o cliente que sumiu?
-            Quem mede o que virou contrato? Na Scale é{" "}
-            <strong>a mesma equipe, do clique à assinatura</strong>.{" "}
-            <strong>+200 escritórios</strong> já rodam assim.
+            Marketing jurídico, tráfego pago, atendimento com IA, CRM, treinamento comercial e até
+            um clone seu para os vídeos. A Scale cuida de tudo,{" "}
+            <strong>do anúncio ao contrato de honorários assinado</strong>. Mais de{" "}
+            <strong>200 escritórios de advocacia</strong> já trabalham assim.
           </p>
 
           <a href="#formulario" className="mj-btn mj-hero__cta">
-            Quero tudo num contrato só
+            Quero a Scale no meu escritório
             <CtaIcon />
           </a>
 

@@ -10,9 +10,9 @@ const roboto = Roboto({
   weight: "variable",
 });
 
-const title = "Tráfego, marketing, comercial, CRM, IA e o seu clone. Num contrato só. | Scale Company";
+const title = "Toda a captação de clientes do seu escritório, feita por uma empresa só | Scale Company";
 const description =
-  "Agência entrega lead. E quem atende às 2h da manhã, cobra o cliente que sumiu e mede o que virou contrato? Na Scale é a mesma equipe, do clique à assinatura. +200 escritórios já rodam assim.";
+  "Marketing jurídico, tráfego pago, atendimento com IA, CRM, treinamento comercial e clone digital para escritórios de advocacia. Do anúncio ao contrato de honorários assinado.";
 
 export const metadata: Metadata = {
   title,
