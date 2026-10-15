@@ -2,6 +2,7 @@ import Image, { getImageProps } from "next/image";
 import { FacebookIcon, InstagramIcon, LinkedInIcon, YouTubeIcon } from "@/components/icons";
 import { ChatAtendimento } from "./ChatAtendimento";
 import { FeedbackBento, type Print } from "./FeedbackBento";
+import { JornadaPerdida, PecasScale } from "./GargaloAnimado";
 import { HeroFundo } from "./HeroFundo";
 import { KanbanGestao } from "./KanbanGestao";
 import { CtaButton, LeadModalProvider } from "./LeadModal";
@@ -84,12 +85,14 @@ const etapas: {
 // lados levam check: o comparativo é entre modelos de serviço, não um ataque
 // a concorrente. Os textos da agência falam do que é comum no modelo
 // ("nem sempre", "geralmente"), nunca de que ninguém entrega.
-// `nota` marca a linha com asterisco, explicado abaixo da tabela.
+// `nota` põe asterisco no item e `notaScale` no texto da coluna Scale;
+// cada marca é explicada abaixo da tabela.
 type Estado = "sim" | "alerta" | "nao";
 
 const comparativo: {
   item: string;
-  nota?: boolean;
+  nota?: string;
+  notaScale?: string;
   convencional: { estado: Estado; texto: string };
   scale: string;
 }[] = [
@@ -107,10 +110,11 @@ const comparativo: {
     item: "Criativos estáticos e em vídeo",
     convencional: { estado: "alerta", texto: "Varia conforme o plano; vídeo costuma ser à parte" },
     scale: "Estáticos, vídeos e clone digital com IA",
+    notaScale: "*",
   },
   {
     item: "CRM próprio com IA",
-    nota: true,
+    nota: "**",
     convencional: { estado: "nao", texto: "Geralmente fora do escopo" },
     scale: "Integrado às campanhas e ao atendimento",
   },
@@ -226,48 +230,10 @@ const redes = [
   { label: "YouTube", href: "https://www.youtube.com/@scalecompanyassessoria", Icon: YouTubeIcon },
 ];
 
-// Foto da hero com direção de arte: a horizontal (16:10) no desktop e a
-// vertical (≈4:5) no celular, na mesma media query que muda o quadro no CSS
-// (max-width: 699px). O <picture> faz o navegador baixar só uma. É o LCP da
-// página: carrega já. Trocou uma foto? Troque o NOME do arquivo junto (cache
-// de 31 dias do otimizador, ver mktjuris/page.tsx).
+// Corte do celular: mesma media query do CSS (max-width: 699px).
 const HERO_MOBILE = "(max-width: 699px)";
 
-function HeroFoto() {
-  const comum = {
-    alt: "Gabriel Dias, Pedro Clark e Leonardo Carmo, sócios da Scale Company, no escritório",
-    quality: 90,
-  };
-  const {
-    props: { srcSet: celular },
-  } = getImageProps({
-    ...comum,
-    src: "/images/scale-adv-v3/hero-socios-mobile.jpg",
-    width: 1077,
-    height: 1329,
-    sizes: "100vw",
-  });
-  const {
-    props: { srcSet: desktop, ...resto },
-  } = getImageProps({
-    ...comum,
-    src: "/images/scale-adv-v3/hero-socios.jpg",
-    width: 1545,
-    height: 966,
-    sizes: "(min-width: 1100px) 1024px, 100vw",
-  });
-
-  return (
-    <picture>
-      <source media={HERO_MOBILE} srcSet={celular} />
-      <source srcSet={desktop} />
-      {/* eslint-disable-next-line jsx-a11y/alt-text -- o alt vem em `resto` */}
-      <img {...resto} className="sv3-hero__foto" loading="eager" fetchPriority="high" decoding="async" />
-    </picture>
-  );
-}
-
-// Mesma direção de arte da hero, para os cards: uma imagem no desktop e
+// Foto com direção de arte, para os cards: uma imagem no desktop e
 // outra no celular (max-width: 699px), o navegador baixa só a que usa. A
 // imagem preenche o pai (cover), como o <Midia>.
 function FotoArte({
@@ -309,7 +275,7 @@ const ROTULO_ESTADO: Record<Estado, string> = {
 
 /** Célula do comparativo: ícone do estado + texto que o explica. O rótulo do
  *  estado vai só para leitores de tela (na tela, o ícone diz isso). */
-function Marca({ estado, texto }: { estado: Estado; texto: string }) {
+function Marca({ estado, texto, nota }: { estado: Estado; texto: string; nota?: string }) {
   return (
     <>
       <span className={`sv3-mark sv3-mark--${estado}`} aria-hidden="true">
@@ -322,6 +288,7 @@ function Marca({ estado, texto }: { estado: Estado; texto: string }) {
       <span className="sv3-mark__texto">
         <span className="sr-only">{ROTULO_ESTADO[estado]} </span>
         {texto}
+        {nota ? <sup className="sv3-table__ast">{nota}</sup> : null}
       </span>
     </>
   );
@@ -359,12 +326,6 @@ export default function ScaleAdvV3Page() {
               </p>
               <CtaButton>Solicitar diagnóstico estratégico</CtaButton>
             </div>
-
-            {/* Quadro grande abaixo do botão: começa na primeira tela e segue
-                abaixo da dobra, puxando a rolagem. */}
-            <div className="sv3-hero__visual">
-              <HeroFoto />
-            </div>
           </div>
         </section>
 
@@ -372,8 +333,8 @@ export default function ScaleAdvV3Page() {
         <section className="sv3-sec sv3-sec--dark sv3-auth" aria-labelledby="sv3-auth-title">
           <div className="sv3-wrap sv3-split">
             <h2 id="sv3-auth-title" className="sv3-title sv3-title--md">
-              Mais de <strong>700 escritórios</strong> já passaram pela Scale.{" "}
-              <em>Hoje, quase 150 advogados seguem crescendo ao nosso lado.</em>
+              <strong>+150 Advogados</strong> confiam e{" "}
+              <em>seguem crescendo ao nosso lado.</em>
             </h2>
             <p className="sv3-lead">
               São mais de seis anos desenvolvendo estratégias de marketing e processos de aquisição
@@ -403,13 +364,7 @@ export default function ScaleAdvV3Page() {
             <div className="sv3-contrast">
               <article className="sv3-contrast__card sv3-contrast__card--comum">
                 <div className="sv3-contrast__media">
-                  <Midia
-                    label="Celular com mensagens de leads sem resposta, notificações acumuladas"
-                    src="/images/scale-adv-v3/gargalo-cenario-comum.png"
-                    alt="Jornada do lead sem estrutura: anúncio, lead, duas horas de espera, cliente irritado e lead perdido"
-                    sizes="(min-width: 1400px) 660px, (min-width: 900px) 45vw, 100vw"
-                    tom="claro"
-                  />
+                  <JornadaPerdida />
                 </div>
                 <div className="sv3-contrast__body">
                   <p className="sv3-tag">O cenário comum</p>
@@ -422,12 +377,7 @@ export default function ScaleAdvV3Page() {
 
               <article className="sv3-contrast__card sv3-contrast__card--scale">
                 <div className="sv3-contrast__media">
-                  <Midia
-                    label="Equipe do escritório atendendo com o CRM aberto na tela"
-                    src="/images/scale-adv-v3/gargalo-proposta-scale.webp"
-                    alt="Campanha, CRM, atendimento inicial, acompanhamento e treinamento comercial encaixados como peças de um quebra-cabeça"
-                    sizes="(min-width: 1400px) 660px, (min-width: 900px) 45vw, 100vw"
-                  />
+                  <PecasScale />
                 </div>
                 <div className="sv3-contrast__body">
                   <p className="sv3-tag sv3-tag--blue">A proposta da Scale</p>
@@ -502,18 +452,18 @@ export default function ScaleAdvV3Page() {
             <div className="sv3-head">
               <Eyebrow escuro>Diferenciais</Eyebrow>
               <h2 id="sv3-dif-title" className="sv3-title sv3-title--xl">
-                Três frentes. <strong>Uma única operação</strong> <em>trabalhando pelo seu escritório.</em>
+                Quatro frentes. <strong>Uma única operação</strong> <em>trabalhando pelo seu escritório.</em>
               </h2>
             </div>
 
             <div className="sv3-pillars">
-              <article className="sv3-pillar sv3-pillar--wide">
+              <article className="sv3-pillar">
                 <div className="sv3-pillar__media sv3-pillar__media--tec">
                   <FotoArte
-                    desktop={{ src: "/images/scale-adv-v3/tecnologia-ecossistema.jpg", w: 2035, h: 1084 }}
+                    desktop={{ src: "/images/scale-adv-v3/tecnologia-ecossistema-2.jpg", w: 1010, h: 1139 }}
                     celular={{ src: "/images/scale-adv-v3/tecnologia-ecossistema-mobile.png", w: 1672, h: 941 }}
                     alt="Ecossistema da Scale: anúncios, contatos e leads, relatórios, IA e automação, CRM com funil de vendas, WhatsApp e treinamentos conectados à plataforma"
-                    sizes="(min-width: 1400px) 1360px, 100vw"
+                    sizes="(min-width: 1400px) 680px, (min-width: 900px) 50vw, 100vw"
                   />
                 </div>
                 <div className="sv3-pillar__panel">
@@ -571,6 +521,28 @@ export default function ScaleAdvV3Page() {
                     A Scale oferece treinamento e direcionamento comercial para ajudar sua equipe a
                     atender com mais segurança, contornar objeções e aproveitar melhor cada
                     oportunidade recebida.
+                  </p>
+                </div>
+              </article>
+
+              <article className="sv3-pillar">
+                <div className="sv3-pillar__media sv3-pillar__media--clone">
+                  <Midia
+                    label="Clone de IA: o advogado gravando em estúdio e, ao lado, o clone digital dele num anúncio vertical no celular"
+                    src="/images/scale-adv-v3/clone-ia-anuncio-poster.webp"
+                    video="/scale-adv-v3/clone-ia-anuncio.mp4"
+                    sizes="(min-width: 1400px) 680px, (min-width: 900px) 50vw, 100vw"
+                  />
+                </div>
+                <div className="sv3-pillar__panel">
+                  <p className="sv3-pillar__num">04 / Clone de IA</p>
+                  <h3 className="sv3-pillar__title">
+                    Seu clone digital com IA <strong>estrelando os seus anúncios.</strong>
+                  </h3>
+                  <p className="sv3-pillar__text">
+                    A partir de uma gravação sua, criamos um clone com inteligência artificial que
+                    dá rosto e voz a novos anúncios, sem você voltar ao estúdio a cada campanha.
+                    Serviço Scale, cobrado à parte.
                   </p>
                 </div>
               </article>
@@ -632,19 +604,23 @@ export default function ScaleAdvV3Page() {
                   <span role="rowheader" className="sv3-table__item">
                     <span>
                       {linha.item}
-                      {linha.nota ? <sup className="sv3-table__ast">*</sup> : null}
+                      {linha.nota ? <sup className="sv3-table__ast">{linha.nota}</sup> : null}
                     </span>
                   </span>
                   <span role="cell" className="sv3-table__conv">
                     <Marca estado={linha.convencional.estado} texto={linha.convencional.texto} />
                   </span>
                   <span role="cell" className="sv3-table__scale">
-                    <Marca estado="sim" texto={linha.scale} />
+                    <Marca estado="sim" texto={linha.scale} nota={linha.notaScale} />
                   </span>
                 </div>
               ))}
             </div>
-            <p className="sv3-table__nota">* CRM é um produto Scale, assinado à parte.</p>
+            <p className="sv3-table__nota">
+              * Clone digital com IA é um serviço Scale, cobrado à parte.
+              <br />
+              ** CRM é um produto Scale, assinado à parte.
+            </p>
 
             <div className="sv3-comp-close">
               <p className="sv3-closing sv3-closing--dark">
@@ -727,7 +703,10 @@ export default function ScaleAdvV3Page() {
               <h3 className="sv3-subtitle">
                 Feedbacks <em>espontâneos</em>
               </h3>
-              <p className="sv3-small">Mensagens enviadas por clientes nos grupos de acompanhamento.</p>
+              <p className="sv3-small">
+                Mensagens enviadas por clientes nos grupos de acompanhamento. Clique em um print
+                para ampliar.
+              </p>
             </div>
           </div>
 

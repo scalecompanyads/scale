@@ -5,7 +5,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 // Bento dos feedbacks espontâneos. Cada print fica inteiro (contain) num card
 // branco — recortar cortaria texto — e o tamanho do card muda conforme o
-// formato (ver "Bento dos feedbacks" no CSS). Clicar num print abre em tela
+// formato (ver "Bento dos feedbacks" no CSS). Uma lupa no canto de cada card
+// avisa que ele amplia (sempre visível: no celular não há hover). Clicar num print abre em tela
 // cheia num <dialog>: fecha no X, no Esc ou clicando fora; setas (teclado ou
 // botões) passam para o anterior/próximo.
 export type Print = { area: string; file: string; w: number; h: number; alt: string };
@@ -64,6 +65,12 @@ export function FeedbackBento({ prints }: { prints: Print[] }) {
               sizes={p.area.startsWith("p") ? "(min-width: 900px) 680px, 100vw" : "(min-width: 900px) 340px, 50vw"}
               className="sv3-bento__img"
             />
+            <span className="sv3-bento__lupa" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="11" cy="11" r="6.5" />
+                <path d="m20 20-4.2-4.2M11 8.5v5M8.5 11h5" />
+              </svg>
+            </span>
           </button>
         ))}
       </div>
