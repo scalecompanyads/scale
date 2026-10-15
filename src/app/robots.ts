@@ -11,6 +11,7 @@ const BLOQUEIO_GERAL = [
   "/scale-class",
   "/mktjuris",
   "/mktjuris-2",
+  "/scale-adv-v3",
 ];
 
 // ---------------------------------------------------------------------------
