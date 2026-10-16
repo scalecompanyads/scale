@@ -333,7 +333,7 @@ export default function ScaleAdvV3Page() {
         <section className="sv3-sec sv3-sec--dark sv3-auth" aria-labelledby="sv3-auth-title">
           <div className="sv3-wrap sv3-split">
             <h2 id="sv3-auth-title" className="sv3-title sv3-title--md">
-              <strong>+150 Advogados</strong> confiam e{" "}
+              <strong>+200 Advogados</strong> confiam e{" "}
               <em>seguem crescendo ao nosso lado.</em>
             </h2>
             <p className="sv3-lead">

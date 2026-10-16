@@ -3010,7 +3010,7 @@ html:has(.sv3-zoom[open]) {
 
 .sv3-modal {
   width: 100%;
-  max-width: min(34rem, calc(100vw - 2rem));
+  max-width: min(36rem, calc(100vw - 2rem));
   max-height: calc(100dvh - 2rem);
   margin: auto;
   padding: 0;
@@ -3045,7 +3045,7 @@ html:has(.sv3-zoom[open]) {
 .sv3-modal__panel {
   position: relative;
   max-height: calc(100dvh - 2rem);
-  padding: clamp(1.5rem, 4vw, 2.5rem);
+  padding: clamp(1.25rem, 4vw, 2.25rem);
   overflow-y: auto;
   border-radius: 24px;
   background: #fff;
@@ -3075,34 +3075,59 @@ html:has(.sv3-zoom[open]) {
   height: 1.1rem;
 }
 
+/* Cabeçalho do formulário centralizado. A etiqueta, que divide a linha com o
+ * X, tem respiro dos dois lados para não encostar nele, e tudo é compacto o bastante para o formulário
+ * inteiro caber na tela sem rolar (desktop e celular comum). */
 .sv3-form .sv3-eyebrow {
-  margin-bottom: 1rem;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  padding-inline: 2.5rem;
+  letter-spacing: 0.12em;
 }
 
 .sv3-form__title {
-  margin: 0 0 0.75rem;
-  padding-right: 2.5rem;
-  font-size: clamp(1.5rem, 3.2vw, 2rem);
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.4rem, 3vw, 1.85rem);
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: -0.035em;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .sv3-form__text {
-  margin: 0 0 1.5rem;
-  font-size: 0.95rem;
-  line-height: 1.55;
+  max-width: 28rem;
+  margin: 0 auto 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
   color: #5a5a55;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .sv3-form__fields {
   display: grid;
-  gap: 0.9rem;
+  gap: 0.75rem;
+}
+
+/* Desktop: duas colunas (nome na linha inteira). Corta a altura do
+ * formulário quase pela metade. */
+@media (min-width: 700px) {
+  .sv3-form__fields {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem 0.9rem;
+  }
+
+  .sv3-form__fields > :first-child {
+    grid-column: 1 / -1;
+  }
 }
 
 .sv3-field {
   display: grid;
-  gap: 0.4rem;
+  align-content: start;
+  gap: 0.35rem;
 }
 
 .sv3-field__label {
@@ -3114,7 +3139,7 @@ html:has(.sv3-zoom[open]) {
 .sv3-field input,
 .sv3-field select {
   width: 100%;
-  height: 3.1rem;
+  height: 2.85rem;
   padding: 0 1rem;
   border: 1px solid #d9d9d3;
   border-radius: 12px;
@@ -3193,12 +3218,84 @@ html:has(.sv3-zoom[open]) {
 }
 
 .sv3-form .sv3-btn {
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
+}
+
+/* Celular: o X fica menor e encostado no canto, e o botão perde um pouco
+ * de recuo para o texto caber numa linha. */
+@media (max-width: 699px) {
+  .sv3-modal__close {
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  .sv3-form .sv3-btn {
+    gap: 0.6rem;
+    padding-left: 0.9rem;
+    font-size: 0.92rem;
+  }
 }
 
 .sv3-form__legal {
-  margin: 1rem 0 0;
-  font-size: 0.75rem;
-  line-height: 1.5;
+  margin: 0.75rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.45;
   color: #8a8a84;
+  text-align: center;
+}
+
+/* Tela baixa (celular pequeno, notebook com zoom): aperta mais um pouco. */
+@media (max-height: 720px) {
+  .sv3-modal,
+  .sv3-modal__panel {
+    max-height: calc(100dvh - 1rem);
+  }
+
+  .sv3-modal__panel {
+    padding-block: 1rem;
+  }
+
+  .sv3-form .sv3-eyebrow {
+    margin-bottom: 0.4rem;
+  }
+
+  .sv3-form__title {
+    margin-bottom: 0.4rem;
+    font-size: 1.3rem;
+  }
+
+  .sv3-form__text {
+    margin-bottom: 0.75rem;
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  .sv3-form__fields {
+    gap: 0.5rem 0.9rem;
+  }
+
+  .sv3-field {
+    gap: 0.25rem;
+  }
+
+  .sv3-field__label {
+    font-size: 0.76rem;
+  }
+
+  .sv3-field input,
+  .sv3-field select {
+    height: 2.5rem;
+  }
+
+  .sv3-form .sv3-btn {
+    margin-top: 0.85rem;
+  }
+
+  .sv3-form__legal {
+    margin-top: 0.55rem;
+    font-size: 0.68rem;
+    line-height: 1.35;
+  }
 }
