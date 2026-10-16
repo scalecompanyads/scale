@@ -1,0 +1,2015 @@
+/* /mktjuris-2 — visual "tecnologia e sofisticação".
+ *
+ * Referências organizadas assim (ver o PR/conversa de 16/10/2026):
+ * - abertura: foto com grade cujas células viram etiquetas enquanto o
+ *   fundo clareia, e a frase que entra por máscara (varsity.vc);
+ * - títulos: caixa alta fina, uma palavra em gradiente azul, linhas
+ *   desencontradas e etiquetas [ assim ] (Abyss);
+ * - logos: a cena se afasta, sobe a dobra e cada scroll traz uma logo ao
+ *   centro entre duas hélices; no fim ela esmaece sobre as frentes (varsity.vc);
+ * - frentes: slides laterais, um por vez com o scroll, mídia grande + texto;
+ * - cases: carrossel de cards que abrem os resultados (cases claros);
+ * - time: números enormes em lista e foto ao lado;
+ * - fecho: frase final gigante e o convite com o botão (sem rodapé).
+ *
+ * Regras da LP mantidas: raio máximo de 8px, superfícies chapadas (sem
+ * vidro), texto quase branco e gradiente só de azuis. Formulário, botão e a
+ * base da página continuam no mktjuris.css. */
+
+/* Encaixe de rolagem só perto do formulário da página (.m2-tf__encaixe é o
+ * único ponto); "proximity" não prende o scroll no resto. */
+html:has(.m2-page) {
+  scroll-snap-type: y proximity;
+}
+
+.m2-page {
+  --m2-linha: rgba(255, 255, 255, 0.12);
+  --m2-suave: rgba(247, 248, 252, 0.74);
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+/* ---- Peças comuns ----------------------------------------------------- */
+
+.m2-grad {
+  background: linear-gradient(90deg, #2340ff 0%, #3f7bff 50%, #8ccfff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.m2-tag {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--m2-suave);
+}
+
+/* Título em caixa alta fina, uma linha por <span>; a linha --recuo desloca
+ * para a direita, como nas referências da Abyss. */
+.m2-display {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-weight: 300;
+  font-size: clamp(2.25rem, 10vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: #f7f8fc;
+}
+
+.m2-display--claro {
+  color: #0b0d12;
+}
+
+.m2-display__linha--recuo {
+  padding-left: 10vw;
+}
+
+@media (min-width: 1024px) {
+  .m2-display__linha--recuo {
+    padding-left: clamp(6rem, 22vw, 24rem);
+  }
+}
+
+/* Placeholder de imagem a produzir: listras azuis e borda tracejada, para
+ * ninguém confundir com arte final. */
+.m2-ph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  border: 1px dashed rgba(140, 207, 255, 0.45);
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(135deg, rgba(63, 123, 255, 0.12) 0 10px, rgba(63, 123, 255, 0.04) 10px 20px),
+    #070b22;
+  color: var(--m2-suave);
+  text-align: center;
+}
+
+.m2-ph__tag {
+  padding: 0.2rem 0.45rem;
+  border-radius: 4px;
+  background: #2340ff;
+  color: #f7f8fc;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.m2-ph__texto {
+  max-width: 22rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+/* ====================================================================== */
+/* Abertura (referência: varsity.vc)                                       */
+/* ====================================================================== */
+
+.m2-abertura {
+  position: relative;
+}
+
+/* Trilho de scroll: a tela fica presa enquanto ele passa. Sete telas de
+ * altura: ~1,8 para a foto virar etiquetas, ~2,2 para as cinco falas (cerca
+ * de meia tela cada, o que um gesto de touchpad alcança), uma para a cena
+ * se afastar e a última para a dobra das logos subir por cima (.m2-logos). */
+.m2-abertura__trilho {
+  position: relative;
+  height: 700svh;
+}
+
+/* Barra do topo. No celular: sólida e no fluxo, acima do trilho, então a
+ * primeira rolada só tira a barra (referência: varsity.vc). No desktop:
+ * transparente sobre a foto (ver a media query mais abaixo). */
+.m2-abertura__topo {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 3.25rem;
+  padding: 0 var(--mj-gutter);
+  border-bottom: 1px solid rgba(11, 13, 18, 0.08);
+  background: #fff;
+  color: #0b0d12;
+}
+
+.m2-abertura__logo {
+  width: 6rem;
+  height: auto;
+}
+
+.m2-abertura__contato {
+  padding: 0.45rem 0.85rem;
+  border-radius: 0;
+  background: #2340ff;
+  color: #f7f8fc;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease;
+}
+
+.m2-abertura__contato:hover {
+  background: #3f7bff;
+}
+
+/* A tela presa. As variáveis vêm do JS a cada quadro de scroll:
+ * --m2-fundo (preto → cinza → branco), --m2-escuro e --m2-foto (0 a 1). */
+.m2-abertura__palco {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--m2-fundo, #000);
+  color: #0b0d12;
+}
+
+.m2-abertura__foto {
+  position: absolute;
+  inset: 0;
+  opacity: var(--m2-foto, 1);
+}
+
+.m2-abertura__img {
+  object-fit: cover;
+  object-position: 30% center;
+}
+
+/* Overlay de contraste para a frase de abertura: preto, por igual na foto
+ * toda (celular e desktop), e o escurecimento geral da fase 2 por cima. */
+.m2-abertura__foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+    rgba(0, 0, 0, calc(var(--m2-escuro, 0) * 0.75));
+  pointer-events: none;
+}
+
+/* Grade de fios 3x2, no celular também. As células têm as mesmas medidas
+ * que o JS usa para os blocos nascerem. */
+.m2-abertura__grade {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  opacity: var(--m2-foto, 1);
+  pointer-events: none;
+}
+
+.m2-abertura__grade i {
+  border-right: 1px solid rgba(255, 255, 255, 0.35);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.m2-abertura__grade i:nth-child(3n) {
+  border-right: 0;
+}
+
+/* A tela começa logo abaixo da barra do topo, então no primeiro quadro a
+ * base dela fica a uma barra de altura abaixo da dobra: o texto sobe essa
+ * altura para aparecer inteiro antes da primeira rolada. */
+.m2-abertura__inicio {
+  position: absolute;
+  left: var(--mj-gutter);
+  right: var(--mj-gutter);
+  bottom: calc(4.25rem + 1.5rem);
+  z-index: 2;
+  opacity: calc(1 - var(--m2-escuro, 0) * 1.4);
+  transform: translateY(calc(var(--m2-escuro, 0) * -2rem));
+}
+
+/* Linhas fixas (<br>), sem quebra. No celular a frase ocupa a largura toda,
+ * por cima da grade; no desktop cabe inteira no quadrado de baixo à
+ * esquerda (a fonte escala para "NOVOS CONTRATOS.", a linha mais longa,
+ * não passar do fio). */
+.m2-abertura__frase {
+  margin: 0;
+  white-space: nowrap;
+  font-weight: 500;
+  font-size: 9.2vw;
+  /* Folga para os acentos (Ó, Á, Í) não encostarem na linha de cima. */
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #f7f8fc;
+}
+
+.m2-abertura__rolar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.5rem 0 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--m2-suave);
+}
+
+.m2-abertura__mouse {
+  position: relative;
+  width: 1.125rem;
+  height: 1.75rem;
+  border: 1.5px solid currentColor;
+  border-radius: 8px;
+}
+
+.m2-abertura__mouse i {
+  position: absolute;
+  top: 0.3rem;
+  left: 50%;
+  width: 2px;
+  height: 0.4rem;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: currentColor;
+  animation: m2-rolar 1.6s ease-in-out infinite;
+}
+
+@keyframes m2-rolar {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0.55rem);
+  }
+}
+
+.m2-abertura__etiquetas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+/* Posição e tamanho vêm do JS (transform, width, height). */
+.m2-etiqueta {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  opacity: 0;
+  will-change: transform, width, height;
+}
+
+.m2-etiqueta > span {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: var(--m2-rotulo, 1);
+}
+
+.m2-etiqueta--gelo {
+  background: #dbe8ff;
+  color: #0b1a4a;
+}
+
+.m2-etiqueta--ceu {
+  background: #8ccfff;
+  color: #04123a;
+}
+
+.m2-etiqueta--royal {
+  background: #2340ff;
+  color: #f7f8fc;
+}
+
+.m2-etiqueta--marinho {
+  background: #0b1a4a;
+  color: #f7f8fc;
+}
+
+/* No celular não cabem todas sem cobrir a frase: fica só quem tem
+ * posição própria para o celular (`m` no IntroScroll). */
+@media (max-width: 1023px) {
+  .m2-etiqueta--so-desktop {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .m2-etiqueta--so-celular {
+    display: none;
+  }
+}
+
+/* Depois da última fala a cena se afasta (--m2-afasta de 0 a 1): a fala
+ * encolhe e desfoca, como uma câmera recuando. Enquanto a dobra das logos
+ * sobe por cima (--m2-cobre), o que está atrás sobe mais devagar e
+ * esmaece: é a paralaxe da passagem. */
+.m2-abertura__etiquetas {
+  transform: translateY(calc(var(--m2-cobre, 0) * -18vh));
+  opacity: calc(1 - var(--m2-cobre, 0) * 0.6);
+}
+
+.m2-abertura__falas {
+  transform: translateY(calc(var(--m2-cobre, 0) * -18vh)) scale(calc(1 - var(--m2-afasta, 0) * 0.42));
+  filter: blur(calc(var(--m2-afasta, 0) * 5px));
+  opacity: calc(1 - var(--m2-afasta, 0) * 0.3 - var(--m2-cobre, 0) * 0.5);
+}
+
+.m2-abertura__falas {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.m2-fala {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--mj-gutter);
+  font-weight: 500;
+  font-size: clamp(1.9rem, 8.5vw, 8.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-align: center;
+  text-transform: uppercase;
+  color: #0b0d12;
+}
+
+/* Cada linha é uma máscara: o texto sobe de dentro dela ao entrar e sai
+ * por cima ao dar lugar à próxima fala. */
+.m2-fala__linha {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.m2-fala__linha > span {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 0.85s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+.m2-fala__linha + .m2-fala__linha > span {
+  transition-delay: 0.08s;
+}
+
+.m2-fala.is-ativa .m2-fala__linha > span {
+  transform: none;
+}
+
+.m2-fala.is-passada .m2-fala__linha > span {
+  transform: translateY(-110%);
+}
+
+@media (min-width: 1024px) {
+  /* No desktop a barra não tem faixa: fica transparente por cima da foto
+   * e não ocupa espaço no fluxo (no celular ela é sólida e no fluxo). */
+  .m2-abertura__topo {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3.5rem;
+  }
+
+  .m2-abertura__logo {
+    width: 7rem;
+  }
+
+  .m2-abertura__inicio {
+    bottom: 2.5rem;
+  }
+
+  .m2-abertura__frase {
+    font-size: 2.85vw;
+  }
+
+  .m2-etiqueta > span {
+    font-size: 0.875rem;
+  }
+
+  .m2-fala {
+    font-size: clamp(3rem, 10.5vw, 8.5rem);
+  }
+}
+
+/* Movimento reduzido: o JS já pula para o estado final (fundo branco,
+ * etiquetas no lugar, última fala); aqui o trilho encolhe para uma tela. */
+@media (prefers-reduced-motion: reduce) {
+  .m2-abertura__trilho {
+    height: 100svh;
+  }
+
+  .m2-logos,
+  .m2-tf--embutido {
+    margin-top: 0;
+  }
+
+  .m2-tf--embutido {
+    height: 100svh;
+  }
+
+  .m2-logos {
+    height: auto;
+  }
+
+  .m2-logos__palco {
+    position: relative;
+  }
+
+  .m2-fala__linha > span {
+    transition: none;
+  }
+
+  .m2-abertura__mouse i {
+    animation: none;
+  }
+}
+
+/* ====================================================================== */
+/* Logos (referência: "We back early / and stay useful", varsity.vc)       */
+/* ====================================================================== */
+
+/* Trilho: sobe por cima da abertura (margem negativa de uma tela, encaixada
+ * na última tela do trilho de lá). Altura: uma tela presa, o percurso das
+ * logos (--m2-logos-passos telas) e uma tela para a dobra esmaecer. Só o
+ * palco tem fundo: o resto do trilho é transparente, e é por ali que as
+ * dobra do formulário (margem negativa, camada de baixo) aparece no sumiço. */
+.m2-logos {
+  position: relative;
+  z-index: 2;
+  height: calc((var(--m2-logos-passos, 3) + 2) * 100svh);
+  margin-top: -100svh;
+  color: #0b0d12;
+}
+
+.m2-logos__palco {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 32rem;
+  overflow: hidden;
+  background: #f4f5f8;
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.18);
+  opacity: calc(1 - var(--m2-some, 0));
+}
+
+.m2-logos__frase {
+  position: absolute;
+  z-index: 2;
+  left: var(--mj-gutter);
+  right: var(--mj-gutter);
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(2rem, 9vw, 4.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Celular: uma frase em cima, outra embaixo, e logos e hélices só na faixa
+ * do meio, para nada passar por cima do texto. */
+.m2-logos__frase--esq {
+  top: 7%;
+}
+
+.m2-logos__frase--dir {
+  bottom: 7%;
+}
+
+/* As pontas da coluna e das hélices somem num degradê fixo da cor do fundo,
+ * por cima (::after). Máscara (mask-image) sobre coisa que se mexe obriga a
+ * repintar a cada quadro, e era isso que travava o scroll. */
+.m2-logos__palco::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, #f4f5f8 18%, rgba(244, 245, 248, 0) 32%, rgba(244, 245, 248, 0) 68%, #f4f5f8 82%);
+  pointer-events: none;
+}
+
+.m2-logos__coluna {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Posição, escala e opacidade vêm do JS a cada quadro. */
+.m2-logos__item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  justify-content: center;
+  /* Cabe entre as hélices mesmo ampliada (escala 1,22 na da vez). */
+  width: 8.5rem;
+  will-change: transform, opacity;
+}
+
+/* Logos brancos (feitos para fundo escuro) pintados de preto aqui; a da vez
+ * se destaca pela escala e opacidade que o JS dá ao item. */
+.m2-logos__item img {
+  width: auto;
+  max-width: 100%;
+  height: 2.5rem;
+  object-fit: contain;
+  filter: brightness(0);
+}
+
+/* Hélices: o SVG tem o dobro da altura da tela e anda 20% dela por volta
+ * (o período do desenho), então o giro com o scroll emenda sem salto. */
+.m2-helice {
+  position: absolute;
+  top: 0;
+  z-index: 0;
+  width: 4rem;
+  height: 100%;
+  overflow: hidden;
+}
+
+.m2-helice--esq {
+  left: calc(50% - 9.5rem);
+}
+
+.m2-helice--dir {
+  right: calc(50% - 9.5rem);
+}
+
+.m2-helice__svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  transform: translate3d(0, calc(var(--m2-helice, 0) * -20%), 0);
+  will-change: transform;
+}
+
+@media (min-width: 1024px) {
+  .m2-logos__frase {
+    top: 50%;
+    bottom: auto;
+    font-size: clamp(2.75rem, 3.6vw, 4.5rem);
+    transform: translateY(-50%);
+  }
+
+  .m2-logos__frase--esq {
+    left: var(--mj-gutter);
+    right: auto;
+    text-align: left;
+  }
+
+  .m2-logos__frase--dir {
+    left: auto;
+    right: var(--mj-gutter);
+    text-align: right;
+  }
+
+  .m2-logos__palco::after {
+    background: linear-gradient(180deg, #f4f5f8 0%, rgba(244, 245, 248, 0) 14%, rgba(244, 245, 248, 0) 86%, #f4f5f8 100%);
+  }
+
+  .m2-logos__item {
+    width: 14rem;
+  }
+
+  .m2-logos__item img {
+    height: 3rem;
+  }
+
+  .m2-helice {
+    width: 6.5rem;
+  }
+
+  .m2-helice--esq {
+    left: calc(50% - 15rem);
+  }
+
+  .m2-helice--dir {
+    right: calc(50% - 15rem);
+  }
+}
+
+/* ====================================================================== */
+/* Frentes                                                                 */
+/* ====================================================================== */
+
+.m2-frentes {
+  --m2-linha: rgba(11, 13, 18, 0.12);
+  --m2-suave: #3d4250;
+  position: relative;
+  padding: 5rem var(--mj-gutter) 0;
+  background: #fff;
+  color: #0b0d12;
+}
+
+.m2-frentes .m2-display {
+  color: #0b0d12;
+}
+
+.m2-frentes__head {
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+.m2-frentes__head .m2-tag {
+  margin-bottom: 1.25rem;
+}
+
+/* Duas linhas fixas, sem quebra: a fonte é a que faz "UMA EMPRESA SÓ."
+ * caber com o recuo, do celular ao desktop. */
+.m2-frentes__titulo {
+  font-size: clamp(2rem, 8.4vw, 6rem);
+  white-space: nowrap;
+}
+
+.m2-frentes__titulo .m2-display__linha--recuo {
+  padding-left: 6vw;
+}
+
+.m2-frentes__sub {
+  margin: 1.5rem 0 0;
+  max-width: 34rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--m2-suave);
+}
+
+/* Trilho dos slides, com a tela presa: pouco mais de meia tela de rolagem
+ * por slide, para um gesto de touchpad bastar para passar um. */
+.m2-frentes__trilho {
+  height: calc(var(--m2-slides, 6) * 55svh + 45svh);
+  margin: 3rem calc(-1 * var(--mj-gutter)) 0;
+}
+
+.m2-frentes__palco {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100svh;
+  overflow: hidden;
+  padding: 4.5rem 0 5rem;
+}
+
+/* A fita anda um slide inteiro de cada vez (transição, não arrasto). Ela
+ * ocupa a largura toda da tela e a margem fica dentro de cada slide: assim
+ * o slide vizinho fica inteiro fora da tela, sem beirada aparecendo. */
+.m2-slides {
+  display: flex;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform: translateX(calc(var(--m2-ativa, 0) * -100%));
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.m2-slide {
+  flex: 0 0 100%;
+  padding: 0 max(var(--mj-gutter), (100% - 80rem) / 2);
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 1.75rem;
+  align-content: center;
+}
+
+.m2-slide__midia {
+  position: relative;
+  justify-self: start;
+  width: 100%;
+  height: 36svh;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #050a24;
+  box-shadow: 0 24px 60px rgba(11, 13, 18, 0.18);
+  transform: scale(0.94);
+  opacity: 0.4;
+  transition:
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.6s ease;
+}
+
+/* O clone é vertical, mas entra no mesmo quadro dos outros: o recorte fica
+ * no terço de cima, onde estão o rosto e a legenda. */
+.m2-slide__midia--clone video {
+  object-position: center 30%;
+}
+
+/* Foto em retrato (o mosaico de criativos, 997x1129): no celular fica com a
+ * altura do quadro e mostra o miolo; no desktop ganha a própria proporção. */
+.m2-slide__midia--foto img {
+  object-position: center 40%;
+}
+
+.m2-slide__midia video,
+.m2-slide__midia img,
+.m2-slide__midia .m2-ph {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.m2-slide__texto {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition:
+    opacity 0.5s ease 0.35s,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s;
+}
+
+.m2-slide.is-ativa .m2-slide__midia {
+  transform: none;
+  opacity: 1;
+}
+
+.m2-slide.is-ativa .m2-slide__texto {
+  opacity: 1;
+  transform: none;
+}
+
+.m2-slide__num {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: #2340ff;
+}
+
+.m2-slide__titulo {
+  margin: 0.5rem 0 0;
+  font-weight: 500;
+  font-size: clamp(1.875rem, 7vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: #0b0d12;
+}
+
+.m2-slide__desc {
+  margin: 0.85rem 0 0;
+  max-width: 30rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--m2-suave);
+}
+
+.m2-slide__desc strong {
+  font-weight: 600;
+  color: #0b0d12;
+}
+
+.m2-frentes__base {
+  position: absolute;
+  left: var(--mj-gutter);
+  right: var(--mj-gutter);
+  bottom: 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 80rem;
+  margin: 0 auto;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--m2-suave);
+}
+
+.m2-frentes__contador {
+  font-variant-numeric: tabular-nums;
+}
+
+.m2-frentes__rolar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #2340ff;
+  white-space: nowrap;
+}
+
+.m2-frentes__rolar svg {
+  width: 1rem;
+  height: 1rem;
+  animation: m2-rolar-lado 1.4s ease-in-out infinite;
+}
+
+.m2-frentes__rolar.is-fim svg {
+  transform: rotate(90deg);
+  animation-name: m2-rolar-baixo;
+}
+
+@keyframes m2-rolar-lado {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 5px 0; }
+}
+
+@keyframes m2-rolar-baixo {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 5px; }
+}
+
+.m2-slide__cta {
+  margin-top: 1.5rem;
+}
+
+/* A animação feita aqui ocupa o quadro inteiro, com o fundo dela. */
+.m2-slide__midia .m2-ta {
+  width: 100%;
+  height: 100%;
+}
+
+.m2-frentes__barra {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: var(--m2-linha);
+}
+
+.m2-frentes__barra i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #2340ff, #3f7bff);
+  transform-origin: left;
+  transition: transform 0.6s ease;
+}
+
+@media (min-width: 1024px) {
+  .m2-frentes {
+    padding: 7rem var(--mj-gutter) 0;
+  }
+
+  .m2-frentes__titulo .m2-display__linha--recuo {
+    padding-left: clamp(4rem, 14vw, 16rem);
+  }
+
+  .m2-frentes__titulo {
+    font-size: clamp(3rem, 6.4vw, 6.5rem);
+  }
+
+  .m2-frentes__trilho {
+    margin-top: 2rem;
+  }
+
+  /* Mídia grande à esquerda, texto à direita. */
+  .m2-slide {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-rows: none;
+    align-items: center;
+    gap: clamp(2.5rem, 5vw, 5rem);
+  }
+
+  .m2-slide__midia {
+    height: auto;
+    max-height: 70svh;
+    aspect-ratio: 880 / 780;
+  }
+
+  .m2-slide__midia--foto {
+    justify-self: center;
+    height: 70svh;
+    width: auto;
+    max-height: none;
+    aspect-ratio: 997 / 1129;
+  }
+
+  .m2-slide__num {
+    font-size: 1rem;
+  }
+
+  .m2-slide__desc {
+    font-size: 1.125rem;
+  }
+
+  .m2-frentes__base {
+    bottom: 2.25rem;
+  }
+}
+
+/* Movimento reduzido: sem tela presa, os slides empilhados e já visíveis. */
+@media (prefers-reduced-motion: reduce) {
+  .m2-frentes__trilho {
+    height: auto;
+  }
+
+  .m2-frentes__palco {
+    position: static;
+    height: auto;
+    padding-bottom: 4rem;
+  }
+
+  .m2-slides {
+    flex-direction: column;
+    gap: 4rem;
+    transform: none;
+    transition: none;
+  }
+
+  .m2-slide__midia,
+  .m2-slide__texto {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .m2-frentes__base {
+    display: none;
+  }
+
+  .m2-frentes__rolar svg {
+    animation: none;
+  }
+}
+
+/* ====================================================================== */
+/* Cases                                                                   */
+/* ====================================================================== */
+
+.m2-cases {
+  padding: 5rem var(--mj-gutter) 4rem;
+  background: #f4f5f8;
+  color: #0b0d12;
+}
+
+.m2-cases__head {
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+.m2-cases__sub {
+  margin: 1.25rem 0 0;
+  font-size: 0.9375rem;
+  color: #3d4250;
+}
+
+.m2-cases__trilho {
+  display: flex;
+  gap: 1rem;
+  max-width: 80rem;
+  margin: 2.5rem auto 0;
+  padding: 0.5rem 0 1.5rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* Card sem legenda fica só com a altura do vídeo, sem sobra embaixo. */
+  align-items: flex-start;
+}
+
+.m2-cases__trilho::-webkit-scrollbar {
+  display: none;
+}
+
+.m2-cases__titulo {
+  font-size: clamp(2rem, 7.5vw, 4.5rem);
+}
+
+/* Card vertical (9:16) com o vídeo do depoimento. */
+/* No celular o card toma a altura da tela (vídeo em 9:16 de 56% da altura),
+ * para vídeo, legenda e setas caberem juntos sem rolar. No desktop volta à
+ * largura fixa. */
+.m2-case {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(11, 13, 18, 0.05), 0 14px 32px rgba(11, 13, 18, 0.07);
+  scroll-snap-align: start;
+}
+
+.m2-case__capa {
+  position: relative;
+  height: min(56svh, 72vw * 16 / 9);
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #05060a;
+}
+
+.m2-case__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.m2-case__rotulo,
+.m2-case__num {
+  position: absolute;
+  top: 0.75rem;
+  z-index: 1;
+  font-size: 0.75rem;
+  color: #f7f8fc;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.m2-case__rotulo {
+  left: 0.75rem;
+}
+
+.m2-case__num {
+  right: 0.75rem;
+}
+
+.m2-case__som {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: #2340ff;
+  color: #f7f8fc;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.2s ease;
+}
+
+.m2-case__som:hover {
+  background: #3f7bff;
+}
+
+.m2-case__som svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.m2-case__som--mini {
+  padding: 0.45rem 0.75rem;
+  background: rgba(5, 6, 10, 0.7);
+}
+
+.m2-cases__setas {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.m2-cases__setas button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgba(11, 13, 18, 0.15);
+  border-radius: 8px;
+  background: #fff;
+  color: #0b0d12;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.m2-cases__setas button:hover {
+  background: #2340ff;
+  color: #f7f8fc;
+}
+
+.m2-cases__setas svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+@media (min-width: 1024px) {
+  .m2-cases {
+    padding: 7rem var(--mj-gutter) 5rem;
+  }
+
+  /* No desktop os quatro cabem: alinhados à esquerda com o título, e sem
+   * setas. */
+  .m2-cases__trilho {
+    margin-top: 3rem;
+  }
+
+  .m2-cases__setas {
+    display: none;
+  }
+
+  .m2-case {
+    width: 17.5rem;
+  }
+
+  .m2-case__capa {
+    height: auto;
+  }
+}
+
+/* ====================================================================== */
+/* Time                                                                    */
+/* ====================================================================== */
+
+/* Texto à esquerda, foto quadrada encostada na direita, de cima a baixo,
+ * sem margem. A altura da dobra é a da foto (45% da largura da tela, no
+ * máximo uma tela). O degradê é do fundo da dobra inteira. */
+.m2-time {
+  display: grid;
+  background:
+    radial-gradient(60rem 40rem at 0% 100%, rgba(35, 64, 255, 0.32), transparent 65%),
+    radial-gradient(40rem 30rem at 60% 0%, rgba(35, 64, 255, 0.12), transparent 70%),
+    #000;
+}
+
+.m2-time__texto {
+  padding: 4.5rem var(--mj-gutter) 3rem;
+}
+
+.m2-time__titulo {
+  font-size: clamp(2rem, 8vw, 4rem);
+}
+
+.m2-time__sub {
+  margin: 1.25rem 0 0;
+  max-width: 28rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--m2-suave);
+}
+
+.m2-time__numeros {
+  margin: 2rem 0 0;
+}
+
+.m2-time__linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--m2-linha);
+}
+
+.m2-time__linha dt {
+  font-weight: 300;
+  font-size: clamp(2rem, 8vw, 3.25rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: #f7f8fc;
+}
+
+.m2-time__linha dd {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--m2-suave);
+}
+
+.m2-time__foto {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.m2-time__img {
+  object-fit: cover;
+}
+
+@media (min-width: 1024px) {
+  .m2-time {
+    grid-template-columns: minmax(0, 1fr) min(45vw, 100svh);
+    align-items: center;
+  }
+
+  .m2-time__texto {
+    padding: 3rem clamp(2rem, 5vw, 5rem) 3rem var(--mj-gutter);
+  }
+
+  .m2-time__titulo {
+    font-size: clamp(2.5rem, 4vw, 4rem);
+  }
+
+  .m2-time__numeros {
+    margin-top: 1.75rem;
+  }
+
+  .m2-time__linha dt {
+    font-size: clamp(2rem, 3.2vw, 3.25rem);
+  }
+}
+
+/* ====================================================================== */
+/* Fecho e rodapé                                                          */
+/* ====================================================================== */
+
+.m2-fecho {
+  padding: 6rem var(--mj-gutter) 5rem;
+  background: #000;
+}
+
+.m2-fecho .m2-tag {
+  margin-bottom: 1.5rem;
+}
+
+.m2-display--fecho {
+  font-size: clamp(2.1rem, 8vw, 6.5rem);
+}
+
+.m2-fecho__convite {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem 1.25rem;
+  max-width: 34rem;
+  margin: 3rem 0 0 auto;
+}
+
+.m2-fecho__convite p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--m2-suave);
+}
+
+.m2-fecho__convite .mj-btn {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+/* Só o ícone da Scale: o logo inteiro em "cover" num quadrado, alinhado à
+ * esquerda, mostra apenas o símbolo. */
+.m2-fecho__logo {
+  position: relative;
+  display: block;
+  width: 3.25rem;
+  height: 3.25rem;
+  overflow: hidden;
+}
+
+.m2-fecho__logo img {
+  object-fit: cover;
+  object-position: left center;
+}
+
+@media (min-width: 1024px) {
+  .m2-fecho {
+    padding: 8rem var(--mj-gutter) 6rem;
+  }
+
+}
+
+/* ====================================================================== */
+/* Animações dos slides (SVG + CSS, feitas aqui)                           */
+/* ====================================================================== */
+
+/* Peças comuns: fundo preto, grade de fios, rótulos em caixa alta e nós
+ * chapados com borda fina, como o resto da página. Cada animação tem seu
+ * ciclo; as porcentagens batem com o comentário do componente. */
+.m2-ta {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+.m2-ta * {
+  transform-box: fill-box;
+}
+
+.m2-ta__grade line {
+  stroke: rgba(255, 255, 255, 0.04);
+}
+
+.m2-ta__rotulo {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  fill: rgba(247, 248, 252, 0.6);
+}
+
+.m2-ta__pequeno {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  fill: rgba(247, 248, 252, 0.55);
+}
+
+.m2-ta__pequeno--azul {
+  fill: #8ccfff;
+}
+
+.m2-ta__no {
+  fill: #0b0d12;
+  stroke: rgba(255, 255, 255, 0.1);
+}
+
+.m2-ta__frase {
+  font-size: 20px;
+  fill: #f7f8fc;
+}
+
+/* ---- Tráfego (5,5s) ----------------------------------------------------- */
+
+.m2-ta__anuncio {
+  font-size: 20px;
+  font-weight: 600;
+  fill: #f7f8fc;
+}
+
+.m2-ta__botao {
+  font-size: 11px;
+  font-weight: 700;
+  fill: #0b1a4a;
+}
+
+.m2-ta__estado {
+  font-size: 28px;
+  font-weight: 500;
+  fill: #f7f8fc;
+}
+
+.m2-ta__estado--antes {
+  animation: m2-ta-sai 5.5s infinite;
+}
+
+.m2-ta__estado--depois {
+  animation: m2-ta-entra 5.5s infinite;
+}
+
+.m2-ta__recebido {
+  fill: #2340ff;
+  animation: m2-ta-recebido 5.5s infinite;
+}
+
+.m2-ta__recebido-texto {
+  font-size: 13px;
+  font-weight: 700;
+  fill: #f7f8fc;
+  animation: m2-ta-recebido 5.5s infinite;
+}
+
+.m2-ta__etapa rect {
+  fill: #12151c;
+  stroke: rgba(255, 255, 255, 0.08);
+}
+
+.m2-ta__etapa circle {
+  fill: #8ccfff;
+}
+
+.m2-ta__etapa text {
+  font-size: 15px;
+  font-weight: 500;
+  fill: #f7f8fc;
+}
+
+.m2-ta__etapa--1 {
+  animation: m2-ta-etapa1 5.5s infinite;
+}
+
+.m2-ta__etapa--2 {
+  animation: m2-ta-etapa2 5.5s infinite;
+}
+
+.m2-ta__etapa--3 {
+  animation: m2-ta-etapa3 5.5s infinite;
+}
+
+.m2-ta__etapa--3 rect {
+  fill: #2340ff;
+  stroke: #2340ff;
+}
+
+.m2-ta__etapa--3 circle {
+  fill: #f7f8fc;
+}
+
+.m2-ta__arco {
+  fill: none;
+  stroke: rgba(140, 207, 255, 0.5);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+}
+
+.m2-ta__arco--volta {
+  stroke: rgba(63, 123, 255, 0.85);
+}
+
+.m2-ta__numero {
+  font-size: 56px;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  fill: #f7f8fc;
+}
+
+.m2-ta__numero--antes {
+  animation: m2-ta-numero-sai 5.5s infinite;
+}
+
+.m2-ta__numero--depois {
+  animation: m2-ta-numero-entra 5.5s infinite;
+}
+
+.m2-ta__eixo line {
+  stroke: rgba(255, 255, 255, 0.12);
+}
+
+.m2-ta__linha {
+  fill: none;
+  stroke: #3f7bff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 520;
+  stroke-dashoffset: 520;
+  animation: m2-ta-linha 5.5s infinite;
+}
+
+.m2-ta__linha--base {
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-dashoffset: 0;
+  animation: none;
+}
+
+@keyframes m2-ta-sai {
+  0%, 70% { opacity: 1; }
+  72%, 96% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes m2-ta-entra {
+  0%, 70% { opacity: 0; }
+  72%, 96% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes m2-ta-recebido {
+  0%, 68% { opacity: 0; }
+  71%, 90% { opacity: 1; }
+  93%, 100% { opacity: 0; }
+}
+
+@keyframes m2-ta-etapa1 {
+  0%, 24% { opacity: 0; transform: translateY(8px); }
+  27%, 94% { opacity: 1; transform: none; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes m2-ta-etapa2 {
+  0%, 34% { opacity: 0; transform: translateY(8px); }
+  37%, 94% { opacity: 1; transform: none; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes m2-ta-etapa3 {
+  0%, 44% { opacity: 0; transform: translateY(8px); }
+  47%, 94% { opacity: 1; transform: none; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes m2-ta-numero-sai {
+  0%, 80% { opacity: 1; }
+  83%, 96% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes m2-ta-numero-entra {
+  0%, 80% { opacity: 0; }
+  83%, 96% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes m2-ta-linha {
+  0%, 72% { stroke-dashoffset: 520; }
+  92%, 96% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 520; }
+}
+
+/* ---- IA (7s) --------------------------------------------------------- */
+
+.m2-ia__hora {
+  font-size: 26px;
+  font-weight: 300;
+  fill: #f7f8fc;
+}
+
+.m2-ia__msg rect {
+  fill: #12151c;
+}
+
+.m2-ia__msg text {
+  font-size: 15px;
+  fill: #f7f8fc;
+}
+
+.m2-ia__msg--out rect {
+  fill: #2340ff;
+}
+
+.m2-ia__msg .m2-ia__autor,
+.m2-ia__autor {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  fill: #8ccfff;
+}
+
+.m2-ia__msg--1 { animation: m2-ia-msg1 7s infinite; }
+.m2-ia__msg--2 { animation: m2-ia-msg2 7s infinite; }
+.m2-ia__msg--3 { animation: m2-ia-msg3 7s infinite; }
+.m2-ia__msg--4 { animation: m2-ia-msg4 7s infinite; }
+.m2-ia__doc { animation: m2-ia-doc 7s infinite; }
+
+.m2-ia__doc rect:first-child {
+  fill: #12151c;
+  stroke: rgba(140, 207, 255, 0.4);
+}
+
+.m2-ia__doc-titulo {
+  font-size: 15px;
+  font-weight: 600;
+  fill: #f7f8fc;
+}
+
+.m2-ia__etapa circle {
+  fill: transparent;
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-width: 1.5;
+}
+
+.m2-ia__etapa path {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.m2-ia__etapa text {
+  font-size: 16px;
+  fill: rgba(247, 248, 252, 0.4);
+}
+
+.m2-ia__etapa--1 circle { animation: m2-ia-check1 7s infinite; }
+.m2-ia__etapa--2 circle { animation: m2-ia-check2 7s infinite; }
+.m2-ia__etapa--3 circle { animation: m2-ia-check3 7s infinite; }
+.m2-ia__etapa--4 circle { animation: m2-ia-check4 7s infinite; }
+.m2-ia__etapa--5 circle { animation: m2-ia-check5 7s infinite; }
+.m2-ia__etapa--1 text { animation: m2-ia-texto1 7s infinite; }
+.m2-ia__etapa--2 text { animation: m2-ia-texto2 7s infinite; }
+.m2-ia__etapa--3 text { animation: m2-ia-texto3 7s infinite; }
+.m2-ia__etapa--4 text { animation: m2-ia-texto4 7s infinite; }
+.m2-ia__etapa--5 text { animation: m2-ia-texto5 7s infinite; }
+.m2-ia__etapa--1 path { animation: m2-ia-tique1 7s infinite; }
+.m2-ia__etapa--2 path { animation: m2-ia-tique2 7s infinite; }
+.m2-ia__etapa--3 path { animation: m2-ia-tique3 7s infinite; }
+.m2-ia__etapa--4 path { animation: m2-ia-tique4 7s infinite; }
+.m2-ia__etapa--5 path { animation: m2-ia-tique5 7s infinite; }
+
+.m2-ia__assinatura {
+  fill: none;
+  stroke: #8ccfff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: m2-ia-assina 7s infinite;
+}
+
+.m2-ia__fim {
+  animation: m2-ia-fim 7s infinite;
+}
+
+@keyframes m2-ia-msg1 {
+  0%, 5% { opacity: 0; transform: translateY(10px); }
+  8%, 94% { opacity: 1; transform: none; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes m2-ia-msg2 {
+  0%, 15% { opacity: 0; transform: translateY(10px); }
+  18%, 94% { opacity: 1; transform: none; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes m2-ia-msg3 {
+  0%, 25% { opacity: 0; transform: translateY(10px); }
+  28%, 94% { opacity: 1; transform: none; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes m2-ia-msg4 {
+  0%, 35% { opacity: 0; transform: translateY(10px); }
+  38%, 94% { opacity: 1; transform: none; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes m2-ia-doc {
+  0%, 45% { opacity: 0; transform: translateY(10px); }
+  48%, 94% { opacity: 1; transform: none; }
+  98%, 100% { opacity: 0; }
+}
+
+/* Etapa feita: o círculo enche de azul, o check aparece e o texto acende. */
+@keyframes m2-ia-check1 { 0%, 10% { fill: transparent; stroke: rgba(255, 255, 255, 0.25); } 12%, 96% { fill: #2340ff; stroke: #2340ff; } 100% { fill: transparent; stroke: rgba(255, 255, 255, 0.25); } }
+@keyframes m2-ia-check2 { 0%, 26% { fill: transparent; stroke: rgba(255, 255, 255, 0.25); } 28%, 96% { fill: #2340ff; stroke: #2340ff; } 100% { fill: transparent; stroke: rgba(255, 255, 255, 0.25); } }
+@keyframes m2-ia-check3 { 0%, 38% { fill: transparent; stroke: rgba(255, 255, 255, 0.25); } 40%, 96% { fill: #2340ff; stroke: #2340ff; } 100% { fill: transparent; stroke: rgba(255, 255, 255, 0.25); } }
+@keyframes m2-ia-check4 { 0%, 48% { fill: transparent; stroke: rgba(255, 255, 255, 0.25); } 50%, 96% { fill: #2340ff; stroke: #2340ff; } 100% { fill: transparent; stroke: rgba(255, 255, 255, 0.25); } }
+@keyframes m2-ia-check5 { 0%, 72% { fill: transparent; stroke: rgba(255, 255, 255, 0.25); } 74%, 96% { fill: #2340ff; stroke: #2340ff; } 100% { fill: transparent; stroke: rgba(255, 255, 255, 0.25); } }
+
+@keyframes m2-ia-texto1 { 0%, 10% { fill: rgba(247, 248, 252, 0.4); } 12%, 96% { fill: #f7f8fc; } }
+@keyframes m2-ia-texto2 { 0%, 26% { fill: rgba(247, 248, 252, 0.4); } 28%, 96% { fill: #f7f8fc; } }
+@keyframes m2-ia-texto3 { 0%, 38% { fill: rgba(247, 248, 252, 0.4); } 40%, 96% { fill: #f7f8fc; } }
+@keyframes m2-ia-texto4 { 0%, 48% { fill: rgba(247, 248, 252, 0.4); } 50%, 96% { fill: #f7f8fc; } }
+@keyframes m2-ia-texto5 { 0%, 72% { fill: rgba(247, 248, 252, 0.4); } 74%, 96% { fill: #f7f8fc; } }
+@keyframes m2-ia-tique1 { 0%, 10% { stroke: transparent; } 12%, 96% { stroke: #f7f8fc; } }
+@keyframes m2-ia-tique2 { 0%, 26% { stroke: transparent; } 28%, 96% { stroke: #f7f8fc; } }
+@keyframes m2-ia-tique3 { 0%, 38% { stroke: transparent; } 40%, 96% { stroke: #f7f8fc; } }
+@keyframes m2-ia-tique4 { 0%, 48% { stroke: transparent; } 50%, 96% { stroke: #f7f8fc; } }
+@keyframes m2-ia-tique5 { 0%, 72% { stroke: transparent; } 74%, 96% { stroke: #f7f8fc; } }
+
+@keyframes m2-ia-assina {
+  0%, 58% { stroke-dashoffset: 420; }
+  74%, 96% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 420; }
+}
+
+@keyframes m2-ia-fim {
+  0%, 74% { opacity: 0; }
+  78%, 95% { opacity: 1; }
+  99%, 100% { opacity: 0; }
+}
+
+/* ---- CRM (6s) --------------------------------------------------------- */
+
+.m2-crm__conta {
+  font-size: 14px;
+  font-weight: 600;
+  fill: rgba(247, 248, 252, 0.6);
+}
+
+.m2-crm__conta--antes {
+  animation: m2-ta-crm-sai 6s infinite;
+}
+
+.m2-crm__conta--depois {
+  fill: #8ccfff;
+  animation: m2-ta-crm-entra 6s infinite;
+}
+
+/* A Maria sai de "Novo lead" aos ~20%, passa por "Consulta" de 30% a 60%
+ * e chega a "Contrato" aos 60%. */
+.m2-crm__conta--ate-sair {
+  animation: m2-crm-ate-sair 6s infinite;
+}
+
+.m2-crm__conta--depois-sair {
+  animation: m2-crm-depois-sair 6s infinite;
+}
+
+.m2-crm__conta--fora-meio {
+  animation: m2-crm-fora-meio 6s infinite;
+}
+
+.m2-crm__conta--no-meio {
+  fill: #8ccfff;
+  animation: m2-crm-no-meio 6s infinite;
+}
+
+@keyframes m2-crm-ate-sair {
+  0%, 19% { opacity: 1; }
+  21%, 96% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes m2-crm-depois-sair {
+  0%, 19% { opacity: 0; }
+  21%, 96% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes m2-crm-fora-meio {
+  0%, 29% { opacity: 1; }
+  31%, 59% { opacity: 0; }
+  61%, 100% { opacity: 1; }
+}
+
+@keyframes m2-crm-no-meio {
+  0%, 29% { opacity: 0; }
+  31%, 59% { opacity: 1; }
+  61%, 100% { opacity: 0; }
+}
+
+.m2-crm__card rect {
+  fill: #12151c;
+  stroke: rgba(255, 255, 255, 0.08);
+}
+
+.m2-crm__card text {
+  font-size: 14px;
+  fill: rgba(247, 248, 252, 0.85);
+}
+
+.m2-crm__movel {
+  animation: m2-crm-anda 6s infinite;
+}
+
+.m2-crm__movel rect {
+  fill: #2340ff;
+}
+
+.m2-crm__movel circle {
+  fill: #8ccfff;
+}
+
+.m2-crm__movel text {
+  font-size: 14px;
+  font-weight: 600;
+  fill: #f7f8fc;
+}
+
+.m2-crm__aviso {
+  animation: m2-crm-aviso 6s infinite;
+}
+
+.m2-crm__aviso > rect {
+  fill: #0b0d12;
+  stroke: rgba(140, 207, 255, 0.4);
+}
+
+.m2-crm__aviso-titulo {
+  font-size: 22px;
+  font-weight: 600;
+  fill: #f7f8fc;
+}
+
+@keyframes m2-crm-anda {
+  0%, 10% { transform: translate(0, 0); opacity: 1; }
+  30%, 40% { transform: translate(268px, 60px); }
+  60%, 93% { transform: translate(536px, 120px); opacity: 1; }
+  97% { transform: translate(536px, 120px); opacity: 0; }
+  100% { transform: translate(0, 0); opacity: 0; }
+}
+
+@keyframes m2-ta-crm-sai {
+  0%, 59% { opacity: 1; }
+  61%, 96% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes m2-ta-crm-entra {
+  0%, 59% { opacity: 0; }
+  61%, 96% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes m2-crm-aviso {
+  0%, 62% { opacity: 0; transform: translateY(12px); }
+  66%, 92% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; }
+}
+
+/* ---- Comercial (6s) --------------------------------------------------- */
+
+.m2-com__passo text {
+  font-size: 18px;
+  fill: rgba(247, 248, 252, 0.35);
+}
+
+.m2-com__passo .m2-com__num {
+  font-size: 14px;
+  fill: #8ccfff;
+}
+
+.m2-com__risco {
+  stroke: #2340ff;
+  stroke-width: 2;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.m2-com__passo--1 text:not(.m2-com__num) { animation: m2-com-texto1 6s infinite; }
+.m2-com__passo--2 text:not(.m2-com__num) { animation: m2-com-texto2 6s infinite; }
+.m2-com__passo--3 text:not(.m2-com__num) { animation: m2-com-texto3 6s infinite; }
+.m2-com__passo--4 text:not(.m2-com__num) { animation: m2-com-texto4 6s infinite; }
+.m2-com__passo--1 .m2-com__risco { animation: m2-com-risco1 6s infinite; }
+.m2-com__passo--2 .m2-com__risco { animation: m2-com-risco2 6s infinite; }
+.m2-com__passo--3 .m2-com__risco { animation: m2-com-risco3 6s infinite; }
+.m2-com__passo--4 .m2-com__risco { animation: m2-com-risco4 6s infinite; }
+
+.m2-com__fala text {
+  font-size: 16px;
+  fill: #f7f8fc;
+}
+
+/* O rótulo acima da resposta mantém o tamanho de rótulo, não o da fala. */
+.m2-com__fala .m2-ia__autor {
+  font-size: 10px;
+  fill: #8ccfff;
+}
+
+.m2-com__fala--cliente rect {
+  fill: #12151c;
+}
+
+.m2-com__fala--cliente text {
+  font-size: 18px;
+}
+
+.m2-com__fala--resposta rect {
+  fill: #2340ff;
+}
+
+.m2-com__fala--cliente {
+  animation: m2-com-cliente 6s infinite;
+}
+
+.m2-com__fala--resposta {
+  animation: m2-com-resposta 6s infinite;
+}
+
+.m2-com__fechou {
+  animation: m2-com-fechou 6s infinite;
+}
+
+.m2-com__fechou > rect {
+  fill: #0b0d12;
+  stroke: rgba(140, 207, 255, 0.4);
+}
+
+.m2-com__fechou text {
+  font-size: 17px;
+  font-weight: 600;
+  fill: #f7f8fc;
+}
+
+.m2-com__barra {
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.m2-com__barra--antes {
+  fill: rgba(247, 248, 252, 0.35);
+  animation: m2-com-barra-antes 6s infinite;
+}
+
+.m2-com__barra--depois {
+  fill: #3f7bff;
+  animation: m2-com-barra-depois 6s infinite;
+}
+
+@keyframes m2-com-texto1 { 0%, 8% { fill: rgba(247, 248, 252, 0.35); } 11%, 95% { fill: #f7f8fc; } 100% { fill: rgba(247, 248, 252, 0.35); } }
+@keyframes m2-com-texto2 { 0%, 22% { fill: rgba(247, 248, 252, 0.35); } 25%, 95% { fill: #f7f8fc; } 100% { fill: rgba(247, 248, 252, 0.35); } }
+@keyframes m2-com-texto3 { 0%, 38% { fill: rgba(247, 248, 252, 0.35); } 41%, 95% { fill: #f7f8fc; } 100% { fill: rgba(247, 248, 252, 0.35); } }
+@keyframes m2-com-texto4 { 0%, 55% { fill: rgba(247, 248, 252, 0.35); } 58%, 95% { fill: #f7f8fc; } 100% { fill: rgba(247, 248, 252, 0.35); } }
+@keyframes m2-com-risco1 { 0%, 8% { transform: scaleX(0); } 14%, 95% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes m2-com-risco2 { 0%, 22% { transform: scaleX(0); } 28%, 95% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes m2-com-risco3 { 0%, 38% { transform: scaleX(0); } 44%, 95% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes m2-com-risco4 { 0%, 55% { transform: scaleX(0); } 61%, 95% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+
+@keyframes m2-com-cliente {
+  0%, 26% { opacity: 0; transform: translateY(10px); }
+  29%, 94% { opacity: 1; transform: none; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes m2-com-resposta {
+  0%, 36% { opacity: 0; transform: translateY(10px); }
+  39%, 94% { opacity: 1; transform: none; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes m2-com-fechou {
+  0%, 58% { opacity: 0; transform: translateY(10px); }
+  61%, 94% { opacity: 1; transform: none; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes m2-com-barra-antes {
+  0%, 64% { transform: scaleX(0); }
+  72%, 95% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+
+@keyframes m2-com-barra-depois {
+  0%, 70% { transform: scaleX(0); }
+  86%, 95% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+
+/* Movimento reduzido: cada animação fica parada no quadro final, completo. */
+@media (prefers-reduced-motion: reduce) {
+  .m2-ta *,
+  .m2-ta *::before {
+    animation: none !important;
+  }
+
+  .m2-ta__estado--antes,
+  .m2-ta__numero--antes,
+  .m2-crm__conta--antes,
+  .m2-crm__conta--ate-sair,
+  .m2-crm__conta--no-meio {
+    opacity: 0;
+  }
+
+  .m2-ta__linha,
+  .m2-ia__assinatura {
+    stroke-dashoffset: 0;
+  }
+
+  .m2-ia__etapa circle {
+    fill: #2340ff;
+    stroke: #2340ff;
+  }
+
+  .m2-ia__etapa path {
+    stroke: #f7f8fc;
+  }
+
+  .m2-ia__etapa text,
+  .m2-com__passo text:not(.m2-com__num) {
+    fill: #f7f8fc;
+  }
+
+  .m2-crm__movel {
+    transform: translate(536px, 120px);
+  }
+
+  .m2-com__risco,
+  .m2-com__barra {
+    transform: none;
+  }
+}
+

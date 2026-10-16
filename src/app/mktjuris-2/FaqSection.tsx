@@ -1,13 +1,14 @@
 import "./mktjuris-faq.css";
 
-// Dobra 5: perguntas frequentes. Acordeão nativo (<details>), sem JS. As
+// Perguntas frequentes, em formato editorial e fundo claro: título grande à
+// esquerda (preso enquanto a lista rola, no desktop) e a lista numerada à
+// direita. Acordeão nativo (<details>), sem JS. As
 // respostas repetem o que as outras LPs da Scale já afirmam (15 dias para
-// ir ao ar, Provimento 205/2021 da OAB, entregáveis, exclusividade por
-// região). Nesta variante entram também o clone digital e a IA, que são
+// ir ao ar, Provimento 205/2021 da OAB, entregáveis). Nesta variante entram também o clone digital e a IA, que são
 // o discurso de "operação completa" da página.
 const perguntas = [
   {
-    pergunta: "Em quanto tempo a máquina começa a rodar?",
+    pergunta: "Em quanto tempo tudo começa a rodar?",
     resposta:
       "A implementação completa leva até 15 dias para ir ao ar: campanhas, landing page, criativos, CRM e automação de atendimento. Os primeiros leads qualificados chegam já nas primeiras semanas de anúncio ativo. O tempo até o contrato assinado varia com a área e o ticket do escritório, mas o sistema é desenhado para encurtar esse ciclo desde o primeiro dia.",
   },
@@ -27,7 +28,7 @@ const perguntas = [
       "Não. Marketing jurídico, tráfego pago, atendimento com IA, CRM, treinamento comercial e clone digital ficam com a Scale. Você não precisa de uma agência, um sistema e um freelancer separados, e um time só responde pelo resultado.",
   },
   {
-    pergunta: "Como funciona o filtro de curiosos?",
+    pergunta: "Como a IA faz a triagem dos contatos?",
     resposta:
       "Cada contato é respondido em segundos, a qualquer hora, por uma automação que faz as perguntas de triagem da sua área. Quem não tem perfil ou condição de contratar é filtrado ali; só quem tem real potencial chega ao WhatsApp do escritório, já com contexto.",
   },
@@ -39,7 +40,7 @@ const perguntas = [
   {
     pergunta: "Vocês atendem qualquer área do direito?",
     resposta:
-      "Atendemos as principais áreas com demanda digital: previdenciário, trabalhista, família e sucessões, criminal, empresarial, tributário, imobiliário e cível. Trabalhamos com exclusividade por região, então o diagnóstico também confirma se a sua praça está disponível.",
+      "Atendemos as principais áreas com demanda digital: previdenciário, trabalhista, família e sucessões, criminal, empresarial, tributário, imobiliário e cível.",
   },
   {
     pergunta: "Quanto custa?",
@@ -50,32 +51,17 @@ const perguntas = [
 
 export function FaqSection() {
   return (
-    <section className="mj-faq" id="faq" aria-labelledby="mj-faq-title">
-      <div className="mj-faq__head">
-        <h2 id="mj-faq-title" className="mj-faq__title">
-          Perguntas frequentes
+    <section className="m2-faq" id="faq" aria-labelledby="m2-faq-title">
+      <div className="m2-faq__head">
+        <p className="m2-tag">[ Perguntas frequentes ]</p>
+        <h2 id="m2-faq-title" className="m2-display m2-display--claro m2-faq__titulo">
+          <span className="m2-display__linha">Antes de</span>
+          <span className="m2-display__linha">
+            <span className="m2-grad">agendar</span>
+          </span>
         </h2>
-        <p className="mj-faq__sub">
-          O que sócios e gestores perguntam antes de agendar o diagnóstico.
-        </p>
-      </div>
-
-      <div className="mj-faq__list">
-        {perguntas.map((item) => (
-          <details className="mj-faq__item" key={item.pergunta}>
-            <summary className="mj-faq__q">
-              <span>{item.pergunta}</span>
-              <svg className="mj-faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-                <path d="M12 5v14M5 12h14" />
-              </svg>
-            </summary>
-            <p className="mj-faq__a">{item.resposta}</p>
-          </details>
-        ))}
-      </div>
-
-      <div className="mj-faq__cta">
-        <a href="#formulario" className="mj-btn">
+        <p className="m2-faq__sub">O que sócios e gestores perguntam antes do diagnóstico.</p>
+        <a href="#formulario" className="mj-btn m2-faq__cta">
           Agendar diagnóstico
           <svg className="mj-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M7 17 17 7" />
@@ -83,6 +69,21 @@ export function FaqSection() {
           </svg>
         </a>
       </div>
+
+      <ol className="m2-faq__lista">
+        {perguntas.map((item, i) => (
+          <li key={item.pergunta}>
+            <details className="m2-faq__item">
+              <summary className="m2-faq__q">
+                <span className="m2-faq__num">{String(i + 1).padStart(2, "0")}</span>
+                <span className="m2-faq__pergunta">{item.pergunta}</span>
+                <span className="m2-faq__icone" aria-hidden="true" />
+              </summary>
+              <p className="m2-faq__a">{item.resposta}</p>
+            </details>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

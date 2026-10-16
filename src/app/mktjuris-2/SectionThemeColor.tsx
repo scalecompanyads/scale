@@ -13,7 +13,7 @@ export function SectionThemeColor() {
   useEffect(() => {
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     const dobras = Array.from(
-      document.querySelectorAll<HTMLElement>(".mj-page > section, .mj-page > footer"),
+      document.querySelectorAll<HTMLElement>(".mj-page > section, .mj-page > footer, .m2-abertura__palco"),
     );
     if (!meta || dobras.length === 0) return;
 

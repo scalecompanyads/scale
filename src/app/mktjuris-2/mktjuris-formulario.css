@@ -1,0 +1,418 @@
+/* /mktjuris-2 — formulário em tela cheia, uma pergunta por vez.
+ *
+ * Por cima da página inteira, no preto da LP, com a fonte e o azul dela e o
+ * raio máximo de 8px. A pergunta entra subindo a cada passo (a chave do
+ * bloco muda, e a animação recomeça). */
+
+.m2-tf {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(50rem 34rem at 85% 100%, rgba(35, 64, 255, 0.28), transparent 65%),
+    #000;
+  color: #f7f8fc;
+  font-family: var(--font-display), system-ui, sans-serif;
+  animation: m2-tf-abre 0.35s ease;
+}
+
+.m2-tf__quadro {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Na página, como dobra logo depois das logos. Ela fica por baixo da dobra
+ * das logos (camada de baixo) e começa duas telas antes do fim dela; o
+ * quadro de uma tela fica preso no topo, então durante o sumiço das logos o
+ * formulário está parado atrás delas e, quando elas somem, ele já está
+ * inteiro na tela. Fica assim, alinhado, por mais 60% de tela de rolagem
+ * (os 260svh) antes de seguir com a página. */
+.m2-tf--embutido {
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  display: block;
+  height: 260svh;
+  margin-top: -200svh;
+  background: #000;
+  animation: none;
+}
+
+/* Ponto de encaixe: uma tela abaixo do topo da dobra é onde o quadro preso
+ * cobre a tela exatamente. Parou perto dali, o navegador acomoda no ponto
+ * (scroll-snap "proximity", ligado só nesta página, no mktjuris-2.css). */
+.m2-tf__encaixe {
+  position: absolute;
+  top: 100svh;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  scroll-snap-align: start;
+}
+
+.m2-tf--embutido .m2-tf__quadro {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: hidden;
+  background:
+    radial-gradient(50rem 34rem at 85% 100%, rgba(35, 64, 255, 0.28), transparent 65%),
+    #000;
+}
+
+@keyframes m2-tf-abre {
+  from {
+    opacity: 0;
+  }
+}
+
+.m2-tf__progresso {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.m2-tf__progresso i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #2340ff, #8ccfff);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.m2-tf__topo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem var(--mj-gutter);
+}
+
+.m2-tf__topo .m2-tf__fechar {
+  margin-left: auto;
+}
+
+/* Selo da etapa: "01 / 05 · Nome completo". */
+.m2-tf__selo {
+  display: none;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.75rem;
+  color: rgba(247, 248, 252, 0.7);
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .m2-tf__selo {
+    display: inline-flex;
+  }
+}
+
+/* Marca d'água vertical gigante à esquerda (desktop). */
+.m2-tf__marca {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .m2-tf__marca {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    display: block;
+    margin: 0;
+    font-weight: 800;
+    font-size: 22vh;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: rgba(247, 248, 252, 0.04);
+    white-space: nowrap;
+    transform: translate(-38%, -50%) rotate(-90deg);
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+.m2-tf__logo {
+  width: 7rem;
+  height: auto;
+}
+
+.m2-tf__fechar {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: transparent;
+  color: #f7f8fc;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.m2-tf__fechar:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.m2-tf__fechar svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.m2-tf__palco {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem var(--mj-gutter) 5rem;
+  overflow-y: auto;
+}
+
+.m2-tf__pergunta {
+  width: 100%;
+  max-width: 44rem;
+  animation: m2-tf-entra 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes m2-tf-entra {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+
+.m2-tf__titulo {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(1.625rem, 5.5vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.m2-tf__ajuda {
+  margin: 0.75rem 0 0;
+  max-width: 34rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: rgba(247, 248, 252, 0.7);
+}
+
+.m2-tf__campo {
+  display: block;
+  width: 100%;
+  margin-top: 2rem;
+  padding: 0.5rem 0;
+  border: 0;
+  border-bottom: 2px solid rgba(140, 207, 255, 0.4);
+  border-radius: 0;
+  background: transparent;
+  color: #f7f8fc;
+  font: inherit;
+  font-size: clamp(1.25rem, 4vw, 1.875rem);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+/* Preenchimento automático do navegador: o Chrome pinta o campo de claro
+ * e troca a cor do texto. Aqui o fundo continua o do formulário (a sombra
+ * interna cobre o amarelo/azul dele, que não aceita transparente), o texto
+ * continua quase branco e a troca de cor é adiada para nunca acontecer. */
+.m2-tf__campo:-webkit-autofill,
+.m2-tf__campo:-webkit-autofill:hover,
+.m2-tf__campo:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f7f8fc;
+  caret-color: #f7f8fc;
+  -webkit-box-shadow: 0 0 0 1000px #000 inset;
+  box-shadow: 0 0 0 1000px #000 inset;
+  transition: background-color 9999s ease-out 0s;
+}
+
+.m2-tf__campo:autofill {
+  -webkit-text-fill-color: #f7f8fc;
+  box-shadow: 0 0 0 1000px #000 inset;
+}
+
+.m2-tf__campo::placeholder {
+  color: rgba(247, 248, 252, 0.3);
+}
+
+.m2-tf__campo:focus {
+  border-bottom-color: #3f7bff;
+}
+
+.m2-tf__campo[aria-invalid="true"] {
+  border-bottom-color: #ff6b6b;
+}
+
+.m2-tf__erro {
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
+  color: #ff8a8a;
+}
+
+.m2-tf__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.m2-tf__dica {
+  font-size: 0.8125rem;
+  color: rgba(247, 248, 252, 0.55);
+}
+
+.m2-tf__dica b {
+  font-weight: 700;
+  color: rgba(247, 248, 252, 0.8);
+}
+
+/* Opções de faturamento: lista editorial com fios finos, como o FAQ. A
+ * letra de atalho fica à esquerda e a seta à direita; no hover a linha
+ * acende em azul e a seta avança, e a marcada vira um bloco azul. */
+.m2-tf__opcoes {
+  max-width: 34rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.m2-tf__opcoes li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.m2-tf__opcao {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) 1.1rem;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.05rem 0.75rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #f7f8fc;
+  font: inherit;
+  font-size: clamp(1.0625rem, 2.6vw, 1.25rem);
+  letter-spacing: -0.01em;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    padding 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.m2-tf__opcao:hover,
+.m2-tf__opcao:focus-visible {
+  padding-left: 1.1rem;
+  background: rgba(35, 64, 255, 0.12);
+  outline: none;
+}
+
+.m2-tf__opcao.is-marcada {
+  padding-left: 1.1rem;
+  background: #2340ff;
+}
+
+.m2-tf__letra {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #3f7bff;
+  transition: color 0.25s ease;
+}
+
+.m2-tf__opcao.is-marcada .m2-tf__letra {
+  color: #f7f8fc;
+}
+
+.m2-tf__seta {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: rgba(247, 248, 252, 0.35);
+  transition:
+    color 0.25s ease,
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.m2-tf__opcao:hover .m2-tf__seta,
+.m2-tf__opcao:focus-visible .m2-tf__seta {
+  color: #8ccfff;
+  transform: translateX(3px);
+}
+
+.m2-tf__opcao.is-marcada .m2-tf__seta {
+  color: #f7f8fc;
+  transform: none;
+}
+
+.m2-tf__legal {
+  margin: 1.5rem 0 0;
+  max-width: 30rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: rgba(247, 248, 252, 0.5);
+}
+
+/* Voltar / avançar, no canto de baixo. */
+.m2-tf__nav {
+  position: absolute;
+  right: var(--mj-gutter);
+  bottom: 1.25rem;
+  display: flex;
+  gap: 0.35rem;
+}
+
+.m2-tf__nav button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: #2340ff;
+  color: #f7f8fc;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.m2-tf__nav button:hover:not(:disabled) {
+  background: #3f7bff;
+}
+
+.m2-tf__nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.m2-tf__nav svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m2-tf,
+  .m2-tf__pergunta {
+    animation: none;
+  }
+
+  .m2-tf__progresso i {
+    transition: none;
+  }
+}

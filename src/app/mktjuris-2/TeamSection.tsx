@@ -1,65 +1,54 @@
-"use client";
-
 import Image from "next/image";
-import { useEffect, useRef } from "react";
-import "./mktjuris-team.css";
+import { Contador } from "./Contador";
 
-// Dobra "time": a foto da equipe de fundo, com parallax, e um título só.
-// O parallax move a foto em até `RANGE` px conforme a seção atravessa a
-// tela (mesma lógica do ParallaxImage do institucional), e respeita
-// prefers-reduced-motion.
-const RANGE = 110;
+// Time por trás dos resultados (referência: "Team behind the results"):
+// números grandes em lista à esquerda, foto da equipe à direita. Os números
+// são os mesmos que a /mktjuris já afirma (faixas da hero, FAQ), e contam
+// de zero quando entram na tela (Contador).
+const numeros = [
+  { valor: 700, prefixo: "+", sufixo: "", texto: "clientes atendidos pela Scale" },
+  { valor: 100, prefixo: "+R$ ", sufixo: " mi", texto: "em honorários gerados para os escritórios" },
+  { valor: 98, prefixo: "", sufixo: "%", texto: "de taxa de satisfação dos clientes" },
+  { valor: 15, prefixo: "", sufixo: " dias", texto: "para a operação inteira ir ao ar" },
+];
 
 export function TeamSection() {
-  const trackRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let ticking = false;
-    const update = () => {
-      const rect = track.getBoundingClientRect();
-      const centro = rect.top + rect.height / 2;
-      const progresso = Math.max(-1, Math.min(1, (centro - window.innerHeight / 2) / window.innerHeight));
-      track.style.transform = `translate3d(0, ${progresso * RANGE}px, 0)`;
-      ticking = false;
-    };
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
-
   return (
-    <section className="mj-team" id="time" aria-labelledby="mj-team-title">
-      <div className="mj-team__media" aria-hidden="true">
-        <div ref={trackRef} className="mj-team__track">
-          <Image
-            src="/equipe.jpeg"
-            alt=""
-            fill
-            quality={90}
-            sizes="100vw"
-            className="mj-team__img"
-          />
-        </div>
-        <div className="mj-team__shade" />
+    <section className="m2-time" id="time" aria-labelledby="m2-time-title">
+      <div className="m2-time__texto">
+        <h2 id="m2-time-title" className="m2-display m2-time__titulo">
+          <span className="m2-display__linha">Time por trás</span>
+          <span className="m2-display__linha">
+            dos <span className="m2-grad">resultados</span>
+          </span>
+        </h2>
+        <p className="m2-time__sub">
+          A tecnologia faz a escala. Quem responde pelo resultado do seu escritório é um time
+          inteiro de especialistas.
+        </p>
+
+        <dl className="m2-time__numeros">
+          {numeros.map((n) => (
+            <div className="m2-time__linha" key={n.texto}>
+              <dt>
+                <Contador valor={n.valor} prefixo={n.prefixo} sufixo={n.sufixo} />
+              </dt>
+              <dd>{n.texto}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
-      <h2 id="mj-team-title" className="mj-team__title">
-        Por trás da tecnologia, um time inteiro cuidando do seu escritório.
-      </h2>
+      <div className="m2-time__foto">
+        <Image
+          src="/equipe.jpeg"
+          alt="Equipe da Scale Company"
+          fill
+          quality={90}
+          sizes="(min-width: 1024px) 45vw, 100vw"
+          className="m2-time__img"
+        />
+      </div>
     </section>
   );
 }

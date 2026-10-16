@@ -1,142 +1,154 @@
-/* /mktjuris — Dobra 5: perguntas frequentes.
+/* /mktjuris-2 — perguntas frequentes, editorial e claro.
  *
- * Acordeão nativo (<details>), uma coluna centralizada. Itens separados por
- * fio, sem card, no mesmo espírito sóbrio do formulário. */
+ * Título grande em caixa alta fina à esquerda (preso enquanto a lista rola,
+ * no desktop) e, à direita, a lista numerada separada por fios finos, com o
+ * "+" que vira "×" ao abrir. Mesmas peças do resto da página (.m2-display,
+ * .m2-tag, .mj-btn). */
 
-.mj-faq {
-  padding: 4rem var(--mj-gutter) 4.5rem;
-  background: #000;
-  color: #f7f8fc;
+.m2-faq {
+  --m2-linha: rgba(11, 13, 18, 0.12);
+  --m2-suave: #3d4250;
+  display: grid;
+  gap: 2.5rem;
+  padding: 5rem var(--mj-gutter);
+  background: #f4f5f8;
+  color: #0b0d12;
 }
 
-.mj-faq__head {
-  max-width: 54rem;
-  margin: 0 auto;
-  text-align: center;
+.m2-faq__head .m2-tag {
+  margin-bottom: 1.25rem;
 }
 
-.mj-faq__title {
-  margin: 0;
-  font-family: var(--font-roboto), Roboto, var(--font-inter), system-ui, sans-serif;
-  font-weight: 700;
-  font-size: clamp(1.75rem, 7.2vw, 2.5rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-  background: linear-gradient(100deg, #4f7dff 0%, #8fb8ff 30%, #4c6cf5 55%, #8fb8ff 80%, #3a43e3 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+.m2-faq__titulo {
+  font-size: clamp(2.5rem, 10vw, 5.5rem);
 }
 
-.mj-faq__sub {
-  margin: 1rem 0 0;
+.m2-faq__sub {
+  margin: 1.25rem 0 0;
+  max-width: 22rem;
   font-size: 1rem;
   line-height: 1.55;
-  color: #f7f8fc;
-  text-wrap: pretty;
+  color: var(--m2-suave);
 }
 
-.mj-faq__list {
-  max-width: 48rem;
-  margin: 2rem auto 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+.m2-faq__cta {
+  margin-top: 1.75rem;
 }
 
-.mj-faq__item {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.mj-faq__q {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.15rem 0;
+.m2-faq__lista {
+  margin: 0;
+  padding: 0;
   list-style: none;
-  cursor: pointer;
-  font-family: var(--font-roboto), Roboto, var(--font-inter), system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 1.0625rem;
-  line-height: 1.3;
-  color: #fff;
+  border-top: 1px solid var(--m2-linha);
 }
 
-.mj-faq__q::-webkit-details-marker {
+.m2-faq__item {
+  border-bottom: 1px solid var(--m2-linha);
+}
+
+.m2-faq__q {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) 1.5rem;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.m2-faq__q::-webkit-details-marker {
   display: none;
 }
 
-.mj-faq__q:focus-visible {
-  outline: 2px solid #588dff;
-  outline-offset: 4px;
-  border-radius: 4px;
+.m2-faq__num {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: #2340ff;
 }
 
-.mj-faq__icon {
-  flex: none;
-  width: 1.25rem;
-  height: 1.25rem;
-  color: #7ea6ff;
-  transition: transform 0.2s ease;
+.m2-faq__pergunta {
+  font-weight: 500;
+  font-size: clamp(1.125rem, 3.4vw, 1.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  transition: color 0.2s ease;
 }
 
-/* "+" vira "x" com uma rotação de 45°. */
-.mj-faq__item[open] .mj-faq__icon {
+.m2-faq__q:hover .m2-faq__pergunta {
+  color: #2340ff;
+}
+
+/* "+" feito de duas barras; ao abrir, gira e vira "×". */
+.m2-faq__icone {
+  position: relative;
+  width: 1.1rem;
+  height: 1.1rem;
+  justify-self: end;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.m2-faq__icone::before,
+.m2-faq__icone::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: #0b0d12;
+}
+
+.m2-faq__icone::after {
+  transform: rotate(90deg);
+}
+
+.m2-faq__item[open] .m2-faq__icone {
   transform: rotate(45deg);
 }
 
-.mj-faq__a {
-  margin: 0;
-  padding: 0 2.5rem 1.25rem 0;
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: #f7f8fc;
-  text-wrap: pretty;
+.m2-faq__item[open] .m2-faq__pergunta {
+  color: #2340ff;
 }
 
-.mj-faq__cta {
-  display: flex;
-  justify-content: center;
-  margin-top: 2.5rem;
+.m2-faq__a {
+  margin: 0;
+  padding: 0 2.5rem 1.75rem 3.5rem;
+  max-width: 44rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--m2-suave);
 }
 
 @media (min-width: 1024px) {
-  .mj-faq {
-    padding: 6rem var(--mj-gutter) 7rem;
+  .m2-faq {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(3rem, 6vw, 7rem);
+    align-items: start;
+    padding: 7rem var(--mj-gutter);
   }
 
-  .mj-faq__title {
-    font-size: clamp(2.25rem, 3vw, 3rem);
+  .m2-faq__head {
+    position: sticky;
+    top: 4rem;
   }
 
-  .mj-faq__sub {
-    font-size: 1.125rem;
+  .m2-faq__titulo {
+    font-size: clamp(3rem, 5.2vw, 5.5rem);
   }
 
-  .mj-faq__list {
-    margin-top: 3rem;
+  .m2-faq__q {
+    grid-template-columns: 3.5rem minmax(0, 1fr) 1.5rem;
+    padding: 1.75rem 0;
   }
 
-  .mj-faq__q {
-    padding: 1.4rem 0;
-    font-size: 1.1875rem;
-  }
-
-  .mj-faq__a {
-    padding-bottom: 1.5rem;
-    font-size: 1rem;
-  }
-
-  .mj-faq__cta {
-    margin-top: 3.5rem;
+  .m2-faq__a {
+    padding-left: 4.5rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mj-faq__icon {
+  .m2-faq__icone {
     transition: none;
   }
 }
