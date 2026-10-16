@@ -1,0 +1,1468 @@
+/* /mktjuris-4: estrutura de LP de assessoria (hero clara arredondada na base,
+ * resto em preto), nas cores da Scale: o vermelho de destaque e o verde dos
+ * botões da referência viram o azul do institucional (#3a43e3 / #588dff).
+ * Raio de no máximo 8px em botões e cards (regra da /mktjuris); a exceção é
+ * a curva da base da hero, que é a assinatura da estrutura. */
+
+html:has(.m4-page) {
+  background: #000;
+}
+
+.m4-page {
+  --m4-azul: #3a43e3;
+  --m4-azul-claro: #588dff;
+  --m4-azul-hover: #2f37c9;
+  --m4-tinta: #0b0d12;
+  --m4-texto: #f7f8fc;
+  --m4-suave: rgba(247, 248, 252, 0.68);
+  --m4-card: #101317;
+  --m4-borda: rgba(255, 255, 255, 0.08);
+  --m4-gutter: 1rem;
+  background: #000;
+  color: var(--m4-texto);
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+@media (min-width: 768px) {
+  .m4-page {
+    --m4-gutter: 2rem;
+  }
+}
+
+.m4-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.m4-azul {
+  background: linear-gradient(90deg, #3a43e3 0%, #588dff 50%, #3a43e3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---- Botão ------------------------------------------------------------ */
+
+.m4-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: 6px;
+  background: var(--m4-azul);
+  color: #fff !important;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.m4-btn:hover {
+  background: var(--m4-azul-hover);
+}
+
+.m4-btn:focus-visible {
+  outline: 2px solid var(--m4-azul-claro);
+  outline-offset: 3px;
+}
+
+.m4-btn svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+
+.m4-btn--mini {
+  min-height: 2.25rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.625rem;
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  .m4-btn--mini {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.6875rem;
+  }
+}
+
+.m4-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 2.5rem;
+}
+
+.m4-cta--claro {
+  align-items: flex-start;
+}
+
+.m4-cta__nota {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--m4-suave);
+}
+
+/* ---- Hero ------------------------------------------------------------- */
+
+.m4-hero {
+  position: relative;
+  background: #fff;
+  color: var(--m4-tinta);
+  border-radius: 0 0 2rem 2rem;
+  padding: 0 var(--m4-gutter) 3rem;
+}
+
+.m4-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1rem 0;
+}
+
+.m4-topo__logo {
+  width: 7.5rem;
+  height: auto;
+}
+
+.m4-topo__nav {
+  display: none;
+  gap: 1.75rem;
+  font-size: 0.8125rem;
+  color: #3b3f4a;
+}
+
+.m4-topo__nav a:hover {
+  color: var(--m4-azul);
+}
+
+.m4-hero__grade {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 64rem;
+  margin: 1.5rem auto 0;
+}
+
+.m4-hero__qualifica {
+  margin: 0 0 0.9rem;
+  font-size: 0.875rem;
+  color: #4a4f5c;
+}
+
+.m4-hero__qualifica strong {
+  color: var(--m4-azul);
+  font-weight: 700;
+}
+
+.m4-hero__titulo {
+  margin: 0;
+  font-size: clamp(2.25rem, 9vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.m4-hero__titulo em {
+  display: block;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--m4-azul);
+}
+
+.m4-hero__lista {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1.75rem 0 2rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  color: #3b3f4a;
+}
+
+.m4-hero__lista li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.m4-hero__lista svg {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.15rem;
+  color: var(--m4-azul);
+}
+
+/* Cartão do sócio: foto em bloco azul, nome gigante na vertical por trás e
+ * o cargo na vertical do lado de fora. */
+.m4-socio {
+  position: relative;
+  margin: 0 auto;
+  width: min(100%, 22rem);
+  padding-left: 1.5rem;
+}
+
+.m4-socio__cargo {
+  position: absolute;
+  left: 0;
+  bottom: 0.5rem;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #6b7080;
+}
+
+.m4-socio__cartao {
+  position: relative;
+  aspect-ratio: 481 / 640;
+  overflow: hidden;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #588dff 0%, #3a43e3 45%, #1f2591 100%);
+}
+
+.m4-socio__nome-grande {
+  position: absolute;
+  z-index: 0;
+  top: 0.5rem;
+  left: -0.2rem;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 3.4rem;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, 0.16);
+  white-space: nowrap;
+}
+
+.m4-socio__foto {
+  z-index: 1;
+  object-fit: cover;
+  object-position: center top;
+  mix-blend-mode: normal;
+}
+
+.m4-socio__legenda {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  gap: 0.15rem;
+  padding: 3rem 1rem 1rem;
+  background: linear-gradient(to top, rgba(11, 13, 40, 0.92), rgba(11, 13, 40, 0));
+  color: #fff;
+  font-size: 0.75rem;
+}
+
+.m4-socio__legenda strong {
+  font-size: 1rem;
+}
+
+.m4-socio__legenda span:last-child {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+@media (min-width: 900px) {
+  .m4-hero {
+    border-radius: 0 0 3rem 3rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .m4-topo__nav {
+    display: flex;
+  }
+
+  .m4-topo__logo {
+    width: 8.5rem;
+  }
+
+  .m4-hero__grade {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 3rem;
+    margin-top: 2.5rem;
+  }
+
+  .m4-socio {
+    margin-right: 0;
+  }
+}
+
+/* Celular: tudo da hero na primeira tela, como na referência. O cartão do
+ * sócio vem primeiro, deitado (rosto e ombros, nome no canto de cima e a
+ * legenda à direita); embaixo, o texto centralizado e o botão. O botão do
+ * topo some: o da hero já está à vista. Alturas apertadas para caber em
+ * ~700px úteis (Safari com as duas barras). */
+@media (max-width: 899px) {
+  .m4-hero {
+    padding-bottom: 2rem;
+  }
+
+  .m4-topo {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #eceef3;
+    margin: 0 calc(var(--m4-gutter) * -1);
+    padding-inline: var(--m4-gutter);
+  }
+
+  .m4-topo {
+    justify-content: center;
+  }
+
+  .m4-topo .m4-btn--mini {
+    display: none;
+  }
+
+  .m4-topo__logo {
+    width: 6.5rem;
+  }
+
+  .m4-hero__grade {
+    gap: 1rem;
+    margin-top: 1rem;
+    text-align: center;
+  }
+
+  .m4-hero__texto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .m4-socio {
+    order: -1;
+    width: 100%;
+    padding-left: 0;
+    padding-bottom: 1.1rem;
+  }
+
+  .m4-socio__cartao {
+    aspect-ratio: 2 / 1;
+    max-height: 27svh;
+    width: 100%;
+  }
+
+  /* Foto na metade direita; nome e legenda na esquerda, sobre o azul. */
+  .m4-socio__foto {
+    left: auto !important;
+    width: 58% !important;
+    object-fit: cover;
+    object-position: 50% 8%;
+  }
+
+  .m4-socio__nome-grande {
+    top: auto;
+    bottom: 1rem;
+    left: 1rem;
+    z-index: 2;
+    writing-mode: horizontal-tb;
+    transform: none;
+    width: 40%;
+    white-space: normal;
+    text-align: left;
+    font-size: clamp(1.5rem, 7vw, 2rem);
+    line-height: 0.95;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  /* No celular o cartão diz só o nome e o cargo: a legenda completa e o
+   * cargo vertical de fora saem. */
+  .m4-socio__legenda,
+  .m4-socio__cargo {
+    display: none;
+  }
+
+  .m4-socio {
+    padding-bottom: 0;
+  }
+
+  .m4-socio__nome-grande::after {
+    content: "Co-fundador";
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .m4-hero__qualifica {
+    margin-bottom: 0.6rem;
+    font-size: 0.8125rem;
+  }
+
+  .m4-hero__titulo {
+    font-size: clamp(1.7rem, 7.8vw, 2.4rem);
+    line-height: 1.04;
+  }
+
+  .m4-hero__qualifica {
+    font-size: 0.75rem;
+  }
+
+  /* Bloco centralizado, itens alinhados à esquerda entre si. */
+  .m4-hero__lista {
+    display: inline-grid;
+    gap: 0.4rem;
+    margin: 0.9rem 0 1.1rem;
+    font-size: 0.8125rem;
+    text-align: left;
+  }
+
+  .m4-hero__lista svg {
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.1rem;
+  }
+
+  .m4-hero__texto > .m4-btn {
+    width: 100%;
+    max-width: 22rem;
+  }
+}
+
+/* ---- Seções (pretas) -------------------------------------------------- */
+
+.m4-sec {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 4.5rem var(--m4-gutter) 0;
+}
+
+.m4-h2 {
+  margin: 0 auto;
+  max-width: 34rem;
+  text-align: center;
+  font-size: clamp(1.5rem, 5.5vw, 2rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.m4-h2--esq {
+  margin: 0;
+  text-align: left;
+}
+
+.m4-h2--grande {
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
+}
+
+.m4-sub {
+  margin: 0.9rem auto 0;
+  max-width: 34rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--m4-suave);
+}
+
+.m4-icone {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 6px;
+  background: rgba(58, 67, 227, 0.16);
+  color: var(--m4-azul-claro);
+}
+
+.m4-icone svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.m4-icone--mini {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+}
+
+.m4-icone--mini svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ---- Formulário ------------------------------------------------------- */
+
+.m4-formsec {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  max-width: 56rem;
+  padding-top: 5rem;
+  scroll-margin-top: 1rem;
+}
+
+.m4-formsec__texto p {
+  margin: 1rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--m4-suave);
+  max-width: 24rem;
+}
+
+.m4-formsec .m4-h2 {
+  font-weight: 700;
+}
+
+.m4-form {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.25rem;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--m4-tinta);
+}
+
+.m4-campo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid #e2e4ea;
+  border-radius: 6px;
+  background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.m4-campo:focus-within {
+  border-color: var(--m4-azul);
+  box-shadow: 0 0 0 3px rgba(58, 67, 227, 0.14);
+}
+
+.m4-campo--erro {
+  border-color: #d93a3a;
+}
+
+.m4-campo input,
+.m4-campo select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.8rem;
+  border: 0;
+  background: transparent;
+  color: var(--m4-tinta);
+  font: inherit;
+  font-size: 16px; /* evita o zoom do iOS no foco */
+  outline: none;
+  appearance: none;
+}
+
+.m4-campo input::placeholder,
+.m4-campo__vazio {
+  color: #8a8f9c !important;
+}
+
+.m4-campo select option {
+  color: var(--m4-tinta);
+}
+
+.m4-campo__ddi {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-left: 0.8rem;
+  font-size: 0.875rem;
+  color: #4a4f5c;
+}
+
+.m4-campo__ddi svg {
+  width: 1.1rem;
+  height: auto;
+}
+
+.m4-campo__seta {
+  position: absolute;
+  right: 0.8rem;
+  width: 1rem;
+  height: 1rem;
+  color: #8a8f9c;
+  pointer-events: none;
+}
+
+.m4-form__erro {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #c42f2f;
+}
+
+.m4-form__enviar {
+  min-height: 2.9rem;
+  margin-top: 0.4rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--m4-azul);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.m4-form__enviar:hover {
+  background: var(--m4-azul-hover);
+}
+
+.m4-form--ok {
+  justify-items: center;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.m4-form__check {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 8px;
+  background: var(--m4-azul);
+  color: #fff;
+}
+
+.m4-form__check svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.m4-form__ok-titulo {
+  margin: 0.5rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.m4-form__ok-texto {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: #4a4f5c;
+}
+
+@media (min-width: 768px) {
+  .m4-formsec {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    padding-top: 7rem;
+  }
+
+  .m4-form {
+    padding: 1.5rem;
+  }
+}
+
+/* ---- Situações -------------------------------------------------------- */
+
+.m4-sit {
+  display: flex;
+  gap: 0.75rem;
+  margin: 2rem calc(var(--m4-gutter) * -1) 0;
+  padding: 0 var(--m4-gutter) 0.5rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 var(--m4-gutter);
+  scrollbar-width: none;
+}
+
+.m4-sit::-webkit-scrollbar {
+  display: none;
+}
+
+.m4-sit__card {
+  flex: 0 0 min(15rem, 78vw);
+  scroll-snap-align: start;
+  padding: 1.25rem;
+  border: 1px solid var(--m4-borda);
+  border-radius: 8px;
+  background: var(--m4-card);
+}
+
+.m4-sit__card h3 {
+  margin: 1rem 0 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.m4-sit__card p {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--m4-suave);
+}
+
+/* ---- Depoimentos ------------------------------------------------------ */
+
+.m4-dep {
+  position: relative;
+  margin-top: 2.25rem;
+}
+
+.m4-dep__trilho {
+  display: flex;
+  gap: 1rem;
+  margin: 0 calc(var(--m4-gutter) * -1);
+  padding: 0 var(--m4-gutter);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 var(--m4-gutter);
+  scrollbar-width: none;
+}
+
+.m4-dep__trilho::-webkit-scrollbar {
+  display: none;
+}
+
+.m4-dep__card {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 min(19rem, 82vw);
+  scroll-snap-align: start;
+  min-height: 15rem;
+  padding: 1.5rem;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--m4-tinta);
+}
+
+.m4-dep__card--azul {
+  background: var(--m4-azul);
+  color: #fff;
+}
+
+.m4-dep__estrelas {
+  display: flex;
+  gap: 0.15rem;
+  color: #f5b301;
+}
+
+.m4-dep__estrelas svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.m4-dep__selo {
+  margin: 0.75rem 0 0;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--m4-azul);
+}
+
+.m4-dep__card--azul .m4-dep__selo {
+  color: #c9d6ff;
+}
+
+.m4-dep__texto {
+  margin: 0.9rem 0 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.m4-dep__rodape {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: auto;
+}
+
+.m4-dep__mini {
+  position: relative;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #e8eaf0;
+}
+
+.m4-dep__mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.m4-dep__quem {
+  display: grid;
+  gap: 0.1rem;
+  font-size: 0.8125rem;
+}
+
+.m4-dep__quem button {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.75rem;
+  opacity: 0.72;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.m4-dep__seta {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .m4-dep__trilho {
+    margin: 0;
+    padding: 0;
+    scroll-padding: 0;
+    -webkit-mask-image: linear-gradient(to right, #000 82%, transparent);
+    mask-image: linear-gradient(to right, #000 82%, transparent);
+  }
+
+  .m4-dep__seta {
+    position: absolute;
+    top: 50%;
+    right: -3.25rem;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--m4-borda);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--m4-tinta);
+    cursor: pointer;
+    transform: translateY(-50%);
+  }
+
+  .m4-dep__seta--volta {
+    right: auto;
+    left: -3.25rem;
+  }
+
+  .m4-dep__seta svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+}
+
+/* ---- Pessoas (círculos) ----------------------------------------------- */
+
+.m4-pessoas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem 1rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.m4-pessoas li {
+  width: 6.5rem;
+}
+
+.m4-pessoas__item {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: default;
+}
+
+button.m4-pessoas__item {
+  cursor: pointer;
+}
+
+.m4-pessoas__foto {
+  position: relative;
+  display: block;
+  width: 6rem;
+  height: 6rem;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 3px solid var(--m4-azul);
+  box-shadow: 0 0 0 4px rgba(58, 67, 227, 0.22), 0 0 28px rgba(58, 67, 227, 0.45);
+  transition: transform 0.25s ease;
+}
+
+button.m4-pessoas__item:hover .m4-pessoas__foto {
+  transform: scale(1.05);
+}
+
+.m4-pessoas__play {
+  z-index: 1;
+  position: absolute;
+  right: 0.35rem;
+  bottom: 0.35rem;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--m4-azul);
+  color: #fff;
+}
+
+.m4-pessoas__play svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.m4-pessoas__nome {
+  margin-top: 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.m4-pessoas__sobre {
+  font-size: 0.6875rem;
+  color: var(--m4-suave);
+}
+
+@media (min-width: 768px) {
+  .m4-pessoas {
+    gap: 1.5rem;
+  }
+
+  .m4-pessoas li {
+    width: 8.5rem;
+  }
+
+  .m4-pessoas__foto {
+    width: 8rem;
+    height: 8rem;
+  }
+}
+
+/* ---- Modal (print / vídeo) -------------------------------------------- */
+
+.m4-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 3.5rem 1rem 1rem;
+  background: rgba(0, 0, 0, 0.88);
+}
+
+.m4-modal__conteudo {
+  max-width: min(92vw, 40rem);
+  max-height: 100%;
+}
+
+.m4-modal__img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100svh - 5rem);
+  border-radius: 8px;
+}
+
+.m4-modal__video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100svh - 5rem);
+  aspect-ratio: 9 / 16;
+  border-radius: 8px;
+  background: #000;
+}
+
+.m4-modal__fechar {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: #101317;
+  color: #fff;
+  cursor: pointer;
+}
+
+.m4-modal__fechar svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* ---- Tem tudo --------------------------------------------------------- */
+
+.m4-tudo {
+  display: grid;
+  gap: 2.5rem;
+  padding-top: 6rem;
+}
+
+.m4-tudo__janela {
+  height: 20rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+
+.m4-tudo__trilha {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: m4-sobe 28s linear infinite;
+}
+
+.m4-tudo__janela:hover .m4-tudo__trilha {
+  animation-play-state: paused;
+}
+
+/* A trilha tem a lista duas vezes; subir metade dela (mais meio gap)
+ * devolve o desenho ao ponto de partida. */
+@keyframes m4-sobe {
+  to {
+    transform: translateY(calc(-50% - 0.375rem));
+  }
+}
+
+.m4-tudo__card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--m4-borda);
+  border-radius: 8px;
+  background: var(--m4-card);
+}
+
+.m4-tudo__card > span:last-child {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.m4-tudo__card strong {
+  font-size: 0.9375rem;
+}
+
+.m4-tudo__card > span:last-child > span {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--m4-suave);
+}
+
+@media (min-width: 900px) {
+  .m4-tudo {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    padding-top: 8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m4-tudo__trilha,
+  .m4-orbita__giro,
+  .m4-orbita__no,
+  .m4-num__trilha {
+    animation: none !important;
+  }
+
+  .m4-tudo__janela {
+    height: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .m4-tudo__card[aria-hidden="true"],
+  .m4-num__trilha li[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* ---- IA (órbita) ------------------------------------------------------ */
+
+.m4-ia {
+  display: grid;
+  gap: 3rem;
+  padding-top: 7rem;
+}
+
+.m4-ia__texto p {
+  margin: 1rem 0 0;
+  max-width: 26rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--m4-suave);
+}
+
+.m4-orbita {
+  --raio: 8.5rem;
+  position: relative;
+  width: calc(var(--raio) * 2 + 3.5rem);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+
+.m4-orbita__anel {
+  position: absolute;
+  inset: 1.75rem;
+  border: 1px solid rgba(88, 141, 255, 0.22);
+  border-radius: 50%;
+}
+
+.m4-orbita__anel--2 {
+  inset: 4.75rem;
+  border-color: rgba(88, 141, 255, 0.12);
+}
+
+.m4-orbita__centro {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 10px rgba(58, 67, 227, 0.18), 0 0 60px rgba(58, 67, 227, 0.55);
+  transform: translate(-50%, -50%);
+}
+
+.m4-orbita__centro img {
+  width: 3.4rem;
+  height: 3.4rem;
+}
+
+.m4-orbita__giro {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: m4-gira 40s linear infinite;
+}
+
+.m4-orbita__giro li {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: rotate(calc(360deg / var(--n) * var(--i))) translateY(calc(var(--raio) * -1)) rotate(calc(-360deg / var(--n) * var(--i)));
+}
+
+/* O nó gira ao contrário do anel, então o ícone fica sempre de pé. */
+.m4-orbita__no {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin: -1.5rem 0 0 -1.5rem;
+  border: 1px solid var(--m4-borda);
+  border-radius: 50%;
+  background: #15181e;
+  color: var(--m4-azul-claro);
+  animation: m4-gira 40s linear infinite reverse;
+}
+
+.m4-orbita__no svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+@keyframes m4-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 900px) {
+  .m4-ia {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding-top: 9rem;
+  }
+
+  .m4-orbita {
+    --raio: 10.5rem;
+  }
+
+  .m4-orbita__anel--2 {
+    inset: 5.75rem;
+  }
+}
+
+/* ---- Plataformas ------------------------------------------------------ */
+
+.m4-plat {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 2.5rem;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.m4-plat li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.m4-plat li > span:last-child {
+  display: grid;
+  line-height: 1.2;
+}
+
+.m4-plat strong {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.m4-plat small {
+  font-size: 0.75rem;
+  color: var(--m4-suave);
+}
+
+.m4-plat__icone {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--m4-azul);
+}
+
+.m4-plat__icone svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* ---- Números ---------------------------------------------------------- */
+
+.m4-dest {
+  display: grid;
+  gap: 0.75rem;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.m4-dest li {
+  padding: 1.25rem;
+  border: 1px solid var(--m4-borda);
+  border-radius: 8px;
+  background: var(--m4-card);
+}
+
+.m4-dest h3 {
+  margin: 1rem 0 0.4rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.m4-dest p {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--m4-suave);
+}
+
+.m4-num {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+  align-items: center;
+}
+
+.m4-num__lista {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 0;
+}
+
+.m4-num__lista dt {
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.m4-num__lista dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.75rem;
+  color: var(--m4-suave);
+}
+
+.m4-num__logos {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+.m4-num__trilha {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: m4-anda 50s linear infinite;
+}
+
+.m4-num__trilha img {
+  display: block;
+  height: 2rem;
+  width: auto;
+  max-width: 8rem;
+  object-fit: contain;
+  /* Todas em branco chapado, como vieram ou não. */
+  filter: brightness(0) invert(1);
+  opacity: 0.85;
+}
+
+@keyframes m4-anda {
+  to {
+    transform: translateX(calc(-50% - 1.25rem));
+  }
+}
+
+@media (min-width: 768px) {
+  .m4-dest {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .m4-num {
+    grid-template-columns: auto 1fr;
+    gap: 2.5rem;
+  }
+
+  .m4-num__lista {
+    grid-template-columns: repeat(4, auto);
+    gap: 1.75rem;
+  }
+}
+
+/* ---- FAQ -------------------------------------------------------------- */
+
+.m4-faq {
+  padding-top: 6rem;
+}
+
+.m4-faq__lista {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 42rem;
+  margin: 2rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.m4-faq__item {
+  border: 1px solid var(--m4-borda);
+  border-radius: 6px;
+  background: var(--m4-card);
+}
+
+.m4-faq__item summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.m4-faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.m4-faq__item summary svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--m4-azul-claro);
+  transition: transform 0.2s ease;
+}
+
+.m4-faq__item[open] summary svg {
+  transform: rotate(90deg);
+}
+
+.m4-faq__item p {
+  margin: 0;
+  padding: 0 1rem 1rem 2.6rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--m4-suave);
+}
+
+/* ---- Rodapé ----------------------------------------------------------- */
+
+.m4-rodape {
+  max-width: 64rem;
+  margin: 6rem auto 0;
+  padding: 1.5rem var(--m4-gutter) 2rem;
+  border-top: 1px solid var(--m4-borda);
+}
+
+.m4-rodape__linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.m4-rodape__logo {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.m4-rodape__topo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--m4-suave) !important;
+}
+
+.m4-rodape__topo svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.m4-rodape__legal {
+  margin: 1.5rem 0 0;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--m4-suave);
+}
+
+.m4-rodape__legal a {
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+}
