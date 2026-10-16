@@ -16,12 +16,6 @@
  * vidro), texto quase branco e gradiente só de azuis. Formulário, botão e a
  * base da página continuam no mktjuris.css. */
 
-/* Encaixe de rolagem só perto do formulário da página (.m2-tf__encaixe é o
- * único ponto); "proximity" não prende o scroll no resto. */
-html:has(.m2-page) {
-  scroll-snap-type: y proximity;
-}
-
 .m2-page {
   --m2-linha: rgba(255, 255, 255, 0.12);
   --m2-suave: rgba(247, 248, 252, 0.74);
@@ -174,6 +168,8 @@ html:has(.m2-page) {
   position: sticky;
   top: 0;
   height: 100svh;
+  /* Safari: acompanha a barra que some e volta, sem faixa sobrando. */
+  height: 100dvh;
   overflow: hidden;
   background: var(--m2-fundo, #000);
   color: #0b0d12;
@@ -375,7 +371,7 @@ html:has(.m2-page) {
 
 .m2-abertura__falas {
   transform: translateY(calc(var(--m2-cobre, 0) * -18vh)) scale(calc(1 - var(--m2-afasta, 0) * 0.42));
-  filter: blur(calc(var(--m2-afasta, 0) * 5px));
+  /* O desfoque é caro no celular: só no desktop (media query abaixo). */
   opacity: calc(1 - var(--m2-afasta, 0) * 0.3 - var(--m2-cobre, 0) * 0.5);
 }
 
@@ -457,6 +453,10 @@ html:has(.m2-page) {
     font-size: 0.875rem;
   }
 
+  .m2-abertura__falas {
+    filter: blur(calc(var(--m2-afasta, 0) * 5px));
+  }
+
   .m2-fala {
     font-size: clamp(3rem, 10.5vw, 8.5rem);
   }
@@ -469,13 +469,8 @@ html:has(.m2-page) {
     height: 100svh;
   }
 
-  .m2-logos,
-  .m2-tf--embutido {
+  .m2-logos {
     margin-top: 0;
-  }
-
-  .m2-tf--embutido {
-    height: 100svh;
   }
 
   .m2-logos {
@@ -500,14 +495,12 @@ html:has(.m2-page) {
 /* ====================================================================== */
 
 /* Trilho: sobe por cima da abertura (margem negativa de uma tela, encaixada
- * na última tela do trilho de lá). Altura: uma tela presa, o percurso das
- * logos (--m2-logos-passos telas) e uma tela para a dobra esmaecer. Só o
- * palco tem fundo: o resto do trilho é transparente, e é por ali que as
- * dobra do formulário (margem negativa, camada de baixo) aparece no sumiço. */
+ * na última tela do trilho de lá). Altura: uma tela presa mais o percurso
+ * das logos (--m2-logos-passos telas). No fim rola embora normalmente. */
 .m2-logos {
   position: relative;
   z-index: 2;
-  height: calc((var(--m2-logos-passos, 3) + 2) * 100svh);
+  height: calc((var(--m2-logos-passos, 3) + 1) * 100svh);
   margin-top: -100svh;
   color: #0b0d12;
 }
@@ -516,11 +509,12 @@ html:has(.m2-page) {
   position: sticky;
   top: 0;
   height: 100svh;
+  /* Safari: acompanha a barra que some e volta, sem faixa sobrando. */
+  height: 100dvh;
   min-height: 32rem;
   overflow: hidden;
   background: #f4f5f8;
   box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.18);
-  opacity: calc(1 - var(--m2-some, 0));
 }
 
 .m2-logos__frase {
@@ -720,6 +714,8 @@ html:has(.m2-page) {
   flex-direction: column;
   justify-content: center;
   height: 100svh;
+  /* Safari: acompanha a barra que some e volta, sem faixa sobrando. */
+  height: 100dvh;
   overflow: hidden;
   padding: 4.5rem 0 5rem;
 }
@@ -846,6 +842,63 @@ html:has(.m2-page) {
 
 .m2-frentes__contador {
   font-variant-numeric: tabular-nums;
+}
+
+/* Botão de passar o slide: só no celular (no desktop quem passa é o
+ * scroll, e fica o convite "Role para continuar"). */
+.m2-frentes__proximo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: #2340ff;
+  color: #f7f8fc;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.m2-frentes__proximo svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (max-width: 1023px) {
+  /* Sem trava: a dobra rola normal e os slides passam pelo botão. */
+  .m2-frentes__trilho {
+    height: auto;
+  }
+
+  .m2-frentes__palco {
+    position: relative;
+    height: auto;
+    padding: 2.5rem 0 2rem;
+  }
+
+  .m2-frentes__base {
+    position: static;
+    margin: 2rem var(--mj-gutter) 0;
+  }
+
+  .m2-frentes__rolar.m2-frentes__rolar {
+    display: none;
+  }
+
+  .m2-frentes__contador {
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1024px) {
+  .m2-frentes__proximo {
+    display: none;
+  }
 }
 
 .m2-frentes__rolar {

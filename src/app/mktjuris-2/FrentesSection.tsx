@@ -118,20 +118,27 @@ export function FrentesSection() {
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
   const [ativa, setAtiva] = useState(0);
   const [emTela, setEmTela] = useState(false);
+  const toque = useRef(0);
+  const ir = (i: number) => setAtiva(Math.max(0, Math.min(frentes.length - 1, i)));
 
+  // Desktop: o scroll vertical passa os slides (tela presa). Celular: sem
+  // trava, a dobra rola normal e o slide passa pelo botão "Próximo" ou
+  // arrastando para o lado; aqui só se acompanha se a dobra está em tela.
   useEffect(() => {
     const el = trilho.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const celular = window.matchMedia("(max-width: 1023px)");
 
     let quadro = 0;
     const medir = () => {
       quadro = 0;
       const r = el.getBoundingClientRect();
+      setEmTela(r.top < window.innerHeight && r.bottom > 0);
+      if (celular.matches) return;
       const percurso = r.height - window.innerHeight;
       const p = percurso > 0 ? Math.max(0, Math.min(1, -r.top / percurso)) : 0;
       setAtiva(Math.min(frentes.length - 1, Math.floor(p * frentes.length)));
-      setEmTela(r.top < window.innerHeight && r.bottom > 0);
     };
     const agendar = () => {
       if (!quadro) quadro = requestAnimationFrame(medir);
@@ -180,6 +187,13 @@ export function FrentesSection() {
           <ol
             className="m2-slides"
             style={{ "--m2-ativa": ativa } as React.CSSProperties}
+            onTouchStart={(e) => {
+              toque.current = e.touches[0].clientX;
+            }}
+            onTouchEnd={(e) => {
+              const dx = e.changedTouches[0].clientX - toque.current;
+              if (Math.abs(dx) > 50) ir(ativa + (dx < 0 ? 1 : -1));
+            }}
           >
             {frentes.map((f, i) => (
               <li
@@ -234,17 +248,28 @@ export function FrentesSection() {
             ))}
           </ol>
 
-          <div className="m2-frentes__base" aria-hidden="true">
-            <span className="m2-frentes__contador">
+          <div className="m2-frentes__base">
+            <span className="m2-frentes__contador" aria-live="polite">
               {dois(ativa + 1)} / {dois(frentes.length)}
             </span>
-            <span className="m2-frentes__barra">
+            <span className="m2-frentes__barra" aria-hidden="true">
               <i style={{ transform: `scaleX(${(ativa + 1) / frentes.length})` }} />
             </span>
             {/* Convite a seguir rolando: o scroll para baixo é o que passa o
                 slide para o lado, e isso não é óbvio. No último, aponta para
                 baixo, para a dobra seguinte. */}
-            <span className={`m2-frentes__rolar${ativa === frentes.length - 1 ? " is-fim" : ""}`}>
+            {/* Celular: botão para passar o slide, no lugar do convite. */}
+            <button
+              type="button"
+              className="m2-frentes__proximo"
+              onClick={() => ir(ativa === frentes.length - 1 ? 0 : ativa + 1)}
+            >
+              {ativa === frentes.length - 1 ? "Voltar ao início" : "Próximo"}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                {ativa === frentes.length - 1 ? <path d="M19 12H5M11 6l-6 6 6 6" /> : <path d="M5 12h14M13 6l6 6-6 6" />}
+              </svg>
+            </button>
+            <span className={`m2-frentes__rolar${ativa === frentes.length - 1 ? " is-fim" : ""}`} aria-hidden="true">
               {ativa === frentes.length - 1 ? "Continue rolando" : "Role para continuar"}
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12h14M13 6l6 6-6 6" />

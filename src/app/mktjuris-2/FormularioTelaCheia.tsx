@@ -293,11 +293,7 @@ function Formulario({ embutido = false }: { embutido?: boolean }) {
             "aria-labelledby": idPergunta,
           })}
     >
-      {/* Na dobra: ponto de encaixe do scroll, onde o quadro cobre a tela
-          exatamente (ver .m2-tf__encaixe). */}
-      {embutido ? <span className="m2-tf__encaixe" aria-hidden="true" /> : null}
-      {/* Quadro de uma tela. Na dobra ele fica preso (sticky) enquanto as
-          logos esmaecem por cima, e só depois rola com a página. */}
+      {/* Quadro de uma tela (no fixo, a tela toda; na dobra, 100dvh). */}
       <div className="m2-tf__quadro">
         <div className="m2-tf__progresso" aria-hidden="true">
           <i style={{ transform: `scaleX(${progresso})` }} />

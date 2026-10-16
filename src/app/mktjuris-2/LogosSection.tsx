@@ -12,8 +12,8 @@ import { extraLogos, extraLogoBasePath } from "@/data/legalExtraLogos";
 // - a rolagem traz uma logo de cada vez para o centro: a da vez fica grande,
 //   as vizinhas menores e apagadas (JS, com inércia leve);
 // - as fitas são uma dupla hélice que gira junto com o scroll;
-// - na última tela do trilho a dobra esmaece e a de baixo (as frentes, que
-//   sobem por baixo dela com margem negativa) vai aparecendo.
+// - no fim a dobra simplesmente rola embora e vem o formulário (sem esmaecer
+//   por cima dele: a sobreposição roubava o toque nos campos).
 //
 // Os logos são os mesmos da /scale-adv-v3 (LogoMarquee.tsx), lidos dos dados
 // das LPs protegidas: aqui só se LÊ, nunca se edita. São brancos, para fundo
@@ -76,15 +76,13 @@ export function LogosSection() {
     let quadro = 0;
     let alvo = 0;
     let atual = -1;
-    let some = 0;
 
     const lerAlvo = () => {
       const r = el.getBoundingClientRect();
       const vh = window.innerHeight;
-      // Percurso das logos: o trilho menos a tela presa e a tela do sumiço.
-      const percurso = r.height - 2 * vh;
+      // Percurso das logos: o trilho menos a tela presa.
+      const percurso = r.height - vh;
       const p = reduzido ? 0 : Math.max(0, Math.min(1, -r.top / percurso));
-      some = reduzido ? 0 : Math.max(0, Math.min(1, (-r.top - percurso) / vh));
       alvo = p * (logos.length - 1);
     };
 
@@ -103,7 +101,6 @@ export function LogosSection() {
       });
       // Giro da hélice: meia volta por logo.
       tela.style.setProperty("--m2-helice", ((f * 0.5) % 1).toFixed(4));
-      tela.style.setProperty("--m2-some", some.toFixed(3));
     };
 
     const passo = () => {

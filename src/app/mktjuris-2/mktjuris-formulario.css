@@ -26,41 +26,21 @@
   min-height: 0;
 }
 
-/* Na página, como dobra logo depois das logos. Ela fica por baixo da dobra
- * das logos (camada de baixo) e começa duas telas antes do fim dela; o
- * quadro de uma tela fica preso no topo, então durante o sumiço das logos o
- * formulário está parado atrás delas e, quando elas somem, ele já está
- * inteiro na tela. Fica assim, alinhado, por mais 60% de tela de rolagem
- * (os 260svh) antes de seguir com a página. */
+/* Na página, como dobra comum de uma tela, logo depois das logos. Sem
+ * sobreposição nem tela presa (versão anterior: a dobra das logos ficava
+ * por cima e roubava o toque nos campos). */
 .m2-tf--embutido {
   position: relative;
   inset: auto;
-  z-index: 1;
+  z-index: auto;
   display: block;
-  height: 260svh;
-  margin-top: -200svh;
-  background: #000;
   animation: none;
 }
 
-/* Ponto de encaixe: uma tela abaixo do topo da dobra é onde o quadro preso
- * cobre a tela exatamente. Parou perto dali, o navegador acomoda no ponto
- * (scroll-snap "proximity", ligado só nesta página, no mktjuris-2.css). */
-.m2-tf__encaixe {
-  position: absolute;
-  top: 100svh;
-  left: 0;
-  width: 1px;
-  height: 1px;
-  scroll-snap-align: start;
-}
-
 .m2-tf--embutido .m2-tf__quadro {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  min-height: 34rem;
-  overflow: hidden;
+  /* min-height, não height: com o teclado aberto nada é cortado. */
+  min-height: 100svh;
+  min-height: 100dvh;
   background:
     radial-gradient(50rem 34rem at 85% 100%, rgba(35, 64, 255, 0.28), transparent 65%),
     #000;
@@ -404,6 +384,33 @@
 .m2-tf__nav svg {
   width: 1.1rem;
   height: 1.1rem;
+}
+
+/* Celular: a pergunta fica no alto da tela, não no meio. Com o teclado
+ * aberto ele cobre a metade de baixo; assim o campo fica sempre acima dele.
+ * As setas saem do rodapé (onde o teclado as cobriria) e vão para logo
+ * abaixo do OK. */
+@media (max-width: 1023px) {
+  .m2-tf__palco {
+    align-items: flex-start;
+    padding: 2rem var(--mj-gutter) 2.5rem;
+  }
+
+  .m2-tf__campo {
+    margin-top: 1.5rem;
+    /* 16px ou mais: abaixo disso o iPhone dá zoom ao focar. */
+    font-size: 1.25rem;
+  }
+
+  .m2-tf__nav {
+    position: static;
+    margin-top: 1.5rem;
+  }
+
+  .m2-tf__palco {
+    flex-direction: column;
+    justify-content: flex-start;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

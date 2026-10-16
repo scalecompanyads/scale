@@ -108,6 +108,30 @@ export function IntroScroll() {
     if (!el || !tela) return;
     const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    // Medidas que não mudam com o scroll (tamanho da tela e de cada
+    // etiqueta) são lidas só ao montar e ao redimensionar. Ler offsetWidth no
+    // meio do laço, depois de mexer na etiqueta anterior, obrigava o
+    // navegador a refazer o layout da página a cada etiqueta, a cada quadro:
+    // era isso que travava a rolagem no celular.
+    let W = 0;
+    let H = 0;
+    let tamanhos: { tw: number; th: number }[] = [];
+    const lerMedidas = () => {
+      W = tela.clientWidth;
+      H = tela.clientHeight;
+      tamanhos = etiquetas.map((_, i) => {
+        const texto = blocos.current[i]?.firstElementChild as HTMLElement | null;
+        return { tw: (texto?.offsetWidth ?? 60) + 20, th: (texto?.offsetHeight ?? 16) + 10 };
+      });
+      // Etiqueta que não nasce de célula tem tamanho fixo: vai uma vez só.
+      etiquetas.forEach((e, i) => {
+        const no = blocos.current[i];
+        if (!no || e.celula) return;
+        no.style.width = `${tamanhos[i].tw}px`;
+        no.style.height = `${tamanhos[i].th}px`;
+      });
+    };
+
     let quadro = 0;
     const medir = () => {
       quadro = 0;
@@ -123,8 +147,6 @@ export function IntroScroll() {
       const cobre = reduzido ? 0 : Math.max(0, Math.min(1, (-r.top - percurso - vh) / vh));
       const espalha = 1 + suave(afasta) * 0.45;
 
-      const W = tela.clientWidth;
-      const H = tela.clientHeight;
       const celular = W < 1024;
       const colunas = 3;
       const linhas = 2;
@@ -145,9 +167,7 @@ export function IntroScroll() {
       etiquetas.forEach((e, i) => {
         const no = blocos.current[i];
         if (!no) return;
-        const texto = no.firstElementChild as HTMLElement | null;
-        const tw = (texto?.offsetWidth ?? 60) + 20;
-        const th = (texto?.offsetHeight ?? 16) + 10;
+        const { tw, th } = tamanhos[i];
         const [px, py] = celular && e.m ? e.m : [e.x, e.y];
         // No desktop nunca sai da tela (presa a 12px das bordas); no celular
         // pode cortar na borda, como na referência.
@@ -176,20 +196,14 @@ export function IntroScroll() {
           no.style.setProperty("--m2-rotulo", rotulo.toFixed(3));
         } else if (e.extra) {
           const t = suave(faixa(afasta, [0.15, 0.7]));
-          no.style.transform = `translate(${alvo.x}px, ${alvo.y}px)`;
-          no.style.width = `${tw}px`;
-          no.style.height = `${th}px`;
+          no.style.transform = `translate3d(${alvo.x}px, ${alvo.y}px, 0)`;
           no.style.opacity = t.toFixed(3);
-          no.style.setProperty("--m2-rotulo", "1");
         } else {
           const ordem = soltas.indexOf(e);
           const inicio = 0.2 + (ordem / soltas.length) * 0.22;
           const t = suave(faixa(p, [inicio, inicio + 0.06]));
-          no.style.transform = `translate(${alvo.x}px, ${alvo.y + (1 - t) * 24}px)`;
-          no.style.width = `${tw}px`;
-          no.style.height = `${th}px`;
+          no.style.transform = `translate3d(${alvo.x}px, ${alvo.y + (1 - t) * 24}px, 0)`;
           no.style.opacity = t.toFixed(3);
-          no.style.setProperty("--m2-rotulo", "1");
         }
       });
 
@@ -199,14 +213,19 @@ export function IntroScroll() {
     const agendar = () => {
       if (!quadro) quadro = requestAnimationFrame(medir);
     };
+    const redimensionar = () => {
+      lerMedidas();
+      agendar();
+    };
 
+    lerMedidas();
     medir();
     window.addEventListener("scroll", agendar, { passive: true });
-    window.addEventListener("resize", agendar);
+    window.addEventListener("resize", redimensionar);
     return () => {
       cancelAnimationFrame(quadro);
       window.removeEventListener("scroll", agendar);
-      window.removeEventListener("resize", agendar);
+      window.removeEventListener("resize", redimensionar);
     };
   }, []);
 
