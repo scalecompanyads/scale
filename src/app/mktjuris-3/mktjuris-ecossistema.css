@@ -1,0 +1,212 @@
+/* /mktjuris-3 — Dobra "Nosso ecossistema": faixas de largura total com foto
+ * em preto e branco escurecida de fundo, painel chapado (sem blur) e mídia
+ * ao lado. Raio máximo de 8px, como no resto da LP. */
+
+.mj-eco {
+  position: relative;
+  padding: 4rem 0 0;
+  background: #000;
+}
+
+.mj-eco__head {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0 var(--mj-gutter);
+  text-align: center;
+}
+
+.mj-eco__title {
+  margin: 0;
+  font-family: var(--font-roboto), Roboto, var(--font-inter), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 7.2vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(100deg, #4f7dff 0%, #8fb8ff 30%, #4c6cf5 55%, #8fb8ff 80%, #3a43e3 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.mj-eco__sub {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #f7f8fc;
+  text-wrap: pretty;
+}
+
+.mj-eco__faixas {
+  margin-top: 2.5rem;
+}
+
+.mj-eco__faixa {
+  position: relative;
+  overflow: hidden;
+  padding: 3rem var(--mj-gutter);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.mj-eco__fundo {
+  position: absolute;
+  inset: 0;
+}
+
+.mj-eco__fundo-img {
+  object-fit: cover;
+  filter: grayscale(1);
+  opacity: 0.35;
+}
+
+/* Escurece as bordas para o painel e a mídia lerem por cima. */
+.mj-eco__fundo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.25) 50%, rgba(0, 0, 0, 0.7) 100%);
+}
+
+.mj-eco__inner {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  max-width: 68rem;
+  margin: 0 auto;
+}
+
+.mj-eco__painel {
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: rgba(16, 19, 23, 0.92);
+}
+
+.mj-eco__painel-title {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-roboto), Roboto, var(--font-inter), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.mj-eco__painel-text {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: #f7f8fc;
+  text-wrap: pretty;
+}
+
+.mj-eco__midia {
+  min-width: 0; /* deixa o carrossel encolher dentro da coluna do grid */
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: #000;
+}
+
+.mj-eco__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Carrossel de depoimentos: vídeos verticais (9:16). No celular aparece um
+ * vídeo e meio, para deixar claro que há mais para o lado. */
+.mj-eco__midia--depoimento {
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+
+.mj-vid__item {
+  width: 62vw;
+  max-width: 15rem;
+}
+
+.mj-vid__video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: #000;
+}
+
+@media (min-width: 1024px) {
+  .mj-eco {
+    padding-top: 6rem;
+  }
+
+  .mj-eco__title {
+    font-size: clamp(2.25rem, 3vw, 3rem);
+  }
+
+  .mj-eco__sub {
+    font-size: 1.125rem;
+  }
+
+  .mj-eco__faixas {
+    margin-top: 3.5rem;
+  }
+
+  .mj-eco__faixa {
+    padding: 4.5rem var(--mj-gutter);
+  }
+
+  .mj-eco__inner {
+    grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: center;
+  }
+
+  /* Faixa só de texto: o painel fica na esquerda, a foto respira à direita. */
+  .mj-eco__faixa--solo {
+    min-height: 26rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .mj-eco__faixa--solo .mj-eco__inner {
+    width: 100%;
+  }
+
+  /* Na foto dos sócios os rostos ficam no terço de cima. */
+  .mj-eco__faixa--solo .mj-eco__fundo-img {
+    opacity: 0.5;
+    object-position: 50% 12%;
+  }
+
+  /* Mídia antes do painel: a coluna larga vai à esquerda. */
+  .mj-eco__faixa--inv .mj-eco__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  }
+
+  .mj-eco__faixa--inv .mj-eco__midia {
+    order: -1;
+  }
+
+  /* Dois vídeos e meio na coluna larga; as setas ficam à esquerda. */
+  .mj-vid__item {
+    width: 15rem;
+  }
+
+  .mj-vid .mj-car__nav {
+    justify-content: flex-start;
+  }
+
+  .mj-eco__painel {
+    padding: 1.75rem;
+  }
+
+  .mj-eco__painel-title {
+    font-size: 1.5rem;
+  }
+
+  .mj-eco__painel-text {
+    font-size: 1rem;
+  }
+}

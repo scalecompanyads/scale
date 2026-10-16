@@ -1,0 +1,134 @@
+/* /mktjuris-3 — Os três pilares logo abaixo da foto do time: cards chapados
+ * com marcador quadrado azul e o botão para o formulário. */
+
+.mj-pil {
+  position: relative;
+  padding: 3rem var(--mj-gutter) 4rem;
+  background: #000;
+}
+
+.mj-pil__grid {
+  display: grid;
+  gap: 1rem;
+  max-width: 68rem;
+  margin: 0 auto;
+}
+
+.mj-pil__card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+}
+
+.mj-pil__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #05070b;
+}
+
+.mj-pil__media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 42%;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, #101317);
+}
+
+.mj-pil__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  transition: transform 450ms ease;
+}
+
+.mj-pil__card:hover .mj-pil__image {
+  transform: scale(1.035);
+}
+
+.mj-pil__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.mj-pil__title {
+  margin: 0 0 1rem;
+  font-family: var(--font-roboto), Roboto, var(--font-inter), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  background: linear-gradient(100deg, #4f7dff 0%, #8fb8ff 45%, #588dff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.mj-pil__list {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mj-pil__list li {
+  position: relative;
+  padding-left: 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: #f7f8fc;
+  text-wrap: pretty;
+}
+
+.mj-pil__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 2px;
+  background: #3a43e3;
+}
+
+.mj-pil__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+  .mj-pil {
+    padding: 4rem var(--mj-gutter) 6rem;
+  }
+
+  .mj-pil__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .mj-pil__card {
+    padding: 0;
+  }
+
+  .mj-pil__content {
+    padding: 1.75rem;
+  }
+
+  .mj-pil__cta {
+    margin-top: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mj-pil__image {
+    transition: none;
+  }
+}

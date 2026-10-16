@@ -1,0 +1,726 @@
+/* /mktjuris-3 — Dobra 3: "Inteligência Artificial a favor do seu escritório".
+ * Base clara herdada da /mktjuris; o bloco "Versão escura" no fim do
+ * arquivo a deixa preta, como na referência E3.
+ *
+ * Dobra clara, no mesmo off-white das seções claras do institucional
+ * (#F1EDE6), com cards brancos. Fica em arquivo próprio para não disputar
+ * o mktjuris.css; aqui entram a seção, a grade e as três simulações
+ * animadas (só CSS, em loop). */
+
+/* Fundo branco com dois brilhos azuis bem sutis: é o que o vidro dos cards
+ * desfoca por trás, senão o glass some no branco chapado. */
+.mj-motor {
+  position: relative;
+  padding: 4rem var(--mj-gutter) 4.5rem;
+  background:
+    radial-gradient(38rem 24rem at 12% 70%, rgba(88, 141, 255, 0.14), transparent 70%),
+    radial-gradient(34rem 22rem at 88% 35%, rgba(58, 67, 227, 0.12), transparent 70%),
+    #fff;
+  color: #0b0d12;
+}
+
+.mj-motor__head {
+  max-width: 54rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.mj-motor__title {
+  margin: 0;
+  font-family: var(--font-roboto), Roboto, var(--font-inter), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 7.2vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  /* Gradiente azul mais fechado que o da dobra escura: no fundo claro os
+   * tons claros perderiam contraste. */
+  background: linear-gradient(100deg, #2b3ccf 0%, #3a43e3 45%, #4f7dff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.mj-motor__sub {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #1a1d24;
+  text-wrap: pretty;
+}
+
+.mj-motor__grid {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 72rem;
+  margin: 2.5rem auto 0;
+}
+
+/* Sobrescreve o .mj-panel escuro: card em liquid glass claro, com sombra.
+ * Vidro branco translúcido, blur no que está atrás, fio branco na borda e
+ * um brilho interno no topo. */
+.mj-motor .mj-motor__card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.62);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(11, 13, 18, 0.04),
+    0 12px 28px rgba(11, 13, 18, 0.08),
+    0 32px 64px rgba(58, 67, 227, 0.1);
+}
+
+.mj-motor__body {
+  padding: 1.5rem 1.25rem 1.75rem;
+}
+
+.mj-motor__card-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-roboto), Roboto, var(--font-inter), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: #0b0d12;
+}
+
+.mj-motor__list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mj-motor__list li {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: #1a1d24;
+  text-wrap: pretty;
+}
+
+.mj-motor__check {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.15rem;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #3a43e3, #588dff);
+  color: #fff;
+}
+
+.mj-motor__check svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.mj-motor__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+
+/* --- Área de simulação (comum aos três) --------------------------------- */
+
+.mj-sim {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  height: 15.5rem;
+  padding: 1.1rem 1.1rem 1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  background:
+    linear-gradient(rgba(58, 67, 227, 0.06) 1px, transparent 1px) 0 0 / 100% 1.5rem,
+    linear-gradient(90deg, rgba(58, 67, 227, 0.06) 1px, transparent 1px) 0 0 / 1.5rem 100%,
+    #f7f8fb;
+  overflow: hidden;
+}
+
+.mj-sim__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* Etiquetas em cor sólida (azul da marca / verde), texto branco. */
+.mj-sim__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.6rem;
+  border: 0;
+  border-radius: 6px;
+  background: #3a43e3;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.mj-sim__pill--green {
+  background: #10b981;
+  color: #fff;
+}
+
+.mj-sim__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0b0d12;
+}
+
+.mj-sim__live i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+  animation: mj-live 1.8s ease-out infinite;
+}
+
+@keyframes mj-live {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+  100% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+}
+
+/* --- Sim 1: painel de tráfego ------------------------------------------- */
+
+.mj-ads__chart {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+.mj-ads__grid line {
+  stroke: rgba(58, 67, 227, 0.12);
+  stroke-width: 1;
+}
+
+.mj-ads__line {
+  stroke: #3a43e3;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: mj-ads-line 8s ease-in-out infinite;
+}
+
+.mj-ads__area {
+  opacity: 0;
+  animation: mj-ads-area 8s ease-in-out infinite;
+}
+
+.mj-ads__dot {
+  fill: #3a43e3;
+  stroke: #fff;
+  stroke-width: 2;
+  opacity: 0;
+  animation: mj-ads-dot 8s ease-in-out infinite;
+}
+
+@keyframes mj-ads-line {
+  0% { stroke-dashoffset: 420; }
+  40% { stroke-dashoffset: 0; }
+  88% { stroke-dashoffset: 0; opacity: 1; }
+  96% { opacity: 0; }
+  100% { stroke-dashoffset: 420; opacity: 0; }
+}
+
+@keyframes mj-ads-area {
+  0%, 25% { opacity: 0; }
+  45% { opacity: 1; }
+  88% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+
+@keyframes mj-ads-dot {
+  0%, 38% { opacity: 0; r: 4; }
+  42% { opacity: 1; r: 4; }
+  55% { r: 6; }
+  70% { r: 4; }
+  88% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+
+.mj-sim__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.mj-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  background: #fff;
+  animation: mj-ads-stat 8s ease-in-out infinite;
+}
+
+.mj-stat span {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #3b3f4a;
+}
+
+.mj-stat strong {
+  font-family: var(--font-roboto), Roboto, var(--font-inter), system-ui, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #0b0d12;
+}
+
+.mj-stat strong i {
+  margin-left: 0.25rem;
+  font-size: 0.6875rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.mj-stat__down i {
+  color: #047857;
+}
+
+.mj-stat__up i {
+  color: #2f37c9;
+}
+
+@keyframes mj-ads-stat {
+  0%, 30% { opacity: 0; transform: translateY(6px); }
+  42% { opacity: 1; transform: none; }
+  88% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+
+/* --- Sim 2: teste de criativos ------------------------------------------ */
+
+.mj-test {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mj-test__row {
+  display: grid;
+  grid-template-columns: 2rem 1fr 2.5rem;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.mj-test__thumb {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  background: #fff;
+  font-family: var(--font-roboto), Roboto, var(--font-inter), system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #0b0d12;
+}
+
+.mj-test__row--b .mj-test__thumb {
+  background: linear-gradient(135deg, #3a43e3, #588dff);
+  border-color: transparent;
+  color: #fff;
+}
+
+.mj-test__bar {
+  position: relative;
+  display: block;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: rgba(58, 67, 227, 0.12);
+  overflow: hidden;
+}
+
+.mj-test__bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #3a43e3, #588dff);
+  animation: mj-test-bar 7s ease-in-out infinite;
+}
+
+.mj-test__row--a .mj-test__bar i { --mj-w: 34%; }
+.mj-test__row--b .mj-test__bar i { --mj-w: 94%; animation-delay: 0.25s; }
+.mj-test__row--c .mj-test__bar i { --mj-w: 52%; animation-delay: 0.5s; }
+
+@keyframes mj-test-bar {
+  0% { width: 0; }
+  45% { width: var(--mj-w); }
+  86% { width: var(--mj-w); opacity: 1; }
+  94% { opacity: 0; }
+  100% { width: 0; opacity: 0; }
+}
+
+.mj-test__val {
+  font-family: var(--font-roboto), Roboto, var(--font-inter), system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  text-align: right;
+  color: #0b0d12;
+  opacity: 0;
+  animation: mj-test-val 7s ease-in-out infinite;
+}
+
+.mj-test__row--b .mj-test__val { animation-delay: 0.25s; }
+.mj-test__row--c .mj-test__val { animation-delay: 0.5s; }
+
+@keyframes mj-test-val {
+  0%, 38% { opacity: 0; }
+  48% { opacity: 1; }
+  86% { opacity: 1; }
+  94%, 100% { opacity: 0; }
+}
+
+.mj-test__winner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 6px;
+  background: rgba(16, 185, 129, 0.08);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #0b0d12;
+  opacity: 0;
+  transform: translateY(6px);
+  animation: mj-test-winner 7s ease-in-out infinite;
+}
+
+.mj-test__winner-tag {
+  flex: none;
+  padding: 0.2rem 0.45rem;
+  border-radius: 4px;
+  background: #10b981;
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+@keyframes mj-test-winner {
+  0%, 52% { opacity: 0; transform: translateY(6px); }
+  60% { opacity: 1; transform: none; }
+  86% { opacity: 1; }
+  94%, 100% { opacity: 0; }
+}
+
+/* --- Sim 3: triagem no WhatsApp ----------------------------------------- */
+
+.mj-chat__head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.mj-chat__avatar {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3a43e3, #588dff);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.mj-chat__who {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.mj-chat__who strong {
+  font-size: 0.8125rem;
+  color: #0b0d12;
+}
+
+.mj-chat__who span {
+  font-size: 0.6875rem;
+  color: #3b3f4a;
+}
+
+.mj-chat__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+  min-height: 0;
+}
+
+.mj-chat__msg {
+  max-width: 88%;
+  margin: 0;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.mj-chat__msg--in {
+  align-self: flex-start;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom-left-radius: 2px;
+  background: #fff;
+  color: #0b0d12;
+}
+
+.mj-chat__msg--out {
+  align-self: flex-end;
+  border-bottom-right-radius: 2px;
+  background: linear-gradient(135deg, #3a43e3, #4f7dff);
+  color: #fff;
+}
+
+.mj-chat__status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  margin: 0.15rem 0 0;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 6px;
+  background: rgba(16, 185, 129, 0.08);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #0b0d12;
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.mj-chat__status svg {
+  flex: none;
+  width: 0.85rem;
+  height: 0.85rem;
+  color: #059669;
+}
+
+/* Uma conversa de 11s: cada balão entra na sua vez e todos somem juntos
+ * no fim, para o loop recomeçar limpo. */
+.mj-chat__msg--1 { animation: mj-chat-1 11s ease-in-out infinite; }
+.mj-chat__msg--2 { animation: mj-chat-2 11s ease-in-out infinite; }
+.mj-chat__msg--3 { animation: mj-chat-3 11s ease-in-out infinite; }
+.mj-chat__msg--4 { animation: mj-chat-4 11s ease-in-out infinite; }
+
+@keyframes mj-chat-1 {
+  0%, 3% { opacity: 0; transform: translateY(6px); }
+  8% { opacity: 1; transform: none; }
+  90% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+
+@keyframes mj-chat-2 {
+  0%, 20% { opacity: 0; transform: translateY(6px); }
+  25% { opacity: 1; transform: none; }
+  90% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+
+@keyframes mj-chat-3 {
+  0%, 40% { opacity: 0; transform: translateY(6px); }
+  45% { opacity: 1; transform: none; }
+  90% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+
+@keyframes mj-chat-4 {
+  0%, 58% { opacity: 0; transform: translateY(6px); }
+  64% { opacity: 1; transform: none; }
+  90% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+
+/* --- Desktop -------------------------------------------------------------- */
+
+@media (min-width: 1024px) {
+  .mj-motor {
+    padding: 6rem var(--mj-gutter) 7rem;
+  }
+
+  .mj-motor__title {
+    font-size: clamp(2.25rem, 3vw, 3rem);
+  }
+
+  .mj-motor__sub {
+    max-width: 52rem;
+    margin-inline: auto;
+    font-size: 1.125rem;
+    text-wrap: balance;
+  }
+
+  .mj-motor__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .mj-motor__body {
+    padding: 1.75rem 1.5rem 2rem;
+  }
+
+  .mj-motor__cta {
+    margin-top: 3.5rem;
+  }
+
+  .mj-sim {
+    height: 16.5rem;
+    padding: 1.25rem 1.25rem 1.1rem;
+  }
+}
+
+/* Sem movimento: tudo já no estado final, e as barras ficam cheias. */
+@media (prefers-reduced-motion: reduce) {
+  .mj-sim *,
+  .mj-sim *::before,
+  .mj-sim *::after {
+    animation: none !important;
+  }
+
+  .mj-ads__line { stroke-dashoffset: 0; }
+  .mj-ads__area,
+  .mj-ads__dot,
+  .mj-stat,
+  .mj-test__val,
+  .mj-test__winner,
+  .mj-chat__msg,
+  .mj-chat__status {
+    opacity: 1;
+    transform: none;
+  }
+
+  .mj-test__bar i { width: var(--mj-w); }
+}
+
+/* ========================================================================== */
+/* Versão escura (/mktjuris-3)                                                 */
+/* ========================================================================== */
+/* Na referência a dobra de IA é preta, como o resto da página. Os cards
+ * viram painéis chapados (#101317, borda fina, sem blur) e as simulações
+ * mudam para superfícies escuras; os azuis e o verde ficam. */
+
+.mj-motor {
+  background:
+    radial-gradient(38rem 24rem at 12% 70%, rgba(88, 141, 255, 0.1), transparent 70%),
+    radial-gradient(34rem 22rem at 88% 35%, rgba(58, 67, 227, 0.1), transparent 70%),
+    #000;
+  color: #f7f8fc;
+}
+
+.mj-motor__title {
+  background: linear-gradient(100deg, #4f7dff 0%, #8fb8ff 30%, #4c6cf5 55%, #8fb8ff 80%, #3a43e3 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.mj-motor__sub,
+.mj-motor__list li {
+  color: #f7f8fc;
+}
+
+.mj-motor__card-title {
+  color: #fff;
+}
+
+.mj-motor .mj-motor__card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #101317;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.mj-sim {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+  background:
+    linear-gradient(rgba(88, 141, 255, 0.07) 1px, transparent 1px) 0 0 / 100% 1.5rem,
+    linear-gradient(90deg, rgba(88, 141, 255, 0.07) 1px, transparent 1px) 0 0 / 1.5rem 100%,
+    #07090c;
+}
+
+.mj-ads__grid line {
+  stroke: rgba(143, 184, 255, 0.14);
+}
+
+.mj-sim__live,
+.mj-stat strong,
+.mj-test__val,
+.mj-test__winner,
+.mj-chat__who strong,
+.mj-chat__status {
+  color: #f7f8fc;
+}
+
+.mj-stat span,
+.mj-chat__who span {
+  color: #c9cfdc;
+}
+
+.mj-stat,
+.mj-test__thumb,
+.mj-chat__msg--in {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: #161a20;
+  color: #f7f8fc;
+}
+
+.mj-test__row--b .mj-test__thumb {
+  background: linear-gradient(135deg, #3a43e3, #588dff);
+  border-color: transparent;
+}
+
+.mj-test__bar {
+  background: rgba(143, 184, 255, 0.14);
+}
+
+.mj-stat__down i,
+.mj-chat__status svg {
+  color: #34d399;
+}
+
+.mj-stat__up i {
+  color: #8fb8ff;
+}
+
+.mj-test__winner,
+.mj-chat__status {
+  background: rgba(16, 185, 129, 0.12);
+}

@@ -1,0 +1,803 @@
+/* /mktjuris-3 — LP de tráfego, cópia da /mktjuris com a estrutura da
+ * referência E3 (selo na hero, aviso + passos numerados, ecossistema,
+ * IA, time + pilares).
+ *
+ * Hero sem overlay: a foto é exibida como veio. No desktop o texto senta na
+ * área desfocada da esquerda e a pessoa fica à direita; no mobile a pessoa é
+ * centralizada na foto, exibida em 1:1 com o fade natural da base intacto, e
+ * o conteúdo vai centralizado, subindo para dentro desse fade. */
+
+/* O canvas do documento (a área do "elástico" do scroll no iOS, e a que o
+ * Safari amostra para colorir as barras quando não há theme-color) sai do
+ * <html>, que o layout desta rota não alcança; e o body do site é branco
+ * (globals.css). Sem isto, o elástico e a amostragem puxam o branco por trás
+ * de uma página que começa e termina em preto. */
+html:has(.mj-page) {
+  background: #000;
+}
+
+.mj-page {
+  /* Recuo lateral de TODAS as dobras (hero, formulário, motor, depoimentos,
+   * time, FAQ, rodapé). Definido uma vez para que as bordas do conteúdo
+   * alinhem de cima a baixo; quem quiser mexer no respiro lateral mexe aqui. */
+  --mj-gutter: 1.25rem;
+  min-height: 100svh;
+  background: #000;
+  color: #f7f8fc;
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+}
+
+@media (min-width: 1024px) {
+  .mj-page {
+    /* 65px em 1440, 86px em 1920, teto de 96px (era 3.5vw com teto de 64px:
+     * 50px em 1440, 64px em 1920). */
+    --mj-gutter: clamp(2rem, 4.5vw, 6rem);
+  }
+}
+
+.mj-hero {
+  position: relative;
+  z-index: 1; /* as faixas do rodapé passam por cima da dobra seguinte */
+  background: #000;
+}
+
+/* --- Foto ---------------------------------------------------------------- */
+
+.mj-hero__media {
+  display: block;
+  width: 100%;
+}
+
+.mj-hero__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* O fade para preto é da própria foto (últimos ~15% do PNG), e o usuário
+   * quer ele, não um overlay em CSS — então a foto não pode ser cortada pela
+   * base. Ela é quase quadrada (950×1080); em 1:1 sobram 130px de corte,
+   * distribuídos 1:3 entre topo e base: no topo saem ~32px de fundo (a cabeça
+   * começa a ~80px), na base ~98px que já são preto puro. A hero encurta
+   * pelo conteúdo, que sobe para dentro do fade (abaixo). */
+  aspect-ratio: 1 / 1;
+  /* Só celular deitado encosta aqui; em pé (celular ou tablet) a foto nunca
+   * é cortada além do 1:1, senão o corte comeria a cabeça ou o fade. */
+  max-height: 80svh;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+/* --- Conteúdo ------------------------------------------------------------ */
+
+.mj-hero__content {
+  position: relative; /* pinta por cima da foto */
+  /* Sobe para dentro do fade da foto: o logo nasce sobre a base dos braços
+   * já escurecida, então a hero encurta sem cortar a foto. */
+  margin-top: -8rem;
+  padding: 0 var(--mj-gutter) 3rem;
+  text-align: center;
+}
+
+.mj-hero__logo {
+  display: block;
+  width: 8.5rem;
+  height: auto;
+  margin: 0 auto 1.25rem;
+}
+
+/* Selo acima do título: o número que dá peso à promessa. */
+.mj-hero__kicker {
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8fb8ff;
+}
+
+/* Título em Roboto (carregada no layout desta rota); o resto fica na Inter. */
+.mj-hero__title {
+  margin: 0;
+  font-family: var(--font-roboto), Roboto, var(--font-inter), system-ui, sans-serif;
+  font-weight: 700;
+  /* Escala com a largura: 25px em 320, 30px em 390, teto de 40px no tablet.
+   * A head tem 71 caracteres e fecha em 4 linhas; o tamanho é o que deixa o
+   * CTA aparecer na primeira tela junto com a foto (celular de 844px de
+   * altura com folga, 667px no limite). O destaque ("máquina previsível",
+   * 18 caracteres, que não se parte) precisa caber numa linha até em 320px. */
+  font-size: clamp(1.5625rem, 7.7vw, 2.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #fff;
+  text-wrap: balance;
+}
+
+/* Trecho em destaque: mesma fonte da headline, mais pesada, com gradiente
+ * "metálico" só de azuis: faixas estreitas de azul claro entre azuis escuros
+ * fazem o reflexo, e o movimento do gradiente faz o reflexo percorrer o texto.
+ * O brilho é drop-shadow, não text-shadow: com o preenchimento transparente
+ * do background-clip, text-shadow apareceria por dentro das letras. */
+.mj-hero__accent {
+  font-weight: 800;
+  /* O destaque nunca se parte: "Máquina Previsível" quebra antes ou depois,
+   * nunca no meio. */
+  white-space: nowrap;
+  background: linear-gradient(
+    100deg,
+    #2b3ccf 0%,
+    #4f7dff 20%,
+    #8fb8ff 34%,
+    #4c6cf5 46%,
+    #2b3ccf 58%,
+    #5b8dff 72%,
+    #8fb8ff 84%,
+    #3a43e3 100%
+  );
+  background-size: 260% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  filter: drop-shadow(0 0 18px rgba(88, 141, 255, 0.45));
+  animation: mj-gradient-shift 4s ease-in-out infinite alternate;
+}
+
+@keyframes mj-gradient-shift {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mj-hero__accent,
+  .mj-hero__cta,
+  .mj-band__track {
+    animation: none;
+  }
+}
+
+.mj-hero__sub {
+  margin: 1rem auto 0;
+  max-width: 34rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: #f7f8fc;
+  text-wrap: pretty;
+}
+
+.mj-hero__sub strong {
+  font-weight: 700;
+  color: #fff;
+}
+
+/* --- Botão ---------------------------------------------------------------- */
+/* Gradiente azul em movimento contínuo, com o brilho pulsando junto.
+ * Raio de 8px é o máximo nesta LP (botões, cards, o que vier): visual sóbrio. */
+.mj-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.05rem 1.5rem;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  background: linear-gradient(115deg, #3a43e3 0%, #588dff 30%, #7f8cff 50%, #588dff 70%, #3a43e3 100%);
+  background-size: 300% 100%;
+  box-shadow: 0 12px 32px rgba(58, 67, 227, 0.35);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  animation:
+    mj-cta-shift 3.2s linear infinite,
+    mj-cta-glow 2.4s ease-in-out infinite alternate;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.mj-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.mj-btn:disabled {
+  cursor: default;
+  opacity: 0.7;
+  transform: none;
+  filter: none;
+}
+
+@keyframes mj-cta-shift {
+  from { background-position: 0% 50%; }
+  to { background-position: 300% 50%; }
+}
+
+@keyframes mj-cta-glow {
+  from { box-shadow: 0 12px 32px rgba(58, 67, 227, 0.35); }
+  to { box-shadow: 0 16px 44px rgba(88, 141, 255, 0.6); }
+}
+
+/* Seta diagonal inline; desliza para o canto no hover. */
+.mj-btn__icon {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  transition: transform 0.2s ease;
+}
+
+.mj-btn:hover .mj-btn__icon {
+  transform: translate(2px, -2px);
+}
+
+.mj-hero__cta {
+  /* flex (não inline-flex): ocupa a largura toda sem a folga de linha
+   * que um elemento inline deixaria embaixo. */
+  display: flex;
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.mj-hero__note {
+  margin: 0.9rem 0 0;
+  /* Uma linha só no celular: 51 caracteres cabem em 350px a ~13px, em 320px
+   * a ~12px. Escala com a tela e não quebra. */
+  font-size: clamp(0.65rem, 3.3vw, 0.875rem);
+  line-height: 1.5;
+  white-space: nowrap;
+  color: #f7f8fc;
+}
+
+/* --- Faixas de números ---------------------------------------------------- */
+/* Duas faixas cruzadas em diagonal, cada uma um letreiro rolando para um
+ * lado. A trilha não usa gap: cada item carrega o próprio separador com
+ * padding, para que a metade da trilha meça exatamente N itens e a emenda
+ * do loop (translateX de 50%) seja invisível. */
+
+.mj-hero__bands {
+  --mj-band-angle: 5deg; /* tela estreita precisa de mais inclinação para o X abrir */
+  position: relative;
+  margin-top: 1rem;
+  height: clamp(7rem, 14vw, 9rem);
+  /* Corta só as pontas laterais (as faixas são mais largas que a tela);
+   * na vertical nada é cortado, então elas podem avançar sobre a dobra seguinte. */
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.mj-band {
+  position: absolute;
+  top: 50%;
+  left: -6%;
+  width: 112%;
+  overflow: hidden;
+  padding: 0.7rem 0;
+  transform: translateY(-50%) rotate(calc(-1 * var(--mj-band-angle)));
+  background: linear-gradient(90deg, #3a43e3 0%, #588dff 50%, #3a43e3 100%);
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.mj-band--reverse {
+  transform: translateY(-50%) rotate(var(--mj-band-angle));
+  background: #f7f8fc;
+  color: #0b1030;
+}
+
+.mj-band__track {
+  display: flex;
+  width: max-content;
+  animation: mj-band-left 48s linear infinite;
+}
+
+.mj-band--reverse .mj-band__track {
+  animation-name: mj-band-right;
+}
+
+.mj-band__item {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.mj-band__sep {
+  padding: 0 1.5rem;
+  font-size: 0.7em;
+  opacity: 0.75;
+}
+
+@keyframes mj-band-left {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes mj-band-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+/* --- Desktop: foto de fundo, texto na metade esquerda ------------------- */
+/* Tablet em pé (1024×1366) continua no layout empilhado: com a foto 16:9
+ * preenchendo uma tela vertical, o corte jogaria a pessoa em cima do texto. */
+
+@media (min-width: 1024px) and (orientation: landscape) {
+  .mj-hero {
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+  }
+
+  .mj-hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden; /* a foto é mais larga que a tela (abaixo) */
+  }
+
+  /* A pessoa está em ~70% da largura da foto e o usuário a quer mais à
+   * direita do que isso ("mas não muito"). A foto é exibida 9% mais larga
+   * que a tela, ancorada à esquerda: o que sai pela direita é fundo
+   * desfocado, e a pessoa vai para ~76% da tela (o braço direito dela, em
+   * ~83% da foto, fica em ~91%). Custo: a foto é ampliada em 9%, o que é
+   * invisível no fundo desfocado e quase invisível na pessoa. Se um dia
+   * vier uma foto já enquadrada com a pessoa mais à direita, volta a 100%. */
+  .mj-hero__media img {
+    width: 109%;
+    max-width: none; /* o preflight do Tailwind trava <img> em 100% */
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+    /* Ancorada à esquerda; na vertical puxa para cima, para tela mais larga
+     * que 16:9 (que corta em altura) preservar a cabeça antes dos ombros. */
+    object-position: 0 30%;
+  }
+
+  .mj-hero__content {
+    /* A borda esquerda do texto alinha com a borda do CONTEÚDO das outras
+     * dobras, que no desktop é um container centralizado de 72rem (Motor,
+     * depoimentos, rodapé): (tela − 72rem) / 2 — 144px em 1440, 384px em
+     * 1920. Em tela estreita, onde essa conta fica menor que o recuo comum,
+     * vale o recuo comum. */
+    --mj-hero-inset: max(var(--mj-gutter), calc((100% - 72rem) / 2));
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    /* Coluna de texto de 45rem a partir do recuo: é o que a linha mais
+     * larga da head ("Transforme seu escritório", ~13,2em) precisa para a
+     * head fechar em 3 linhas até no teto da fonte. A pessoa começa em ~58%
+     * da tela, e a head nunca chega lá (o sub tem 34rem). */
+    max-width: calc(var(--mj-hero-inset) + 45rem);
+    margin-top: 0;
+    /* O padding de baixo reserva o espaço das faixas: o conteúdo continua
+     * centralizado, mas nunca desce em cima delas. */
+    padding: 3rem var(--mj-gutter) 6.5rem var(--mj-hero-inset);
+    text-align: left;
+  }
+
+  /* Container de altura zero na borda de baixo: o cruzamento das faixas
+   * cai exatamente no fim dos 100vh, metade dentro da hero, metade sobre a
+   * dobra seguinte (que precisa reservar ~4rem de padding-top). */
+  .mj-hero__bands {
+    --mj-band-angle: 2.5deg;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 0;
+    z-index: 2;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .mj-band__item {
+    font-size: 0.9375rem;
+  }
+
+  .mj-hero__logo {
+    width: 11rem;
+    margin: 0 0 2.5rem;
+  }
+
+  .mj-hero__title {
+    /* 30px em 1024, 38px em 1280, 42px em 1440, teto de 52px a partir de 1763. */
+    font-size: clamp(1.875rem, 2.95vw, 3.25rem);
+    /* Sempre 3 linhas: a linha mais larga do arranjo em 3 ("Transforme seu
+     * escritório") mede ~11,7em, e o arranjo em 2 linhas precisaria de
+     * ~16,3em. Em em, o corte vale igual em qualquer largura de tela. */
+    max-width: 13.5em;
+    line-height: 1.06;
+  }
+
+  .mj-hero__sub {
+    margin: 1.5rem 0 0;
+    max-width: 34rem;
+    /* 16px em 1024–1390, 16,5px em 1440, teto de 20px a partir de 1740. */
+    font-size: clamp(1rem, 1.15vw, 1.25rem);
+  }
+
+  .mj-btn {
+    padding: 1.2rem 2rem;
+    font-size: 0.9375rem;
+  }
+
+  .mj-btn__icon {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .mj-hero__cta {
+    display: inline-flex;
+    width: auto;
+    margin-top: 2.25rem;
+  }
+
+  .mj-hero__note {
+    font-size: 0.9375rem;
+    white-space: normal;
+  }
+}
+
+/* ========================================================================== */
+/* Dobra 2: formulário                                                         */
+/* ========================================================================== */
+
+.mj-form {
+  position: relative;
+  padding: 3.5rem var(--mj-gutter) 4rem;
+  background: #000;
+}
+
+.mj-form__head {
+  max-width: 54rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.mj-form__title {
+  margin: 0;
+  font-family: var(--font-roboto), Roboto, var(--font-inter), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 7.2vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  /* Mesmo gradiente metálico azul do destaque da hero. */
+  background: linear-gradient(100deg, #4f7dff 0%, #8fb8ff 30%, #4c6cf5 55%, #8fb8ff 80%, #3a43e3 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.mj-form__sub {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #f7f8fc;
+  text-wrap: pretty;
+}
+
+.mj-form__grid {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+}
+
+/* Passos: dois painéis simples, título e texto. No desktop eles são a coluna
+ * da esquerda e esticam para fechar na altura do formulário ao lado. */
+
+.mj-steps {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Painel chapado, na identidade do institucional (cards #101317, borda
+ * fina, sem blur nem reflexo). Usado nos passos e nos cards da dobra 3. */
+.mj-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: #101317;
+}
+
+/* Quase da cor do fundo, com uma borda branca de 1px em gradiente suave e
+ * baixa opacidade: o gradiente vai no border-box e o fundo no padding-box,
+ * assim a borda fica com gradiente sem precisar de pseudo-elemento. */
+.mj-steps__item {
+  padding: 1.25rem;
+  border-color: transparent;
+  background:
+    linear-gradient(#050608, #050608) padding-box,
+    linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.1) 55%, rgba(255, 255, 255, 0.04) 100%) border-box;
+}
+
+/* Número do passo em quadrado sólido no azul da marca, à esquerda do texto. */
+.mj-steps__item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.mj-steps__num {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 6px;
+  background: #3a43e3;
+  color: #fff;
+  font-family: var(--font-roboto), Roboto, var(--font-inter), system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+/* Coluna da esquerda: aviso em cima, passos embaixo. */
+.mj-form__aside {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+
+.mj-aviso__tag {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8fb8ff;
+}
+
+.mj-aviso__title {
+  margin: 0;
+  font-family: var(--font-roboto), Roboto, var(--font-inter), system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.375rem, 5.6vw, 1.875rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #fff;
+  text-wrap: balance;
+}
+
+.mj-steps__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-roboto), Roboto, var(--font-inter), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.25;
+  color: #fff;
+}
+
+.mj-steps__text {
+  position: relative;
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: #f7f8fc;
+  text-wrap: pretty;
+}
+
+/* Formulário sem card: só os campos sobre o fundo, minimalista. */
+
+.mj-card {
+  padding: 0;
+}
+
+.mj-card__fields {
+  display: grid;
+  gap: 1rem;
+}
+
+.mj-field {
+  display: block;
+}
+
+/* Título do campo só para leitor de tela: o nome visível está no placeholder. */
+.mj-field__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Campos brancos sobre o fundo preto: é o que puxa o olho na dobra. */
+.mj-field input,
+.mj-field select {
+  display: block;
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border: 1px solid #fff;
+  border-radius: 6px;
+  background: #fff;
+  color: #0b0d12;
+  font-family: inherit;
+  font-size: 1rem; /* 16px: evita o zoom automático do iOS ao focar */
+  line-height: 1.3;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mj-field input::placeholder {
+  color: #5b6070;
+}
+
+.mj-field input:focus,
+.mj-field select:focus {
+  border-color: #3a43e3;
+  box-shadow: 0 0 0 3px rgba(88, 141, 255, 0.35);
+}
+
+.mj-field--invalid input {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25);
+}
+
+.mj-field__hint {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: #fca5a5;
+}
+
+.mj-field__select {
+  position: relative;
+  display: block;
+}
+
+.mj-field select {
+  appearance: none;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+/* Enquanto nada foi escolhido, a opção vazia se comporta como placeholder. */
+.mj-field select.mj-field__select--empty {
+  color: #5b6070;
+}
+
+.mj-field select option {
+  background: #fff;
+  color: #0b0d12;
+}
+
+.mj-field__chevron {
+  position: absolute;
+  right: 0.9rem;
+  top: 50%;
+  width: 1.1rem;
+  height: 1.1rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #0b0d12;
+}
+
+.mj-card__error {
+  margin: 1rem 0 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: center;
+  color: #fca5a5;
+}
+
+.mj-card__submit {
+  width: 100%;
+  margin-top: 1.25rem;
+}
+
+.mj-card__legal {
+  margin: 1rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  text-align: center;
+  color: #f7f8fc;
+  text-wrap: pretty;
+}
+
+.mj-card--success {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+}
+
+.mj-card__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 1.25rem;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #3a43e3, #588dff);
+  color: #fff;
+}
+
+.mj-card__check svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.mj-card__title {
+  margin: 0;
+  font-family: var(--font-roboto), Roboto, var(--font-inter), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.375rem;
+  color: #fff;
+}
+
+.mj-card__text {
+  margin: 0.75rem auto 0;
+  max-width: 26rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: #f7f8fc;
+}
+
+@media (min-width: 1024px) {
+  .mj-form {
+    padding: 5rem var(--mj-gutter) 6rem;
+  }
+
+  .mj-form__title {
+    font-size: clamp(2.25rem, 3vw, 3rem);
+  }
+
+  .mj-form__sub {
+    /* Largura calibrada para o texto fechar em duas linhas iguais. */
+    max-width: 52rem;
+    margin-inline: auto;
+    font-size: 1.125rem;
+    text-wrap: balance;
+  }
+
+  /* Dobra centralizada, com respiro nas laterais (diferente da hero). As
+   * duas colunas começam na mesma linha. */
+  .mj-form__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+    max-width: 68rem;
+    margin: 3.5rem auto 0;
+  }
+
+  .mj-steps {
+    gap: 1.25rem;
+  }
+
+  .mj-hero__kicker {
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+  }
+
+  .mj-steps__item {
+    padding: 1.5rem;
+  }
+
+  .mj-card__submit {
+    margin-top: 1.5rem;
+  }
+}
+
+/* Só quando a hero está no layout de fundo: as faixas avançam ~4rem sobre
+ * esta dobra, e o topo precisa dar esse espaço. */
+@media (min-width: 1024px) and (orientation: landscape) {
+  .mj-form {
+    padding-top: 9rem;
+  }
+}
