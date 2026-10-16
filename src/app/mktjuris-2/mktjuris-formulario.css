@@ -386,14 +386,20 @@
   height: 1.1rem;
 }
 
-/* Celular: a pergunta fica no alto da tela, não no meio. Com o teclado
- * aberto ele cobre a metade de baixo; assim o campo fica sempre acima dele.
- * As setas saem do rodapé (onde o teclado as cobriria) e vão para logo
- * abaixo do OK. */
+/* Celular: a pergunta fica no centro da dobra e só sobe para o alto
+ * enquanto o campo está em foco (teclado aberto, cobrindo a metade de
+ * baixo): assim o campo fica sempre acima dele. As setas saem do rodapé
+ * (onde o teclado as cobriria) e vão para logo abaixo do OK. */
 @media (max-width: 1023px) {
   .m2-tf__palco {
+    flex-direction: column;
     align-items: flex-start;
+    justify-content: center;
     padding: 2rem var(--mj-gutter) 2.5rem;
+  }
+
+  .m2-tf:has(.m2-tf__campo:focus) .m2-tf__palco {
+    justify-content: flex-start;
   }
 
   .m2-tf__campo {
@@ -405,11 +411,6 @@
   .m2-tf__nav {
     position: static;
     margin-top: 1.5rem;
-  }
-
-  .m2-tf__palco {
-    flex-direction: column;
-    justify-content: flex-start;
   }
 }
 

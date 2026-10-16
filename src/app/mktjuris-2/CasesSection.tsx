@@ -82,12 +82,22 @@ export function CasesSection() {
     setComSom(null);
   }
 
+  // Um card por vez, com volta: depois do último vem o primeiro, e antes
+  // do primeiro, o último. O card da vez é o mais perto do centro do trilho.
   function andar(direcao: 1 | -1) {
     const el = trilho.current;
     if (!el) return;
-    const card = el.querySelector<HTMLElement>(".m2-case");
-    const passo = card ? card.offsetWidth + 16 : el.clientWidth * 0.8;
-    el.scrollBy({ left: passo * direcao, behavior: "smooth" });
+    const cards = Array.from(el.children) as HTMLElement[];
+    if (!cards.length) return;
+    const centro = el.scrollLeft + el.clientWidth / 2;
+    let atual = 0;
+    cards.forEach((c, i) => {
+      const meio = c.offsetLeft + c.offsetWidth / 2;
+      const melhor = cards[atual].offsetLeft + cards[atual].offsetWidth / 2;
+      if (Math.abs(meio - centro) < Math.abs(melhor - centro)) atual = i;
+    });
+    const alvo = cards[(atual + direcao + cards.length) % cards.length];
+    el.scrollTo({ left: alvo.offsetLeft - (el.clientWidth - alvo.offsetWidth) / 2, behavior: "smooth" });
   }
 
   return (
