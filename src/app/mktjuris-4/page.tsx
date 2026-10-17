@@ -3,7 +3,7 @@ import Image from "next/image";
 import { legalLogos } from "@/data/legalLogos";
 import { extraLogos, extraLogoBasePath } from "@/data/legalExtraLogos";
 import { DepoimentosCarrossel, PessoasCirculos } from "./Casos";
-import { LeadForm } from "./LeadForm";
+import { FormularioTypeform } from "./FormularioTypeform";
 import { GoogleAdsLogo, MetaLogo, WhatsAppLogo } from "./Plataformas";
 import "./mktjuris-4.css";
 
@@ -13,7 +13,9 @@ import "./mktjuris-4.css";
 // Scale; todo número e todo case aqui já é afirmado em outra página da
 // Scale (faixas da /mktjuris, FAQ, /cases/vinicio-rodrigues).
 //
-// Todo botão aponta para #formulario, a dobra preta logo depois da hero.
+// Todo botão aponta para #formulario e abre o formulário em tela cheia
+// (FormularioTypeform). Não há formulário na página: o navegador do Meta
+// rolava até ele sozinho quando a página abria pelo anúncio.
 
 function Cta({ claro }: { claro?: boolean }) {
   return (
@@ -273,17 +275,6 @@ setTimeout(solta,4000);
         </div>
       </section>
 
-      {/* ---- Formulário --------------------------------------------------- */}
-      <section className="m4-sec m4-formsec" id="formulario" aria-labelledby="m4-form-title">
-        <div className="m4-formsec__texto">
-          <h2 id="m4-form-title" className="m4-h2 m4-h2--esq">
-            Seu escritório está a um passo de começar a escalar os resultados
-          </h2>
-          <p>Preencha seus dados para falar com um especialista da Scale Company.</p>
-        </div>
-        <LeadForm />
-      </section>
-
       {/* ---- Situações ---------------------------------------------------- */}
       <section className="m4-sec" id="para-quem" aria-labelledby="m4-sit-title">
         <h2 id="m4-sit-title" className="m4-h2">
@@ -492,6 +483,9 @@ setTimeout(solta,4000);
           <a href="/politica-de-privacidade">Política de privacidade</a>
         </p>
       </footer>
+      {/* Formulário em tela cheia: abre no clique de qualquer botão para
+          #formulario; fechado, não renderiza nada. */}
+      <FormularioTypeform />
     </main>
   );
 }

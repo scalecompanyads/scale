@@ -496,168 +496,425 @@ html:has(.m4-page) {
   height: 1rem;
 }
 
-/* ---- Formulário ------------------------------------------------------- */
+/* ---- Formulário em tela cheia (estilo Typeform) ----------------------- */
 
-.m4-formsec {
-  display: grid;
-  gap: 2rem;
-  align-items: center;
-  max-width: 56rem;
-  padding-top: 5rem;
-  scroll-margin-top: 1rem;
-}
-
-.m4-formsec__texto p {
-  margin: 1rem 0 0;
-  font-size: 0.9375rem;
-  color: var(--m4-suave);
-  max-width: 24rem;
-}
-
-.m4-formsec .m4-h2 {
-  font-weight: 700;
-}
-
-.m4-form {
-  display: grid;
-  gap: 0.6rem;
-  padding: 1.25rem;
-  border-radius: 8px;
-  background: #fff;
-  color: var(--m4-tinta);
-}
-
-.m4-campo {
-  position: relative;
+/* No celular a pergunta fica no alto da tela (o teclado abre embaixo e
+ * nada pula); no desktop, centralizada. O botão vem logo abaixo do campo,
+ * no fluxo, para continuar à vista com o teclado aberto. */
+.m4-tf {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
   display: flex;
-  align-items: center;
-  border: 1px solid #e2e4ea;
-  border-radius: 6px;
-  background: #fff;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.m4-campo:focus-within {
-  border-color: var(--m4-azul);
-  box-shadow: 0 0 0 3px rgba(58, 67, 227, 0.14);
-}
-
-.m4-campo--erro {
-  border-color: #d93a3a;
-}
-
-.m4-campo input,
-.m4-campo select {
-  width: 100%;
-  min-height: 2.75rem;
-  padding: 0.6rem 0.8rem;
-  border: 0;
-  background: transparent;
-  color: var(--m4-tinta);
-  font: inherit;
-  font-size: 16px; /* evita o zoom do iOS no foco */
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+  background: #05060b;
+  color: #f7f8fc;
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
   outline: none;
-  appearance: none;
+  animation: m4-tf-entra 0.25s ease-out;
 }
 
-.m4-campo input::placeholder,
-.m4-campo__vazio {
-  color: #8a8f9c !important;
+@keyframes m4-tf-entra {
+  from {
+    opacity: 0;
+  }
 }
 
-.m4-campo select option {
-  color: var(--m4-tinta);
-}
-
-.m4-campo__ddi {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding-left: 0.8rem;
-  font-size: 0.875rem;
-  color: #4a4f5c;
-}
-
-.m4-campo__ddi svg {
-  width: 1.1rem;
-  height: auto;
-}
-
-.m4-campo__seta {
+/* Fundo: a imagem da hero da home do institucional (fachada azul),
+ * desfocada e com pouca opacidade sobre o escuro. Atrás de tudo, sem toque.
+ * O inset negativo esconde a borda clara que o blur cria nas beiradas. */
+.m4-tf__fundo {
   position: absolute;
-  right: 0.8rem;
-  width: 1rem;
-  height: 1rem;
-  color: #8a8f9c;
+  inset: -2rem;
+  z-index: 0;
+  filter: blur(10px);
+  opacity: 0.4;
   pointer-events: none;
 }
 
-.m4-form__erro {
-  margin: 0;
-  font-size: 0.8125rem;
-  color: #c42f2f;
+.m4-tf__fundo img {
+  object-fit: cover;
+  object-position: 40% 50%;
 }
 
-.m4-form__enviar {
-  min-height: 2.9rem;
-  margin-top: 0.4rem;
-  border: 0;
-  border-radius: 6px;
-  background: var(--m4-azul);
-  color: #fff;
-  font: inherit;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+.m4-tf > :not(.m4-tf__fundo):not(.m4-tf__barra) {
+  position: relative;
+  z-index: 1;
 }
 
-.m4-form__enviar:hover {
-  background: var(--m4-azul-hover);
+.m4-tf__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.25rem 0;
 }
 
-.m4-form--ok {
-  justify-items: center;
-  padding: 2.5rem 1.5rem;
-  text-align: center;
+.m4-tf__logo {
+  width: 6.25rem;
+  height: auto;
 }
 
-.m4-form__check {
+.m4-tf__fechar {
   display: grid;
   place-items: center;
-  width: 3rem;
-  height: 3rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
   border-radius: 8px;
-  background: var(--m4-azul);
+  background: rgba(255, 255, 255, 0.07);
+  color: #f7f8fc;
+  cursor: pointer;
+}
+
+.m4-tf__fechar svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.m4-tf__palco {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  /* Embaixo, espaço para as setas do canto. */
+  padding: 2rem 1.25rem 4.5rem;
+  overflow-y: auto;
+}
+
+.m4-tf__pergunta {
+  width: 100%;
+  max-width: 36rem;
+  animation: m4-tf-pergunta 0.35s ease-out;
+}
+
+@keyframes m4-tf-pergunta {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+.m4-tf__titulo {
+  margin: 0;
+  font-size: clamp(1.5rem, 6.4vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.m4-tf__ajuda {
+  margin: 0.6rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: rgba(247, 248, 252, 0.62);
+}
+
+/* Campo do Typeform: sem caixa, só o traço embaixo e o texto grande. */
+.m4-tf__campo {
+  width: 100%;
+  margin-top: 1.75rem;
+  padding: 0.4rem 0 0.6rem;
+  border: 0;
+  border-bottom: 1px solid rgba(247, 248, 252, 0.3);
+  border-radius: 0;
+  background: transparent;
+  color: #f7f8fc;
+  font: inherit;
+  font-size: clamp(1.375rem, 5.5vw, 1.875rem); /* acima de 16px: sem zoom no iOS */
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+/* Autofill do navegador (Chrome/Safari): sem isto o campo ganha o fundo
+ * amarelo/azul dele e o texto escuro. Aqui o campo é transparente sobre a
+ * imagem, então não dá para cobrir com sombra interna de cor sólida (o
+ * truque da /mktjuris-2): a troca de fundo do navegador é adiada para nunca
+ * acontecer e o texto é forçado quase branco. */
+.m4-tf__campo:-webkit-autofill,
+.m4-tf__campo:-webkit-autofill:hover,
+.m4-tf__campo:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f7f8fc;
+  caret-color: #f7f8fc;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+  transition: background-color 600000s 0s, color 600000s 0s;
+}
+
+.m4-tf__campo:autofill {
+  -webkit-text-fill-color: #f7f8fc;
+  background-color: transparent;
+}
+
+.m4-tf__campo::placeholder {
+  color: rgba(247, 248, 252, 0.3);
+}
+
+.m4-tf__campo::placeholder {
+  color: rgba(247, 248, 252, 0.32);
+}
+
+.m4-tf__campo:focus {
+  border-bottom-color: #f7f8fc;
+}
+
+.m4-tf__campo[aria-invalid="true"] {
+  border-bottom-color: #ff8080;
+}
+
+.m4-tf__erro {
+  margin: 0.6rem 0 0;
+  font-size: 0.8125rem;
+  color: #ff9a9a;
+}
+
+.m4-tf__acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.m4-tf__ok {
+  width: 100%;
+  min-height: 3.25rem;
+  border: 0;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.m4-tf__dica {
+  display: none;
+  font-size: 0.75rem;
+  color: rgba(247, 248, 252, 0.5);
+}
+
+.m4-tf__opcoes {
+  display: grid;
+  gap: 0.55rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.m4-tf__opcao {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #f7f8fc;
+  font: inherit;
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.m4-tf__opcao:active {
+  transform: scale(0.99);
+}
+
+.m4-tf__opcao.is-marcada {
+  background: #3a43e3;
+}
+
+.m4-tf__letra {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(247, 248, 252, 0.8);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.m4-tf__opcao.is-marcada .m4-tf__letra {
+  background: #fff;
+  color: #3a43e3;
+}
+
+.m4-tf__rotulo {
+  flex: 1;
+}
+
+.m4-tf__marca {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.m4-tf__opcao.is-marcada .m4-tf__marca {
+  opacity: 1;
+}
+
+.m4-tf__legal {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: rgba(247, 248, 252, 0.5);
+}
+
+.m4-tf__legal svg {
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-top: 0.1rem;
+}
+
+.m4-tf__check {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: 1.25rem;
+  border-radius: 8px;
+  background: #3a43e3;
   color: #fff;
 }
 
-.m4-form__check svg {
+.m4-tf__check svg {
   width: 1.5rem;
   height: 1.5rem;
 }
 
-.m4-form__ok-titulo {
-  margin: 0.5rem 0 0;
-  font-size: 1.25rem;
-  font-weight: 700;
+.m4-tf__palco[role="status"] .m4-tf__ok {
+  margin-top: 1.75rem;
 }
 
-.m4-form__ok-texto {
-  margin: 0;
-  font-size: 0.9375rem;
-  color: #4a4f5c;
+@media (hover: hover) {
+  .m4-tf__opcao:not(.is-marcada):hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
 }
 
 @media (min-width: 768px) {
-  .m4-formsec {
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    padding-top: 7rem;
+  .m4-tf__topo {
+    padding: 1.25rem 2rem 0;
   }
 
-  .m4-form {
-    padding: 1.5rem;
+  .m4-tf__logo {
+    width: 7.5rem;
+  }
+
+  .m4-tf__palco {
+    align-items: center;
+    padding-bottom: 6rem;
+  }
+
+  .m4-tf__acoes {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .m4-tf__ok {
+    width: auto;
+    min-height: 2.75rem;
+    padding-inline: 1.4rem;
+  }
+
+  .m4-tf__pergunta {
+    max-width: 44rem;
+  }
+
+  .m4-tf__palco {
+    padding-top: 0;
+  }
+
+  .m4-tf__dica {
+    display: inline;
+  }
+}
+
+/* Barra de progresso colada no topo, número da pergunta num cardzinho e
+ * setas de anterior/próxima no canto, como no Typeform. */
+.m4-tf__barra {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: block;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.m4-tf__barra i {
+  display: block;
+  height: 100%;
+  background: #3a43e3;
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.m4-tf__num {
+  display: inline-block;
+  margin-bottom: 0.9rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(247, 248, 252, 0.8);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.m4-tf__nav {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  gap: 1px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.m4-tf__nav button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  background: #3a43e3;
+  color: #fff;
+  cursor: pointer;
+}
+
+.m4-tf__nav button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.m4-tf__nav svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+@media (min-width: 768px) {
+  .m4-tf__nav {
+    right: 2rem;
+    bottom: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m4-tf,
+  .m4-tf__pergunta {
+    animation: none;
   }
 }
 
