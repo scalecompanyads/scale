@@ -162,6 +162,34 @@ function Icone({ d }: { d: string }) {
 export default function MktJuris4Page() {
   return (
     <main className="m4-page" id="topo">
+      {/* A página tem de abrir na hero. Duas coisas a levavam direto ao
+          formulário:
+          - o navegador do Meta (Instagram/Facebook) rola sozinho até o
+            formulário quando a página carrega a partir do anúncio;
+          - URL que chega com âncora (/mktjuris-4#formulario, link copiado da
+            barra depois de clicar num botão).
+          O script roda antes do formulário existir no HTML: tira o "#..." (a
+          query, com as UTMs, fica) e, por 4 s depois de abrir, desfaz
+          qualquer rolagem que não tenha vindo da pessoa. O primeiro toque,
+          roda do mouse ou tecla desliga a trava, então os botões continuam
+          levando ao formulário. Só na abertura da página (não no voltar). */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `(function(){
+var nav=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];
+if(nav&&nav.type==="back_forward")return;
+if("scrollRestoration"in history)history.scrollRestoration="manual";
+if(location.hash)history.replaceState(null,"",location.pathname+location.search);
+scrollTo({top:0,behavior:"instant"});
+var ev=["touchstart","pointerdown","wheel","keydown"],fim=Date.now()+4000;
+function solta(){ev.forEach(function(e){removeEventListener(e,solta,true)});removeEventListener("scroll",volta,true);}
+function volta(){if(Date.now()>fim)return solta();if(scrollY>0)scrollTo({top:0,behavior:"instant"});}
+ev.forEach(function(e){addEventListener(e,solta,{capture:true,passive:true})});
+addEventListener("scroll",volta,{capture:true,passive:true});
+setTimeout(solta,4000);
+})();`,
+        }}
+      />
       {/* ---- Hero (clara) ------------------------------------------------ */}
       <section className="m4-hero" aria-labelledby="m4-hero-title">
         <header className="m4-topo">
