@@ -164,6 +164,31 @@ function Icone({ d }: { d: string }) {
 export default function MktJuris4Page() {
   return (
     <main className="m4-page" id="topo">
+      {/* Pixel da Meta direto na página, logo no começo do HTML.
+          POR QUÊ: o Pixel vinha só pelo GTM, numa cadeia em série (página
+          inteira → GTM → fbevents.js → PageView). Medido em 19/10/2026 no
+          celular: PageView aos 8,4 s em 4G e 23 s em 4G ruim, com a página
+          já visível aos 3,2 s. Quem sai antes disso não vira "visualização da
+          página de destino" e o connect rate do anúncio cai.
+          Aqui o PageView sai assim que o HTML chega. O stub do fbq é nosso e
+          tem um filtro: quando o GTM roda depois a tag dele (mesmo Pixel,
+          init + PageView, e init + PageView + Lead no envio do formulário),
+          o "b.fbq||" do snippet de lá reaproveita este fbq, e o filtro
+          descarta o init repetido e todo PageView depois do primeiro, para
+          não contar em dobro. Lead e qualquer outro evento passam. */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `(function(f,b,e,v,id){
+if(f.fbq)return;var pronto=0;
+var n=f.fbq=function(){var a=arguments;
+if(pronto&&((a[0]==="init"&&String(a[1])===id)||(a[0]==="track"&&a[1]==="PageView")))return;
+n.callMethod?n.callMethod.apply(n,a):n.queue.push(a);};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];
+var t=b.createElement(e);t.async=!0;t.src=v;var s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s);
+n("init",id);n("track","PageView");pronto=1;
+})(window,document,"script","https://connect.facebook.net/en_US/fbevents.js","1271840014238682");`,
+        }}
+      />
       {/* A página tem de abrir na hero. Duas coisas a levavam direto ao
           formulário:
           - o navegador do Meta (Instagram/Facebook) rola sozinho até o
