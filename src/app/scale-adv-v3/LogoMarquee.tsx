@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { getImageProps } from "next/image";
 import { legalLogos } from "@/data/legalLogos";
 import { extraLogos, extraLogoBasePath } from "@/data/legalExtraLogos";
 
@@ -23,8 +24,20 @@ const logos = [
 // padding de cada item (não `gap`), para que as duas metades tenham a mesma
 // largura e os 50% batam ao pixel.
 //
-// <img> e não next/image: cada logo tem uma proporção, e a faixa os mostra
-// todos na mesma altura com largura automática. São arquivos pequenos.
+// <img> e não <Image>: cada logo tem uma proporção, e a faixa os mostra
+// todos na mesma altura com largura automática. Mas o arquivo passa pelo
+// otimizador (getImageProps): os originais somam 1,8 MB, com PNGs de até
+// 3424 px e 354 KB para um logo exibido com no máximo 180x52 px. O srcset
+// pede ~180 px vezes a densidade da tela, em AVIF/WebP. Sem width/height no
+// <img>, para a proporção continuar sendo a do arquivo, como antes; o
+// otimizador nunca amplia, então logo pequeno chega no tamanho original.
+function logoSrc(src: string) {
+  const {
+    props: { srcSet, src: fallback },
+  } = getImageProps({ src, alt: "", width: 180, height: 52, sizes: "180px", quality: 90 });
+  return { srcSet, src: fallback };
+}
+
 export function LogoMarquee() {
   return (
     <div className="sv3-marquee">
@@ -41,7 +54,7 @@ export function LogoMarquee() {
         {[0, 1].map((copia) =>
           logos.map((logo) => (
             <div className="sv3-marquee__item" key={`${copia}-${logo.src}`}>
-              <img src={logo.src} alt="" loading="lazy" decoding="async" />
+              <img {...logoSrc(logo.src)} sizes="180px" alt="" loading="lazy" decoding="async" />
             </div>
           )),
         )}

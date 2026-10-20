@@ -56,8 +56,29 @@ const depoimentos: Depoimento[] = [
 export function VideoDepoimentos() {
   const [comSom, setComSom] = useState<string | null>(null);
   const refs = useRef<Record<string, HTMLVideoElement | null>>({});
+  const gradeRef = useRef<HTMLDivElement>(null);
+  // `src` e `poster` só entram quando a grade chega a ~1,5 tela de distância.
+  // Antes, os quatro vídeos (preload="metadata") e os quatro posters eram
+  // pedidos no primeiro segundo da página, junto com o JS — ver VideoAmbiente.
+  const [perto, setPerto] = useState(false);
 
   useEffect(() => {
+    const grade = gradeRef.current;
+    if (!grade) return;
+    const observer = new IntersectionObserver(
+      ([entrada]) => {
+        if (!entrada.isIntersecting) return;
+        setPerto(true);
+        observer.disconnect();
+      },
+      { rootMargin: "1200px 0px" },
+    );
+    observer.observe(grade);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!perto) return;
     const videos = Object.values(refs.current).filter(Boolean) as HTMLVideoElement[];
     const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const observer = new IntersectionObserver(
@@ -76,7 +97,7 @@ export function VideoDepoimentos() {
     );
     videos.forEach((v) => observer.observe(v));
     return () => observer.disconnect();
-  }, []);
+  }, [perto]);
 
   function verDepoimento(id: string) {
     for (const [outroId, video] of Object.entries(refs.current)) {
@@ -97,7 +118,7 @@ export function VideoDepoimentos() {
   }
 
   return (
-    <div className="sv3-videos">
+    <div className="sv3-videos" ref={gradeRef}>
       {depoimentos.map((d) => {
         const ativo = comSom === d.id;
         return (
@@ -109,8 +130,8 @@ export function VideoDepoimentos() {
                     ref={(el) => {
                       refs.current[d.id] = el;
                     }}
-                    src={d.src}
-                    poster={d.poster}
+                    src={perto ? d.src : undefined}
+                    poster={perto ? d.poster : undefined}
                     muted
                     loop
                     playsInline

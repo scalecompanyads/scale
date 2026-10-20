@@ -461,7 +461,7 @@ export default function ScaleAdvV3Page() {
                 <div className="sv3-pillar__media sv3-pillar__media--tec">
                   <FotoArte
                     desktop={{ src: "/images/scale-adv-v3/tecnologia-ecossistema-2.jpg", w: 1010, h: 1139 }}
-                    celular={{ src: "/images/scale-adv-v3/tecnologia-ecossistema-mobile.png", w: 1672, h: 941 }}
+                    celular={{ src: "/images/scale-adv-v3/tecnologia-ecossistema-mobile.webp", w: 1672, h: 941 }}
                     alt="Ecossistema da Scale: anúncios, contatos e leads, relatórios, IA e automação, CRM com funil de vendas, WhatsApp e treinamentos conectados à plataforma"
                     sizes="(min-width: 1400px) 680px, (min-width: 900px) 50vw, 100vw"
                   />
@@ -483,7 +483,7 @@ export default function ScaleAdvV3Page() {
                 <div className="sv3-pillar__media">
                   <Midia
                     label="Bastidor de gravação: advogado em estúdio, câmera e luz; ou peças de landing page e anúncios"
-                    src="/images/scale-adv-v3/comunicacao-criativos-lp-3.png"
+                    src="/images/scale-adv-v3/comunicacao-criativos-lp-3.webp"
                     alt="Anúncios criados pela Scale para escritórios de advocacia ao redor de um notebook com a landing page de um cliente"
                     sizes="(min-width: 1400px) 680px, (min-width: 900px) 50vw, 100vw"
                     posicao="center top"
@@ -506,7 +506,7 @@ export default function ScaleAdvV3Page() {
                 <div className="sv3-pillar__media">
                   <Midia
                     label="Treinamento comercial: consultor da Scale com a equipe de um escritório"
-                    src="/images/scale-adv-v3/inteligencia-comercial-2.png"
+                    src="/images/scale-adv-v3/inteligencia-comercial-2.webp"
                     alt="Treinamentos da Scale em vídeo no iPad, no iMac e no app do celular, com aulas como Técnicas para Gravar Ads, Operando o Lex CRM e WhatsApp que Converte"
                     sizes="(min-width: 1400px) 680px, (min-width: 900px) 50vw, 100vw"
                     posicao="center top"
@@ -655,7 +655,7 @@ export default function ScaleAdvV3Page() {
               <div className="sv3-case__media">
                 <Midia
                   label="Foto do Dr. Vinício Rodrigues no escritório"
-                  src="/images/scale-adv-v3/case-dr-vinicio.jpg"
+                  src="/images/scale-adv-v3/case-dr-vinicio-2048.jpg"
                   alt="Dr. Vinício Rodrigues, advogado de Direito de Família"
                   sizes="(min-width: 1400px) 640px, (min-width: 900px) 45vw, 100vw"
                   posicao="center 18%"
