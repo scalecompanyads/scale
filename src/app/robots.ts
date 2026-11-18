@@ -8,6 +8,7 @@ const BLOQUEIO_GERAL = [
   "/scale-advogados-2",
   "/scale-advogados-3",
   "/scale-advogados-topo",
+  "/scale-advogados-live",
   "/scale-class",
   "/mktjuris",
   "/mktjuris-2",
