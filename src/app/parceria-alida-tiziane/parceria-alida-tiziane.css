@@ -205,105 +205,214 @@ html:has(.pa-page) {
   color: var(--pa-azul);
 }
 
-/* Dupla da parceria: Scale à esquerda (recorte sobre o azul, como na
- * /mktjuris-4), parceira à direita (foto de estúdio, fundo claro próprio),
- * a segunda um pouco mais baixa e um "×" entre as duas. */
-.pa-dupla {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  width: min(100%, 30rem);
-  margin: 0 auto;
-}
+/* ---- Hero da parceria ------------------------------------------------ */
 
-.pa-dupla__cartao {
-  position: relative;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
+.pa-convite {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1.1rem;
+  padding: 0.4rem 0.8rem 0.4rem 0.65rem;
+  border: 1px solid #e3e5f2;
   border-radius: 8px;
-  background: linear-gradient(160deg, #588dff 0%, #3a43e3 45%, #1f2591 100%);
+  background: #f5f6ff;
+  font-size: 0.8125rem;
+  color: #4a4f5c;
 }
 
-.pa-dupla__cartao--parceira {
-  background: #ececec;
-  margin-top: 2rem;
+.pa-convite strong {
+  color: var(--pa-azul);
 }
 
-.pa-dupla__cartao--scale {
-  margin-bottom: 2rem;
+.pa-convite__ponto {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--pa-azul);
+  box-shadow: 0 0 0 4px rgba(58, 67, 227, 0.16);
 }
 
-.pa-dupla__foto {
-  object-fit: cover;
-  object-position: center top;
+.pa-hero__titulo em {
+  display: inline;
 }
 
-.pa-dupla__legenda {
-  position: absolute;
-  z-index: 2;
-  left: 0;
-  right: 0;
-  bottom: 0;
+.pa-hero__sub {
+  max-width: 34rem;
+  margin: 1.25rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: #4a4f5c;
+}
+
+/* Três números numa linha, separados por fio. */
+.pa-prova {
   display: grid;
-  gap: 0.1rem;
-  padding: 2.5rem 0.85rem 0.85rem;
-  background: linear-gradient(to top, rgba(11, 13, 40, 0.92), rgba(11, 13, 40, 0));
-  color: #fff;
-  font-size: 0.75rem;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 0;
+  margin: 1.75rem 0;
+}
+
+.pa-prova > div {
+  padding: 0 1.4rem;
+  border-left: 1px solid #e3e5f2;
+}
+
+.pa-prova > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.pa-prova dt {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--pa-tinta);
+}
+
+.pa-prova dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.8125rem;
+  color: #6b7080;
+}
+
+/* Voucher: cupom tracejado com o ícone num bloco azul. */
+.pa-voucher {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  max-width: 34rem;
+  margin: 0 0 1.5rem;
+  padding: 0.8rem 1rem 0.8rem 0.8rem;
+  border: 1.5px dashed rgba(58, 67, 227, 0.5);
+  border-radius: 8px;
+  background: #f5f6ff;
   text-align: left;
 }
 
-.pa-dupla__legenda strong {
-  font-size: 0.95rem;
-}
-
-.pa-dupla__legenda span {
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.pa-dupla__x {
-  position: absolute;
-  z-index: 3;
-  left: 50%;
-  top: 50%;
+.pa-voucher__icone {
+  flex: none;
   display: grid;
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 8px;
-  background: #fff;
-  color: var(--pa-azul);
-  font-size: 1.4rem;
-  font-weight: 700;
-  line-height: 1;
-  box-shadow: 0 6px 20px rgba(11, 13, 40, 0.18);
-  transform: translate(-50%, -50%);
+  background: var(--pa-azul);
+  color: #fff;
 }
 
-/* Selo do voucher, entre a lista e o botão. */
-.pa-voucher {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  margin: 0 0 1.5rem;
-  padding: 0.75rem 1rem;
-  border: 1px dashed rgba(58, 67, 227, 0.45);
-  border-radius: 8px;
-  background: rgba(58, 67, 227, 0.06);
-  color: #3b3f4a;
-  font-size: 0.875rem;
-  text-align: left;
+.pa-voucher__icone svg {
+  width: 1.35rem;
+  height: 1.35rem;
 }
 
-.pa-voucher svg {
-  flex: none;
-  width: 1.4rem;
-  height: 1.4rem;
-  color: var(--pa-azul);
+.pa-voucher p {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #4a4f5c;
 }
 
 .pa-voucher strong {
+  font-size: 0.9375rem;
+  color: var(--pa-tinta);
+}
+
+/* Palco: os dois recortes de pé sobre o mesmo azul. */
+.pa-palco {
+  position: relative;
+  width: min(100%, 34rem);
+  aspect-ratio: 34 / 38;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 8px;
+  background:
+    radial-gradient(60% 50% at 50% 35%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(165deg, #6b97ff 0%, #3a43e3 48%, #1c2287 100%);
+}
+
+/* Palavra grande e apagada atrás das duas pessoas. */
+.pa-palco__marca {
+  position: absolute;
+  top: 1.1rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: clamp(2.2rem, 6.5vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.16);
+  white-space: nowrap;
+}
+
+.pa-palco__marca b {
+  color: rgba(255, 255, 255, 0.45);
+  font-weight: 500;
+}
+
+.pa-palco__pessoa {
+  position: absolute;
+  bottom: 0;
+  height: 92%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.pa-palco__pessoa--scale {
+  left: -6%;
+  z-index: 1;
+}
+
+.pa-palco__pessoa--parceira {
+  right: -5%;
+  z-index: 2;
+  height: 90%;
+}
+
+/* Sombra na base: as duas pessoas "pisam" no mesmo chão. */
+.pa-palco::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 32%;
+  background: linear-gradient(to top, rgba(14, 17, 70, 0.85), rgba(14, 17, 70, 0));
+  pointer-events: none;
+}
+
+.pa-palco__nomes {
+  position: absolute;
+  z-index: 4;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.pa-palco__nomes span {
+  display: grid;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 0.6875rem;
+  color: #6b7080;
+  box-shadow: 0 8px 24px rgba(11, 13, 40, 0.25);
+}
+
+.pa-palco__nomes span:last-child {
+  text-align: right;
+}
+
+.pa-palco__nomes strong {
+  font-size: 0.875rem;
   color: var(--pa-tinta);
 }
 
@@ -328,7 +437,11 @@ html:has(.pa-page) {
     margin-top: 2.5rem;
   }
 
-  .pa-dupla {
+  .pa-hero__grade {
+    grid-template-columns: 1fr 0.95fr;
+  }
+
+  .pa-palco {
     margin-right: 0;
   }
 }
@@ -374,46 +487,99 @@ html:has(.pa-page) {
     align-items: center;
   }
 
-  /* As duas fotos lado a lado no topo, baixas o bastante para o título e
-   * o botão caberem na primeira tela. */
-  .pa-dupla {
+  /* Palco no topo, mais baixo e largo, para o título, o voucher e o
+   * botão caberem logo abaixo. */
+  .pa-palco {
     order: -1;
-    width: min(100%, 24rem);
-    gap: 0.5rem;
-  }
-
-  .pa-dupla__cartao {
+    width: 100%;
+    max-width: 26rem;
     aspect-ratio: auto;
-    height: min(30svh, 15rem);
+    height: min(34svh, 17rem);
   }
 
-  .pa-dupla__cartao--parceira {
-    margin-top: 0;
+  /* Atrás das cabeças, no celular, a marca aparecia cortada. */
+  .pa-palco__marca {
+    display: none;
   }
 
-  .pa-dupla__cartao--scale {
-    margin-bottom: 0;
+  .pa-palco__pessoa {
+    height: 96%;
   }
 
-  .pa-dupla__legenda {
-    padding: 2rem 0.6rem 0.55rem;
+  .pa-palco__pessoa--scale {
+    left: 2%;
+  }
+
+  .pa-palco__pessoa--parceira {
+    right: 2%;
+    height: 94%;
+  }
+
+  .pa-palco__nomes {
+    left: 0.6rem;
+    right: 0.6rem;
+    bottom: 0.6rem;
+  }
+
+  .pa-palco__nomes span {
+    padding: 0.35rem 0.55rem;
     font-size: 0.625rem;
   }
 
-  .pa-dupla__legenda strong {
-    font-size: 0.8125rem;
+  .pa-palco__nomes strong {
+    font-size: 0.75rem;
   }
 
-  .pa-dupla__x {
-    width: 2rem;
-    height: 2rem;
-    font-size: 1.1rem;
+  .pa-convite {
+    margin-bottom: 0.7rem;
+    font-size: 0.75rem;
+  }
+
+  /* No celular o palco e os números já contam a história: o parágrafo de
+   * apoio sai para o botão caber na primeira tela. */
+  .pa-hero__sub {
+    display: none;
+  }
+
+  .pa-prova {
+    justify-content: center;
+    margin: 1rem 0;
+  }
+
+  .pa-prova > div {
+    padding: 0 0.75rem;
+  }
+
+  .pa-prova dt {
+    font-size: 1.125rem;
+  }
+
+  .pa-prova dd {
+    font-size: 0.6875rem;
   }
 
   .pa-voucher {
     margin-bottom: 1rem;
-    padding: 0.55rem 0.75rem;
+    padding: 0.6rem 0.75rem 0.6rem 0.6rem;
+    gap: 0.65rem;
+  }
+
+  .pa-voucher__icone {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  .pa-voucher strong {
+    font-size: 0.8125rem;
+  }
+
+  .pa-voucher p {
     font-size: 0.75rem;
+  }
+
+  .pa-hero__btn {
+    width: 100%;
+    max-width: 22rem;
   }
 
   .pa-hero__qualifica {
