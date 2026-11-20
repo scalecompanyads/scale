@@ -15,6 +15,7 @@ const BLOQUEIO_GERAL = [
   "/mktjuris-3",
   "/mktjuris-4",
   "/mktjuris-prev",
+  "/parceria-alida-tiziane",
   "/scale-adv-v3",
 ];
 

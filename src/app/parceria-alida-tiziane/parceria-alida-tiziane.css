@@ -1,0 +1,1741 @@
+/* /parceria-alida-tiziane: cópia da /mktjuris-4 com prefixo próprio (pa-).
+ * Só a primeira dobra muda: duas fotos (Scale e parceira) e o selo do
+ * voucher. Abaixo, o comentário original da /mktjuris-4. */
+
+/* /mktjuris-4: estrutura de LP de assessoria (hero clara arredondada na base,
+ * resto em preto), nas cores da Scale: o vermelho de destaque e o verde dos
+ * botões da referência viram o azul do institucional (#3a43e3 / #588dff).
+ * Raio de no máximo 8px em botões e cards (regra da /mktjuris); a exceção é
+ * a curva da base da hero, que é a assinatura da estrutura. */
+
+html:has(.pa-page) {
+  background: #000;
+}
+
+.pa-page {
+  --pa-azul: #3a43e3;
+  --pa-azul-claro: #588dff;
+  --pa-azul-hover: #2f37c9;
+  --pa-tinta: #0b0d12;
+  --pa-texto: #f7f8fc;
+  --pa-suave: rgba(247, 248, 252, 0.68);
+  --pa-card: #101317;
+  --pa-borda: rgba(255, 255, 255, 0.08);
+  --pa-gutter: 1rem;
+  background: #000;
+  color: var(--pa-texto);
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+@media (min-width: 768px) {
+  .pa-page {
+    --pa-gutter: 2rem;
+  }
+}
+
+.pa-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pa-azul {
+  background: linear-gradient(90deg, #3a43e3 0%, #588dff 50%, #3a43e3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---- Botão ------------------------------------------------------------ */
+
+.pa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: 6px;
+  background: var(--pa-azul);
+  color: #fff !important;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.pa-btn:hover {
+  background: var(--pa-azul-hover);
+}
+
+.pa-btn:focus-visible {
+  outline: 2px solid var(--pa-azul-claro);
+  outline-offset: 3px;
+}
+
+.pa-btn svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+
+.pa-btn--mini {
+  min-height: 2.25rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.625rem;
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  .pa-btn--mini {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.6875rem;
+  }
+}
+
+.pa-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 2.5rem;
+}
+
+.pa-cta--claro {
+  align-items: flex-start;
+}
+
+.pa-cta__nota {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--pa-suave);
+}
+
+/* ---- Hero ------------------------------------------------------------- */
+
+.pa-hero {
+  position: relative;
+  background: #fff;
+  color: var(--pa-tinta);
+  border-radius: 0 0 2rem 2rem;
+  padding: 0 var(--pa-gutter) 3rem;
+}
+
+.pa-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1rem 0;
+}
+
+.pa-topo__logo {
+  width: 7.5rem;
+  height: auto;
+}
+
+.pa-topo__nav {
+  display: none;
+  gap: 1.75rem;
+  font-size: 0.8125rem;
+  color: #3b3f4a;
+}
+
+.pa-topo__nav a:hover {
+  color: var(--pa-azul);
+}
+
+.pa-hero__grade {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 64rem;
+  margin: 1.5rem auto 0;
+}
+
+.pa-hero__qualifica {
+  margin: 0 0 0.9rem;
+  font-size: 0.875rem;
+  color: #4a4f5c;
+}
+
+.pa-hero__qualifica strong {
+  color: var(--pa-azul);
+  font-weight: 700;
+}
+
+.pa-hero__titulo {
+  margin: 0;
+  font-size: clamp(2.25rem, 9vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.pa-hero__titulo em {
+  display: block;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--pa-azul);
+}
+
+.pa-hero__lista {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1.75rem 0 2rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  color: #3b3f4a;
+}
+
+.pa-hero__lista li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.pa-hero__lista svg {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.15rem;
+  color: var(--pa-azul);
+}
+
+/* Dupla da parceria: Scale à esquerda (recorte sobre o azul, como na
+ * /mktjuris-4), parceira à direita (foto de estúdio, fundo claro próprio),
+ * a segunda um pouco mais baixa e um "×" entre as duas. */
+.pa-dupla {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  width: min(100%, 30rem);
+  margin: 0 auto;
+}
+
+.pa-dupla__cartao {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #588dff 0%, #3a43e3 45%, #1f2591 100%);
+}
+
+.pa-dupla__cartao--parceira {
+  background: #ececec;
+  margin-top: 2rem;
+}
+
+.pa-dupla__cartao--scale {
+  margin-bottom: 2rem;
+}
+
+.pa-dupla__foto {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.pa-dupla__legenda {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  gap: 0.1rem;
+  padding: 2.5rem 0.85rem 0.85rem;
+  background: linear-gradient(to top, rgba(11, 13, 40, 0.92), rgba(11, 13, 40, 0));
+  color: #fff;
+  font-size: 0.75rem;
+  text-align: left;
+}
+
+.pa-dupla__legenda strong {
+  font-size: 0.95rem;
+}
+
+.pa-dupla__legenda span {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.pa-dupla__x {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--pa-azul);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 6px 20px rgba(11, 13, 40, 0.18);
+  transform: translate(-50%, -50%);
+}
+
+/* Selo do voucher, entre a lista e o botão. */
+.pa-voucher {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px dashed rgba(58, 67, 227, 0.45);
+  border-radius: 8px;
+  background: rgba(58, 67, 227, 0.06);
+  color: #3b3f4a;
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+.pa-voucher svg {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  color: var(--pa-azul);
+}
+
+.pa-voucher strong {
+  color: var(--pa-tinta);
+}
+
+@media (min-width: 900px) {
+  .pa-hero {
+    border-radius: 0 0 3rem 3rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .pa-topo__nav {
+    display: flex;
+  }
+
+  .pa-topo__logo {
+    width: 8.5rem;
+  }
+
+  .pa-hero__grade {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 3rem;
+    margin-top: 2.5rem;
+  }
+
+  .pa-dupla {
+    margin-right: 0;
+  }
+}
+
+/* Celular: tudo da hero na primeira tela, como na referência. O cartão do
+ * sócio vem primeiro, deitado (rosto e ombros, nome no canto de cima e a
+ * legenda à direita); embaixo, o texto centralizado e o botão. O botão do
+ * topo some: o da hero já está à vista. Alturas apertadas para caber em
+ * ~700px úteis (Safari com as duas barras). */
+@media (max-width: 899px) {
+  .pa-hero {
+    padding-bottom: 2rem;
+  }
+
+  .pa-topo {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #eceef3;
+    margin: 0 calc(var(--pa-gutter) * -1);
+    padding-inline: var(--pa-gutter);
+  }
+
+  .pa-topo {
+    justify-content: center;
+  }
+
+  .pa-topo .pa-btn--mini {
+    display: none;
+  }
+
+  .pa-topo__logo {
+    width: 6.5rem;
+  }
+
+  .pa-hero__grade {
+    gap: 1rem;
+    margin-top: 1rem;
+    text-align: center;
+  }
+
+  .pa-hero__texto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* As duas fotos lado a lado no topo, baixas o bastante para o título e
+   * o botão caberem na primeira tela. */
+  .pa-dupla {
+    order: -1;
+    width: min(100%, 24rem);
+    gap: 0.5rem;
+  }
+
+  .pa-dupla__cartao {
+    aspect-ratio: auto;
+    height: min(30svh, 15rem);
+  }
+
+  .pa-dupla__cartao--parceira {
+    margin-top: 0;
+  }
+
+  .pa-dupla__cartao--scale {
+    margin-bottom: 0;
+  }
+
+  .pa-dupla__legenda {
+    padding: 2rem 0.6rem 0.55rem;
+    font-size: 0.625rem;
+  }
+
+  .pa-dupla__legenda strong {
+    font-size: 0.8125rem;
+  }
+
+  .pa-dupla__x {
+    width: 2rem;
+    height: 2rem;
+    font-size: 1.1rem;
+  }
+
+  .pa-voucher {
+    margin-bottom: 1rem;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .pa-hero__qualifica {
+    margin-bottom: 0.6rem;
+    font-size: 0.8125rem;
+  }
+
+  .pa-hero__titulo {
+    font-size: clamp(1.7rem, 7.8vw, 2.4rem);
+    line-height: 1.04;
+  }
+
+  .pa-hero__qualifica {
+    font-size: 0.75rem;
+  }
+
+  /* Bloco centralizado, itens alinhados à esquerda entre si. */
+  .pa-hero__lista {
+    display: inline-grid;
+    gap: 0.4rem;
+    margin: 0.9rem 0 1.1rem;
+    font-size: 0.8125rem;
+    text-align: left;
+  }
+
+  .pa-hero__lista svg {
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.1rem;
+  }
+
+  .pa-hero__texto > .pa-btn {
+    width: 100%;
+    max-width: 22rem;
+  }
+}
+
+/* ---- Seções (pretas) -------------------------------------------------- */
+
+.pa-sec {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 4.5rem var(--pa-gutter) 0;
+}
+
+.pa-h2 {
+  margin: 0 auto;
+  max-width: 34rem;
+  text-align: center;
+  font-size: clamp(1.5rem, 5.5vw, 2rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.pa-h2--esq {
+  margin: 0;
+  text-align: left;
+}
+
+.pa-h2--grande {
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
+}
+
+.pa-sub {
+  margin: 0.9rem auto 0;
+  max-width: 34rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--pa-suave);
+}
+
+.pa-icone {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 6px;
+  background: rgba(58, 67, 227, 0.16);
+  color: var(--pa-azul-claro);
+}
+
+.pa-icone svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.pa-icone--mini {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+}
+
+.pa-icone--mini svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ---- Formulário em tela cheia (estilo Typeform) ----------------------- */
+
+/* No celular a pergunta fica no alto da tela (o teclado abre embaixo e
+ * nada pula); no desktop, centralizada. O botão vem logo abaixo do campo,
+ * no fluxo, para continuar à vista com o teclado aberto. */
+.pa-tf {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+  background: #05060b;
+  color: #f7f8fc;
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  outline: none;
+  animation: pa-tf-entra 0.25s ease-out;
+}
+
+@keyframes pa-tf-entra {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Fundo: a imagem da hero da home do institucional (fachada azul),
+ * desfocada e com pouca opacidade sobre o escuro. Atrás de tudo, sem toque.
+ * O inset negativo esconde a borda clara que o blur cria nas beiradas. */
+.pa-tf__fundo {
+  position: absolute;
+  inset: -2rem;
+  z-index: 0;
+  filter: blur(10px);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.pa-tf__fundo img {
+  object-fit: cover;
+  object-position: 40% 50%;
+}
+
+.pa-tf > :not(.pa-tf__fundo):not(.pa-tf__barra) {
+  position: relative;
+  z-index: 1;
+}
+
+.pa-tf__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.25rem 0;
+}
+
+.pa-tf__logo {
+  width: 6.25rem;
+  height: auto;
+}
+
+.pa-tf__fechar {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #f7f8fc;
+  cursor: pointer;
+}
+
+.pa-tf__fechar svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.pa-tf__palco {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  /* Embaixo, espaço para as setas do canto. */
+  padding: 2rem 1.25rem 4.5rem;
+  overflow-y: auto;
+}
+
+.pa-tf__pergunta {
+  width: 100%;
+  max-width: 36rem;
+  animation: pa-tf-pergunta 0.35s ease-out;
+}
+
+@keyframes pa-tf-pergunta {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+.pa-tf__titulo {
+  margin: 0;
+  font-size: clamp(1.5rem, 6.4vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.pa-tf__ajuda {
+  margin: 0.6rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: rgba(247, 248, 252, 0.62);
+}
+
+/* Campo do Typeform: sem caixa, só o traço embaixo e o texto grande. */
+.pa-tf__campo {
+  width: 100%;
+  margin-top: 1.75rem;
+  padding: 0.4rem 0 0.6rem;
+  border: 0;
+  border-bottom: 1px solid rgba(247, 248, 252, 0.3);
+  border-radius: 0;
+  background: transparent;
+  color: #f7f8fc;
+  font: inherit;
+  font-size: clamp(1.375rem, 5.5vw, 1.875rem); /* acima de 16px: sem zoom no iOS */
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+/* Autofill do navegador (Chrome/Safari): sem isto o campo ganha o fundo
+ * amarelo/azul dele e o texto escuro. Aqui o campo é transparente sobre a
+ * imagem, então não dá para cobrir com sombra interna de cor sólida (o
+ * truque da /mktjuris-2): a troca de fundo do navegador é adiada para nunca
+ * acontecer e o texto é forçado quase branco. */
+.pa-tf__campo:-webkit-autofill,
+.pa-tf__campo:-webkit-autofill:hover,
+.pa-tf__campo:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f7f8fc;
+  caret-color: #f7f8fc;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+  transition: background-color 600000s 0s, color 600000s 0s;
+}
+
+.pa-tf__campo:autofill {
+  -webkit-text-fill-color: #f7f8fc;
+  background-color: transparent;
+}
+
+.pa-tf__campo::placeholder {
+  color: rgba(247, 248, 252, 0.3);
+}
+
+.pa-tf__campo::placeholder {
+  color: rgba(247, 248, 252, 0.32);
+}
+
+.pa-tf__campo:focus {
+  border-bottom-color: #f7f8fc;
+}
+
+.pa-tf__campo[aria-invalid="true"] {
+  border-bottom-color: #ff8080;
+}
+
+.pa-tf__erro {
+  margin: 0.6rem 0 0;
+  font-size: 0.8125rem;
+  color: #ff9a9a;
+}
+
+.pa-tf__acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.pa-tf__ok {
+  width: 100%;
+  min-height: 3.25rem;
+  border: 0;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.pa-tf__dica {
+  display: none;
+  font-size: 0.75rem;
+  color: rgba(247, 248, 252, 0.5);
+}
+
+.pa-tf__opcoes {
+  display: grid;
+  gap: 0.55rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pa-tf__opcao {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #f7f8fc;
+  font: inherit;
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pa-tf__opcao:active {
+  transform: scale(0.99);
+}
+
+.pa-tf__opcao.is-marcada {
+  background: #3a43e3;
+}
+
+.pa-tf__letra {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(247, 248, 252, 0.8);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.pa-tf__opcao.is-marcada .pa-tf__letra {
+  background: #fff;
+  color: #3a43e3;
+}
+
+.pa-tf__rotulo {
+  flex: 1;
+}
+
+.pa-tf__marca {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.pa-tf__opcao.is-marcada .pa-tf__marca {
+  opacity: 1;
+}
+
+.pa-tf__legal {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: rgba(247, 248, 252, 0.5);
+}
+
+.pa-tf__legal svg {
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-top: 0.1rem;
+}
+
+.pa-tf__check {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: 1.25rem;
+  border-radius: 8px;
+  background: #3a43e3;
+  color: #fff;
+}
+
+.pa-tf__check svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.pa-tf__palco[role="status"] .pa-tf__ok {
+  margin-top: 1.75rem;
+}
+
+@media (hover: hover) {
+  .pa-tf__opcao:not(.is-marcada):hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+}
+
+@media (min-width: 768px) {
+  .pa-tf__topo {
+    padding: 1.25rem 2rem 0;
+  }
+
+  .pa-tf__logo {
+    width: 7.5rem;
+  }
+
+  .pa-tf__palco {
+    align-items: center;
+    padding-bottom: 6rem;
+  }
+
+  .pa-tf__acoes {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .pa-tf__ok {
+    width: auto;
+    min-height: 2.75rem;
+    padding-inline: 1.4rem;
+  }
+
+  .pa-tf__pergunta {
+    max-width: 44rem;
+  }
+
+  .pa-tf__palco {
+    padding-top: 0;
+  }
+
+  .pa-tf__dica {
+    display: inline;
+  }
+}
+
+/* Barra de progresso colada no topo, número da pergunta num cardzinho e
+ * setas de anterior/próxima no canto, como no Typeform. */
+.pa-tf__barra {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: block;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.pa-tf__barra i {
+  display: block;
+  height: 100%;
+  background: #3a43e3;
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.pa-tf__num {
+  display: inline-block;
+  margin-bottom: 0.9rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(247, 248, 252, 0.8);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.pa-tf__nav {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  gap: 1px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.pa-tf__nav button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  background: #3a43e3;
+  color: #fff;
+  cursor: pointer;
+}
+
+.pa-tf__nav button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.pa-tf__nav svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+@media (min-width: 768px) {
+  .pa-tf__nav {
+    right: 2rem;
+    bottom: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pa-tf,
+  .pa-tf__pergunta {
+    animation: none;
+  }
+}
+
+/* ---- Situações -------------------------------------------------------- */
+
+.pa-sit {
+  display: flex;
+  gap: 0.75rem;
+  margin: 2rem calc(var(--pa-gutter) * -1) 0;
+  padding: 0 var(--pa-gutter) 0.5rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 var(--pa-gutter);
+  scrollbar-width: none;
+}
+
+.pa-sit::-webkit-scrollbar {
+  display: none;
+}
+
+.pa-sit__card {
+  flex: 0 0 min(15rem, 78vw);
+  scroll-snap-align: start;
+  padding: 1.25rem;
+  border: 1px solid var(--pa-borda);
+  border-radius: 8px;
+  background: var(--pa-card);
+}
+
+.pa-sit__card h3 {
+  margin: 1rem 0 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.pa-sit__card p {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--pa-suave);
+}
+
+/* ---- Depoimentos ------------------------------------------------------ */
+
+.pa-dep {
+  position: relative;
+  margin-top: 2.25rem;
+}
+
+.pa-dep__trilho {
+  display: flex;
+  gap: 1rem;
+  margin: 0 calc(var(--pa-gutter) * -1);
+  padding: 0 var(--pa-gutter);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 var(--pa-gutter);
+  scrollbar-width: none;
+}
+
+.pa-dep__trilho::-webkit-scrollbar {
+  display: none;
+}
+
+.pa-dep__card {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 min(19rem, 82vw);
+  scroll-snap-align: start;
+  min-height: 15rem;
+  padding: 1.5rem;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--pa-tinta);
+}
+
+.pa-dep__card--azul {
+  background: var(--pa-azul);
+  color: #fff;
+}
+
+.pa-dep__estrelas {
+  display: flex;
+  gap: 0.15rem;
+  color: #f5b301;
+}
+
+.pa-dep__estrelas svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.pa-dep__selo {
+  margin: 0.75rem 0 0;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pa-azul);
+}
+
+.pa-dep__card--azul .pa-dep__selo {
+  color: #c9d6ff;
+}
+
+.pa-dep__texto {
+  margin: 0.9rem 0 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pa-dep__rodape {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: auto;
+}
+
+.pa-dep__mini {
+  position: relative;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #e8eaf0;
+}
+
+.pa-dep__mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.pa-dep__quem {
+  display: grid;
+  gap: 0.1rem;
+  font-size: 0.8125rem;
+}
+
+.pa-dep__quem button {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.75rem;
+  opacity: 0.72;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.pa-dep__seta {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .pa-dep__trilho {
+    margin: 0;
+    padding: 0;
+    scroll-padding: 0;
+    -webkit-mask-image: linear-gradient(to right, #000 82%, transparent);
+    mask-image: linear-gradient(to right, #000 82%, transparent);
+  }
+
+  .pa-dep__seta {
+    position: absolute;
+    top: 50%;
+    right: -3.25rem;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--pa-borda);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--pa-tinta);
+    cursor: pointer;
+    transform: translateY(-50%);
+  }
+
+  .pa-dep__seta--volta {
+    right: auto;
+    left: -3.25rem;
+  }
+
+  .pa-dep__seta svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+}
+
+/* ---- Pessoas (círculos) ----------------------------------------------- */
+
+.pa-pessoas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem 1rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pa-pessoas li {
+  width: 6.5rem;
+}
+
+.pa-pessoas__item {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: default;
+}
+
+button.pa-pessoas__item {
+  cursor: pointer;
+}
+
+.pa-pessoas__foto {
+  position: relative;
+  display: block;
+  width: 6rem;
+  height: 6rem;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 3px solid var(--pa-azul);
+  box-shadow: 0 0 0 4px rgba(58, 67, 227, 0.22), 0 0 28px rgba(58, 67, 227, 0.45);
+  transition: transform 0.25s ease;
+}
+
+button.pa-pessoas__item:hover .pa-pessoas__foto {
+  transform: scale(1.05);
+}
+
+.pa-pessoas__play {
+  z-index: 1;
+  position: absolute;
+  right: 0.35rem;
+  bottom: 0.35rem;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--pa-azul);
+  color: #fff;
+}
+
+.pa-pessoas__play svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.pa-pessoas__nome {
+  margin-top: 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.pa-pessoas__sobre {
+  font-size: 0.6875rem;
+  color: var(--pa-suave);
+}
+
+@media (min-width: 768px) {
+  .pa-pessoas {
+    gap: 1.5rem;
+  }
+
+  .pa-pessoas li {
+    width: 8.5rem;
+  }
+
+  .pa-pessoas__foto {
+    width: 8rem;
+    height: 8rem;
+  }
+}
+
+/* ---- Modal (print / vídeo) -------------------------------------------- */
+
+.pa-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 3.5rem 1rem 1rem;
+  background: rgba(0, 0, 0, 0.88);
+}
+
+.pa-modal__conteudo {
+  max-width: min(92vw, 40rem);
+  max-height: 100%;
+}
+
+.pa-modal__img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100svh - 5rem);
+  border-radius: 8px;
+}
+
+.pa-modal__video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100svh - 5rem);
+  aspect-ratio: 9 / 16;
+  border-radius: 8px;
+  background: #000;
+}
+
+.pa-modal__fechar {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: #101317;
+  color: #fff;
+  cursor: pointer;
+}
+
+.pa-modal__fechar svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* ---- Tem tudo --------------------------------------------------------- */
+
+.pa-tudo {
+  display: grid;
+  gap: 2.5rem;
+  padding-top: 6rem;
+}
+
+.pa-tudo__janela {
+  height: 20rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+
+.pa-tudo__trilha {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: pa-sobe 28s linear infinite;
+}
+
+.pa-tudo__janela:hover .pa-tudo__trilha {
+  animation-play-state: paused;
+}
+
+/* A trilha tem a lista duas vezes; subir metade dela (mais meio gap)
+ * devolve o desenho ao ponto de partida. */
+@keyframes pa-sobe {
+  to {
+    transform: translateY(calc(-50% - 0.375rem));
+  }
+}
+
+.pa-tudo__card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--pa-borda);
+  border-radius: 8px;
+  background: var(--pa-card);
+}
+
+.pa-tudo__card > span:last-child {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.pa-tudo__card strong {
+  font-size: 0.9375rem;
+}
+
+.pa-tudo__card > span:last-child > span {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--pa-suave);
+}
+
+@media (min-width: 900px) {
+  .pa-tudo {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    padding-top: 8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pa-tudo__trilha,
+  .pa-orbita__giro,
+  .pa-orbita__no,
+  .pa-num__trilha {
+    animation: none !important;
+  }
+
+  .pa-tudo__janela {
+    height: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .pa-tudo__card[aria-hidden="true"],
+  .pa-num__trilha li[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* ---- IA (órbita) ------------------------------------------------------ */
+
+.pa-ia {
+  display: grid;
+  gap: 3rem;
+  padding-top: 7rem;
+}
+
+.pa-ia__texto p {
+  margin: 1rem 0 0;
+  max-width: 26rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--pa-suave);
+}
+
+.pa-orbita {
+  --raio: 8.5rem;
+  position: relative;
+  width: calc(var(--raio) * 2 + 3.5rem);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+
+.pa-orbita__anel {
+  position: absolute;
+  inset: 1.75rem;
+  border: 1px solid rgba(88, 141, 255, 0.22);
+  border-radius: 50%;
+}
+
+.pa-orbita__anel--2 {
+  inset: 4.75rem;
+  border-color: rgba(88, 141, 255, 0.12);
+}
+
+.pa-orbita__centro {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 10px rgba(58, 67, 227, 0.18), 0 0 60px rgba(58, 67, 227, 0.55);
+  transform: translate(-50%, -50%);
+}
+
+.pa-orbita__centro img {
+  width: 3.4rem;
+  height: 3.4rem;
+}
+
+.pa-orbita__giro {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: pa-gira 40s linear infinite;
+}
+
+.pa-orbita__giro li {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: rotate(calc(360deg / var(--n) * var(--i))) translateY(calc(var(--raio) * -1)) rotate(calc(-360deg / var(--n) * var(--i)));
+}
+
+/* O nó gira ao contrário do anel, então o ícone fica sempre de pé. */
+.pa-orbita__no {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin: -1.5rem 0 0 -1.5rem;
+  border: 1px solid var(--pa-borda);
+  border-radius: 50%;
+  background: #15181e;
+  color: var(--pa-azul-claro);
+  animation: pa-gira 40s linear infinite reverse;
+}
+
+.pa-orbita__no svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+@keyframes pa-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 900px) {
+  .pa-ia {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding-top: 9rem;
+  }
+
+  .pa-orbita {
+    --raio: 10.5rem;
+  }
+
+  .pa-orbita__anel--2 {
+    inset: 5.75rem;
+  }
+}
+
+/* ---- Plataformas ------------------------------------------------------ */
+
+.pa-plat {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 2.5rem;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pa-plat li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.pa-plat li > span:last-child {
+  display: grid;
+  line-height: 1.2;
+}
+
+.pa-plat strong {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.pa-plat small {
+  font-size: 0.75rem;
+  color: var(--pa-suave);
+}
+
+.pa-plat__icone {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--pa-azul);
+}
+
+.pa-plat__icone svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* ---- Números ---------------------------------------------------------- */
+
+.pa-dest {
+  display: grid;
+  gap: 0.75rem;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pa-dest li {
+  padding: 1.25rem;
+  border: 1px solid var(--pa-borda);
+  border-radius: 8px;
+  background: var(--pa-card);
+}
+
+.pa-dest h3 {
+  margin: 1rem 0 0.4rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.pa-dest p {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--pa-suave);
+}
+
+.pa-num {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+  align-items: center;
+}
+
+.pa-num__lista {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 0;
+}
+
+.pa-num__lista dt {
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.pa-num__lista dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.75rem;
+  color: var(--pa-suave);
+}
+
+.pa-num__logos {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+.pa-num__trilha {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: pa-anda 50s linear infinite;
+}
+
+.pa-num__trilha img {
+  display: block;
+  height: 2rem;
+  width: auto;
+  max-width: 8rem;
+  object-fit: contain;
+  /* Todas em branco chapado, como vieram ou não. */
+  filter: brightness(0) invert(1);
+  opacity: 0.85;
+}
+
+@keyframes pa-anda {
+  to {
+    transform: translateX(calc(-50% - 1.25rem));
+  }
+}
+
+@media (min-width: 768px) {
+  .pa-dest {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .pa-num {
+    grid-template-columns: auto 1fr;
+    gap: 2.5rem;
+  }
+
+  .pa-num__lista {
+    grid-template-columns: repeat(4, auto);
+    gap: 1.75rem;
+  }
+}
+
+/* ---- FAQ -------------------------------------------------------------- */
+
+.pa-faq {
+  padding-top: 6rem;
+}
+
+.pa-faq__lista {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 42rem;
+  margin: 2rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pa-faq__item {
+  border: 1px solid var(--pa-borda);
+  border-radius: 6px;
+  background: var(--pa-card);
+}
+
+.pa-faq__item summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.pa-faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.pa-faq__item summary svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--pa-azul-claro);
+  transition: transform 0.2s ease;
+}
+
+.pa-faq__item[open] summary svg {
+  transform: rotate(90deg);
+}
+
+.pa-faq__item p {
+  margin: 0;
+  padding: 0 1rem 1rem 2.6rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--pa-suave);
+}
+
+/* ---- Rodapé ----------------------------------------------------------- */
+
+.pa-rodape {
+  max-width: 64rem;
+  margin: 6rem auto 0;
+  padding: 1.5rem var(--pa-gutter) 2rem;
+  border-top: 1px solid var(--pa-borda);
+}
+
+.pa-rodape__linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pa-rodape__logo {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.pa-rodape__topo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--pa-suave) !important;
+}
+
+.pa-rodape__topo svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.pa-rodape__legal {
+  margin: 1.5rem 0 0;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--pa-suave);
+}
+
+.pa-rodape__legal a {
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+}
