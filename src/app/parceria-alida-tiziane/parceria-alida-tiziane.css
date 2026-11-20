@@ -207,204 +207,61 @@ html:has(.pa-page) {
 
 /* ---- Hero da parceria ------------------------------------------------ */
 
-.pa-convite {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin: 0 0 1.1rem;
-  padding: 0.4rem 0.8rem 0.4rem 0.65rem;
-  border: 1px solid #e3e5f2;
-  border-radius: 8px;
-  background: #f5f6ff;
-  font-size: 0.8125rem;
-  color: #4a4f5c;
-}
-
-.pa-convite strong {
-  color: var(--pa-azul);
-}
-
-.pa-convite__ponto {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--pa-azul);
-  box-shadow: 0 0 0 4px rgba(58, 67, 227, 0.16);
-}
-
-.pa-hero__titulo em {
-  display: inline;
-}
-
-.pa-hero__sub {
-  max-width: 34rem;
-  margin: 1.25rem 0 0;
-  font-size: 1.0625rem;
-  line-height: 1.55;
-  color: #4a4f5c;
-}
-
-/* Três números numa linha, separados por fio. */
-.pa-prova {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: start;
-  gap: 0;
-  margin: 1.75rem 0;
-}
-
-.pa-prova > div {
-  padding: 0 1.4rem;
-  border-left: 1px solid #e3e5f2;
-}
-
-.pa-prova > div:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.pa-prova dt {
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--pa-tinta);
-}
-
-.pa-prova dd {
-  margin: 0.15rem 0 0;
-  font-size: 0.8125rem;
-  color: #6b7080;
-}
-
-/* Voucher: cupom tracejado com o ícone num bloco azul. */
+/* Nota da parceria: texto corrido com um fio azul à esquerda. */
 .pa-voucher {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  max-width: 34rem;
-  margin: 0 0 1.5rem;
-  padding: 0.8rem 1rem 0.8rem 0.8rem;
-  border: 1.5px dashed rgba(58, 67, 227, 0.5);
-  border-radius: 8px;
-  background: #f5f6ff;
+  max-width: 32rem;
+  margin: -0.5rem 0 1.75rem;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--pa-azul);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #4a4f5c;
   text-align: left;
 }
 
-.pa-voucher__icone {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 8px;
-  background: var(--pa-azul);
-  color: #fff;
-}
-
-.pa-voucher__icone svg {
-  width: 1.35rem;
-  height: 1.35rem;
-}
-
-.pa-voucher p {
-  display: grid;
-  gap: 0.1rem;
-  margin: 0;
-  font-size: 0.8125rem;
-  color: #4a4f5c;
-}
-
-.pa-voucher strong {
-  font-size: 0.9375rem;
-  color: var(--pa-tinta);
-}
-
-/* Palco: os dois recortes de pé sobre o mesmo azul. */
+/* Os dois recortes de pé sobre fundo escuro liso. */
 .pa-palco {
-  position: relative;
-  width: min(100%, 34rem);
-  aspect-ratio: 34 / 38;
+  width: min(100%, 32rem);
   margin: 0 auto;
+}
+
+.pa-palco__fundo {
+  position: relative;
+  aspect-ratio: 32 / 30;
   overflow: hidden;
   border-radius: 8px;
-  background:
-    radial-gradient(60% 50% at 50% 35%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 70%),
-    linear-gradient(165deg, #6b97ff 0%, #3a43e3 48%, #1c2287 100%);
-}
-
-/* Palavra grande e apagada atrás das duas pessoas. */
-.pa-palco__marca {
-  position: absolute;
-  top: 1.1rem;
-  left: 0;
-  right: 0;
-  text-align: center;
-  font-size: clamp(2.2rem, 6.5vw, 3.6rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  color: rgba(255, 255, 255, 0.16);
-  white-space: nowrap;
-}
-
-.pa-palco__marca b {
-  color: rgba(255, 255, 255, 0.45);
-  font-weight: 500;
+  background: linear-gradient(180deg, #1a1f3a 0%, #0b0d12 100%);
 }
 
 .pa-palco__pessoa {
   position: absolute;
   bottom: 0;
-  height: 92%;
+  height: 94%;
   width: auto;
   max-width: none;
-  object-fit: contain;
-  object-position: bottom;
 }
 
 .pa-palco__pessoa--scale {
-  left: -6%;
-  z-index: 1;
+  left: -4%;
 }
 
 .pa-palco__pessoa--parceira {
-  right: -5%;
-  z-index: 2;
-  height: 90%;
-}
-
-/* Sombra na base: as duas pessoas "pisam" no mesmo chão. */
-.pa-palco::after {
-  content: "";
-  position: absolute;
-  z-index: 3;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 32%;
-  background: linear-gradient(to top, rgba(14, 17, 70, 0.85), rgba(14, 17, 70, 0));
-  pointer-events: none;
+  right: -3%;
+  height: 92%;
 }
 
 .pa-palco__nomes {
-  position: absolute;
-  z-index: 4;
-  left: 0.9rem;
-  right: 0.9rem;
-  bottom: 0.9rem;
-  display: flex;
-  justify-content: space-between;
-  gap: 0.6rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 0.85rem;
 }
 
 .pa-palco__nomes span {
   display: grid;
-  padding: 0.5rem 0.75rem;
-  border-radius: 8px;
-  background: #fff;
-  font-size: 0.6875rem;
+  gap: 0.1rem;
+  font-size: 0.75rem;
   color: #6b7080;
-  box-shadow: 0 8px 24px rgba(11, 13, 40, 0.25);
 }
 
 .pa-palco__nomes span:last-child {
@@ -412,7 +269,7 @@ html:has(.pa-page) {
 }
 
 .pa-palco__nomes strong {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--pa-tinta);
 }
 
@@ -438,7 +295,7 @@ html:has(.pa-page) {
   }
 
   .pa-hero__grade {
-    grid-template-columns: 1fr 0.95fr;
+    grid-template-columns: 1.1fr 0.9fr;
   }
 
   .pa-palco {
@@ -487,99 +344,40 @@ html:has(.pa-page) {
     align-items: center;
   }
 
-  /* Palco no topo, mais baixo e largo, para o título, o voucher e o
-   * botão caberem logo abaixo. */
   .pa-palco {
     order: -1;
-    width: 100%;
     max-width: 26rem;
+  }
+
+  .pa-palco__fundo {
     aspect-ratio: auto;
-    height: min(34svh, 17rem);
-  }
-
-  /* Atrás das cabeças, no celular, a marca aparecia cortada. */
-  .pa-palco__marca {
-    display: none;
-  }
-
-  .pa-palco__pessoa {
-    height: 96%;
+    height: min(26svh, 14rem);
   }
 
   .pa-palco__pessoa--scale {
-    left: 2%;
+    left: 4%;
   }
 
   .pa-palco__pessoa--parceira {
-    right: 2%;
-    height: 94%;
+    right: 4%;
   }
 
   .pa-palco__nomes {
-    left: 0.6rem;
-    right: 0.6rem;
-    bottom: 0.6rem;
+    margin-top: 0.5rem;
   }
 
   .pa-palco__nomes span {
-    padding: 0.35rem 0.55rem;
-    font-size: 0.625rem;
+    font-size: 0.6875rem;
+    text-align: left;
   }
 
   .pa-palco__nomes strong {
-    font-size: 0.75rem;
-  }
-
-  .pa-convite {
-    margin-bottom: 0.7rem;
-    font-size: 0.75rem;
-  }
-
-  /* No celular o palco e os números já contam a história: o parágrafo de
-   * apoio sai para o botão caber na primeira tela. */
-  .pa-hero__sub {
-    display: none;
-  }
-
-  .pa-prova {
-    justify-content: center;
-    margin: 1rem 0;
-  }
-
-  .pa-prova > div {
-    padding: 0 0.75rem;
-  }
-
-  .pa-prova dt {
-    font-size: 1.125rem;
-  }
-
-  .pa-prova dd {
-    font-size: 0.6875rem;
-  }
-
-  .pa-voucher {
-    margin-bottom: 1rem;
-    padding: 0.6rem 0.75rem 0.6rem 0.6rem;
-    gap: 0.65rem;
-  }
-
-  .pa-voucher__icone {
-    width: 2.1rem;
-    height: 2.1rem;
-  }
-
-  .pa-voucher strong {
     font-size: 0.8125rem;
   }
 
-  .pa-voucher p {
+  .pa-voucher {
+    margin: -0.25rem 0 1rem;
     font-size: 0.75rem;
-  }
-
-  .pa-hero__btn {
-    width: 100%;
-    max-width: 22rem;
   }
 
   .pa-hero__qualifica {

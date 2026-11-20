@@ -10,7 +10,7 @@ import "./parceria-alida-tiziane.css";
 // /parceria-alida-tiziane: LP da parceria com a Alida Tiziane, que indica
 // advogados para a Scale. Modelada na /mktjuris-4 (mesma estrutura, cases,
 // números e FAQ); muda a primeira dobra, com a foto do Gabriel e a dela lado
-// a lado (recortados, num palco azul), e o formulário, que ganha uma
+// a lado (recortados, sobre fundo escuro), e o formulário, que ganha uma
 // pergunta de voucher. Todo número e
 // todo case aqui já é afirmado em outra página da Scale.
 //
@@ -37,11 +37,10 @@ function Cta({ claro }: { claro?: boolean }) {
   );
 }
 
-// Números da hero: os mesmos da faixa de números mais abaixo.
-const provas = [
-  { valor: "+700", texto: "escritórios atendidos" },
-  { valor: "+R$ 100 mi", texto: "em honorários gerados" },
-  { valor: "15 dias", texto: "para ir ao ar" },
+const promessas = [
+  "Atraia mais clientes a um custo menor",
+  "Feche mais contratos com os contatos que você já recebe",
+  "Tenha a IA atendendo e triando seus contatos 24h",
 ];
 
 const situacoes = [
@@ -254,39 +253,28 @@ setTimeout(solta,4000);
 
         <div className="pa-hero__grade">
           <div className="pa-hero__texto">
-            <p className="pa-convite">
-              <span className="pa-convite__ponto" aria-hidden="true" />
-              Convite de <strong>Alida Tiziane</strong>
+            <p className="pa-hero__qualifica">
+              Parceria <strong>Alida Tiziane</strong> e <strong>Scale Company</strong>
             </p>
             <h1 id="pa-hero-title" className="pa-hero__titulo">
-              A Alida indicou. Agora seu escritório vai <em>fechar mais contratos.</em>
+              Marketing jurídico e comercial para o seu escritório <em>fechar mais contratos</em>
             </h1>
-            <p className="pa-hero__sub">
-              Marketing jurídico, tráfego pago, atendimento com IA e processo comercial com um
-              time só, do primeiro anúncio ao contrato assinado.
-            </p>
-            <dl className="pa-prova">
-              {provas.map((n) => (
-                <div key={n.texto}>
-                  <dt>{n.valor}</dt>
-                  <dd>{n.texto}</dd>
-                </div>
+            <ul className="pa-hero__lista">
+              {promessas.map((p) => (
+                <li key={p}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  {p}
+                </li>
               ))}
-            </dl>
-            <div className="pa-voucher">
-              <span className="pa-voucher__icone" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4Z" />
-                  <path d="M10 6v12" strokeDasharray="2 2" />
-                </svg>
-              </span>
-              <p>
-                <strong>Tem um voucher da Alida?</strong>
-                <span>Ele é pedido no cadastro e identifica que você veio pela parceria.</span>
-              </p>
-            </div>
-            <a href="#formulario" className="pa-btn pa-hero__btn">
-              Usar meu convite
+            </ul>
+            <p className="pa-voucher">
+              Página exclusiva para escritórios indicados por Alida Tiziane. Se você recebeu um
+              voucher, informe o código no cadastro.
+            </p>
+            <a href="#formulario" className="pa-btn">
+              Fale com um especialista
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M7 17 17 7" />
                 <path d="M8 7h9v9" />
@@ -294,41 +282,39 @@ setTimeout(solta,4000);
             </a>
           </div>
 
-          {/* Palco da parceria: os dois recortados sobre o mesmo azul, de pé
-              na base, a Alida um pouco à frente. Nome de cada um num selo
-              branco embaixo. */}
-          <figure className="pa-palco" aria-label="Gabriel Dias, co-fundador da Scale Company, e Alida Tiziane, parceira">
-            <span className="pa-palco__marca" aria-hidden="true">
-              Scale <b>×</b> Alida
-            </span>
-            <Image
-              src="/mktjuris-4/gabriel-dias-2.png"
-              alt="Gabriel Dias, co-fundador da Scale Company"
-              width={481}
-              height={750}
-              quality={90}
-              sizes="(min-width: 900px) 17rem, 48vw"
-              priority
-              className="pa-palco__pessoa pa-palco__pessoa--scale"
-            />
-            <Image
-              src="/parceria-alida-tiziane/alida-tiziane-recorte.webp"
-              alt="Alida Tiziane, parceira da Scale Company"
-              width={779}
-              height={1300}
-              quality={90}
-              sizes="(min-width: 900px) 17rem, 48vw"
-              priority
-              className="pa-palco__pessoa pa-palco__pessoa--parceira"
-            />
+          {/* Os dois recortados, grandes, sobre um fundo escuro e liso; nome
+              e cargo ficam fora da imagem, embaixo de cada um. */}
+          <figure className="pa-palco">
+            <div className="pa-palco__fundo">
+              <Image
+                src="/mktjuris-4/gabriel-dias-2.png"
+                alt="Gabriel Dias, co-fundador da Scale Company"
+                width={481}
+                height={750}
+                quality={90}
+                sizes="(min-width: 900px) 17rem, 48vw"
+                priority
+                className="pa-palco__pessoa pa-palco__pessoa--scale"
+              />
+              <Image
+                src="/parceria-alida-tiziane/alida-tiziane-recorte.webp"
+                alt="Alida Tiziane, parceira da Scale Company"
+                width={779}
+                height={1300}
+                quality={90}
+                sizes="(min-width: 900px) 17rem, 48vw"
+                priority
+                className="pa-palco__pessoa pa-palco__pessoa--parceira"
+              />
+            </div>
             <figcaption className="pa-palco__nomes">
               <span>
                 <strong>Gabriel Dias</strong>
-                Co-fundador da Scale
+                Co-fundador, Scale Company
               </span>
               <span>
                 <strong>Alida Tiziane</strong>
-                Parceira da Scale
+                Parceira
               </span>
             </figcaption>
           </figure>
