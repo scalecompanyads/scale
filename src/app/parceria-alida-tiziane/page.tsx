@@ -10,7 +10,7 @@ import "./parceria-alida-tiziane.css";
 // /parceria-alida-tiziane: LP da parceria com a Alida Tiziane, que indica
 // advogados para a Scale. Modelada na /mktjuris-4 (mesma estrutura, cases,
 // números e FAQ); muda a primeira dobra, com a foto do Gabriel e a dela lado
-// a lado (recortados, sobre fundo escuro), e o formulário, que ganha uma
+// a lado (recortados, de pé na base da hero), e o formulário, que ganha uma
 // pergunta de voucher. Todo número e
 // todo case aqui já é afirmado em outra página da Scale.
 //
@@ -282,41 +282,43 @@ setTimeout(solta,4000);
             </a>
           </div>
 
-          {/* Os dois recortados, grandes, sobre um fundo escuro e liso; nome
-              e cargo ficam fora da imagem, embaixo de cada um. */}
+          {/* Os dois recortados, grandes, de pé direto na base da hero (sem
+              moldura). Nome e cargo em branco sobre a roupa de cada um. */}
           <figure className="pa-palco">
-            <div className="pa-palco__fundo">
+            <div className="pa-palco__item pa-palco__item--scale">
               <Image
                 src="/mktjuris-4/gabriel-dias-2.png"
                 alt="Gabriel Dias, co-fundador da Scale Company"
                 width={481}
                 height={750}
                 quality={90}
-                sizes="(min-width: 900px) 17rem, 48vw"
+                sizes="(min-width: 900px) 24rem, 60vw"
                 priority
-                className="pa-palco__pessoa pa-palco__pessoa--scale"
+                className="pa-palco__pessoa"
               />
+              <p className="pa-palco__nome">
+                <strong>Gabriel Dias</strong>
+                <span>
+                  Co-fundador<span className="pa-palco__empresa">, Scale Company</span>
+                </span>
+              </p>
+            </div>
+            <div className="pa-palco__item pa-palco__item--parceira">
               <Image
                 src="/parceria-alida-tiziane/alida-tiziane-recorte.webp"
                 alt="Alida Tiziane, parceira da Scale Company"
                 width={779}
                 height={1300}
                 quality={90}
-                sizes="(min-width: 900px) 17rem, 48vw"
+                sizes="(min-width: 900px) 24rem, 60vw"
                 priority
-                className="pa-palco__pessoa pa-palco__pessoa--parceira"
+                className="pa-palco__pessoa"
               />
-            </div>
-            <figcaption className="pa-palco__nomes">
-              <span>
-                <strong>Gabriel Dias</strong>
-                Co-fundador, Scale Company
-              </span>
-              <span>
+              <p className="pa-palco__nome">
                 <strong>Alida Tiziane</strong>
                 Parceira
-              </span>
-            </figcaption>
+              </p>
+            </div>
           </figure>
         </div>
       </section>
