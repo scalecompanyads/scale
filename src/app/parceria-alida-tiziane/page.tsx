@@ -3,7 +3,7 @@ import Image from "next/image";
 import { legalLogos } from "@/data/legalLogos";
 import { extraLogos, extraLogoBasePath } from "@/data/legalExtraLogos";
 import { DepoimentosCarrossel, PessoasCirculos } from "./Casos";
-import { FormularioTypeform } from "./FormularioTypeform";
+import { FormularioInline } from "./FormularioInline";
 import { GoogleAdsLogo, MetaLogo, WhatsAppLogo } from "./Plataformas";
 import "./parceria-alida-tiziane.css";
 
@@ -18,9 +18,9 @@ import "./parceria-alida-tiziane.css";
 // Scale, nem promete o que o voucher dá: as duas coisas são da parceria, não
 // desta página. Quando houver a condição combinada, ela entra aqui.
 //
-// Todo botão aponta para #formulario e abre o formulário em tela cheia
-// (FormularioTypeform). Não há formulário na página: o navegador do Meta
-// rolava até ele sozinho quando a página abria pelo anúncio.
+// Todo botão aponta para #formulario, o formulário tradicional logo depois
+// da hero (FormularioInline). A /mktjuris-4 usa um formulário de tela cheia;
+// aqui o usuário pediu o tradicional (23/11/2026).
 
 function Cta({ claro }: { claro?: boolean }) {
   return (
@@ -323,6 +323,23 @@ setTimeout(solta,4000);
         </div>
       </section>
 
+      {/* ---- Formulário --------------------------------------------------- */}
+      <section className="pa-sec pa-cadastro" id="formulario" aria-labelledby="pa-form-title">
+        <div className="pa-cadastro__texto">
+          <h2 id="pa-form-title" className="pa-h2 pa-h2--esq">
+            Fale com um especialista da Scale
+          </h2>
+          <p>
+            Preencha os dados e um especialista entra em contato pelo WhatsApp para entender o
+            momento do seu escritório e agendar o diagnóstico.
+          </p>
+          <p>
+            Recebeu um voucher da Alida Tiziane? Informe o código no campo indicado.
+          </p>
+        </div>
+        <FormularioInline />
+      </section>
+
       {/* ---- Situações ---------------------------------------------------- */}
       <section className="pa-sec" id="para-quem" aria-labelledby="pa-sit-title">
         <h2 id="pa-sit-title" className="pa-h2">
@@ -531,9 +548,6 @@ setTimeout(solta,4000);
           <a href="/politica-de-privacidade">Política de privacidade</a>
         </p>
       </footer>
-      {/* Formulário em tela cheia: abre no clique de qualquer botão para
-          #formulario; fechado, não renderiza nada. */}
-      <FormularioTypeform />
     </main>
   );
 }

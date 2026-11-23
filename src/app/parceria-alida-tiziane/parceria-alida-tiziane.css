@@ -507,425 +507,201 @@ html:has(.pa-page) {
   height: 1rem;
 }
 
-/* ---- Formulário em tela cheia (estilo Typeform) ----------------------- */
+/* ---- Formulário (tradicional, na página) ----------------------------- */
 
-/* No celular a pergunta fica no alto da tela (o teclado abre embaixo e
- * nada pula); no desktop, centralizada. O botão vem logo abaixo do campo,
- * no fluxo, para continuar à vista com o teclado aberto. */
-.pa-tf {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: flex;
-  flex-direction: column;
-  height: 100dvh;
-  overflow: hidden;
-  background: #05060b;
-  color: #f7f8fc;
-  font-family: var(--font-inter), Inter, system-ui, sans-serif;
-  outline: none;
-  animation: pa-tf-entra 0.25s ease-out;
+html:has(.pa-page) {
+  scroll-behavior: smooth;
 }
 
-@keyframes pa-tf-entra {
-  from {
-    opacity: 0;
-  }
-}
-
-/* Fundo: a imagem da hero da home do institucional (fachada azul),
- * desfocada e com pouca opacidade sobre o escuro. Atrás de tudo, sem toque.
- * O inset negativo esconde a borda clara que o blur cria nas beiradas. */
-.pa-tf__fundo {
-  position: absolute;
-  inset: -2rem;
-  z-index: 0;
-  filter: blur(10px);
-  opacity: 0.4;
-  pointer-events: none;
-}
-
-.pa-tf__fundo img {
-  object-fit: cover;
-  object-position: 40% 50%;
-}
-
-.pa-tf > :not(.pa-tf__fundo):not(.pa-tf__barra) {
-  position: relative;
-  z-index: 1;
-}
-
-.pa-tf__topo {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.9rem 1.25rem 0;
-}
-
-.pa-tf__logo {
-  width: 6.25rem;
-  height: auto;
-}
-
-.pa-tf__fechar {
+.pa-cadastro {
   display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 0;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.07);
-  color: #f7f8fc;
-  cursor: pointer;
+  gap: 1.75rem;
+  scroll-margin-top: 1rem;
 }
 
-.pa-tf__fechar svg {
-  width: 1.1rem;
-  height: 1.1rem;
-}
-
-.pa-tf__palco {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  /* Embaixo, espaço para as setas do canto. */
-  padding: 2rem 1.25rem 4.5rem;
-  overflow-y: auto;
-}
-
-.pa-tf__pergunta {
-  width: 100%;
-  max-width: 36rem;
-  animation: pa-tf-pergunta 0.35s ease-out;
-}
-
-@keyframes pa-tf-pergunta {
-  from {
-    opacity: 0;
-    transform: translateY(1rem);
-  }
-}
-
-.pa-tf__titulo {
-  margin: 0;
-  font-size: clamp(1.5rem, 6.4vw, 2.125rem);
-  font-weight: 500;
-  line-height: 1.18;
-  letter-spacing: -0.02em;
-}
-
-.pa-tf__ajuda {
-  margin: 0.6rem 0 0;
+.pa-cadastro__texto p {
+  margin: 1rem 0 0;
+  max-width: 28rem;
   font-size: 0.9375rem;
-  line-height: 1.5;
-  color: rgba(247, 248, 252, 0.62);
+  line-height: 1.55;
+  color: var(--pa-suave);
 }
 
-/* Campo do Typeform: sem caixa, só o traço embaixo e o texto grande. */
-.pa-tf__campo {
-  width: 100%;
-  margin-top: 1.75rem;
-  padding: 0.4rem 0 0.6rem;
-  border: 0;
-  border-bottom: 1px solid rgba(247, 248, 252, 0.3);
-  border-radius: 0;
-  background: transparent;
-  color: #f7f8fc;
-  font: inherit;
-  font-size: clamp(1.375rem, 5.5vw, 1.875rem); /* acima de 16px: sem zoom no iOS */
-  outline: none;
-  transition: border-color 0.2s ease;
+.pa-form {
+  padding: 1.25rem;
+  border: 1px solid var(--pa-borda);
+  border-radius: 8px;
+  background: var(--pa-card);
 }
 
-/* Autofill do navegador (Chrome/Safari): sem isto o campo ganha o fundo
- * amarelo/azul dele e o texto escuro. Aqui o campo é transparente sobre a
- * imagem, então não dá para cobrir com sombra interna de cor sólida (o
- * truque da /mktjuris-2): a troca de fundo do navegador é adiada para nunca
- * acontecer e o texto é forçado quase branco. */
-.pa-tf__campo:-webkit-autofill,
-.pa-tf__campo:-webkit-autofill:hover,
-.pa-tf__campo:-webkit-autofill:focus {
-  -webkit-text-fill-color: #f7f8fc;
-  caret-color: #f7f8fc;
-  -webkit-box-shadow: none;
-  box-shadow: none;
-  transition: background-color 600000s 0s, color 600000s 0s;
+.pa-form__grade {
+  display: grid;
+  gap: 1rem;
 }
 
-.pa-tf__campo:autofill {
-  -webkit-text-fill-color: #f7f8fc;
-  background-color: transparent;
+.pa-form__campo {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
 }
 
-.pa-tf__campo::placeholder {
-  color: rgba(247, 248, 252, 0.3);
-}
-
-.pa-tf__campo::placeholder {
-  color: rgba(247, 248, 252, 0.32);
-}
-
-.pa-tf__campo:focus {
-  border-bottom-color: #f7f8fc;
-}
-
-.pa-tf__campo[aria-invalid="true"] {
-  border-bottom-color: #ff8080;
-}
-
-.pa-tf__erro {
-  margin: 0.6rem 0 0;
+.pa-form__campo > span:first-child {
   font-size: 0.8125rem;
-  color: #ff9a9a;
-}
-
-.pa-tf__acoes {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  margin-top: 1.25rem;
-}
-
-.pa-tf__ok {
-  width: 100%;
-  min-height: 3.25rem;
-  border: 0;
-  text-transform: none;
-  letter-spacing: 0;
-  font-size: 1rem;
-  cursor: pointer;
-}
-
-.pa-tf__dica {
-  display: none;
-  font-size: 0.75rem;
-  color: rgba(247, 248, 252, 0.5);
-}
-
-.pa-tf__opcoes {
-  display: grid;
-  gap: 0.55rem;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.pa-tf__opcao {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  width: 100%;
-  min-height: 3.5rem;
-  padding: 0.75rem 1rem;
-  border: 0;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.07);
-  color: #f7f8fc;
-  font: inherit;
-  font-size: 1rem;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-}
-
-.pa-tf__opcao:active {
-  transform: scale(0.99);
-}
-
-.pa-tf__opcao.is-marcada {
-  background: #3a43e3;
-}
-
-.pa-tf__letra {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(247, 248, 252, 0.8);
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.pa-tf__opcao.is-marcada .pa-tf__letra {
-  background: #fff;
-  color: #3a43e3;
-}
-
-.pa-tf__rotulo {
-  flex: 1;
-}
-
-.pa-tf__marca {
-  flex: none;
-  width: 1.1rem;
-  height: 1.1rem;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-
-.pa-tf__opcao.is-marcada .pa-tf__marca {
-  opacity: 1;
-}
-
-.pa-tf__legal {
-  display: flex;
-  gap: 0.5rem;
-  margin: 1.25rem 0 0;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: rgba(247, 248, 252, 0.5);
-}
-
-.pa-tf__legal svg {
-  flex: none;
-  width: 0.95rem;
-  height: 0.95rem;
-  margin-top: 0.1rem;
-}
-
-.pa-tf__check {
-  display: grid;
-  place-items: center;
-  width: 3.25rem;
-  height: 3.25rem;
-  margin-bottom: 1.25rem;
-  border-radius: 8px;
-  background: #3a43e3;
-  color: #fff;
-}
-
-.pa-tf__check svg {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
-.pa-tf__palco[role="status"] .pa-tf__ok {
-  margin-top: 1.75rem;
-}
-
-@media (hover: hover) {
-  .pa-tf__opcao:not(.is-marcada):hover {
-    background: rgba(255, 255, 255, 0.12);
-  }
-}
-
-@media (min-width: 768px) {
-  .pa-tf__topo {
-    padding: 1.25rem 2rem 0;
-  }
-
-  .pa-tf__logo {
-    width: 7.5rem;
-  }
-
-  .pa-tf__palco {
-    align-items: center;
-    padding-bottom: 6rem;
-  }
-
-  .pa-tf__acoes {
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .pa-tf__ok {
-    width: auto;
-    min-height: 2.75rem;
-    padding-inline: 1.4rem;
-  }
-
-  .pa-tf__pergunta {
-    max-width: 44rem;
-  }
-
-  .pa-tf__palco {
-    padding-top: 0;
-  }
-
-  .pa-tf__dica {
-    display: inline;
-  }
-}
-
-/* Barra de progresso colada no topo, número da pergunta num cardzinho e
- * setas de anterior/próxima no canto, como no Typeform. */
-.pa-tf__barra {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 2;
-  display: block;
-  height: 3px;
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.pa-tf__barra i {
-  display: block;
-  height: 100%;
-  background: #3a43e3;
-  transform-origin: left;
-  transition: transform 0.35s ease;
-}
-
-.pa-tf__num {
-  display: inline-block;
-  margin-bottom: 0.9rem;
-  padding: 0.2rem 0.45rem;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.1);
-  color: rgba(247, 248, 252, 0.8);
-  font-size: 0.75rem;
   font-weight: 600;
-  line-height: 1.2;
+  color: var(--pa-texto);
 }
 
-.pa-tf__nav {
-  position: absolute;
-  right: 1rem;
-  bottom: 1rem;
-  display: flex;
-  gap: 1px;
-  overflow: hidden;
-  border-radius: 6px;
+.pa-form__campo small {
+  font-weight: 400;
+  color: var(--pa-suave);
 }
 
-.pa-tf__nav button {
+.pa-form input,
+.pa-form select {
+  width: 100%;
+  min-width: 0;
+  height: 3rem;
+  padding: 0 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background: #0b0d12;
+  color: var(--pa-texto);
+  font: inherit;
+  /* 16px: abaixo disso o iPhone dá zoom ao focar o campo. */
+  font-size: 1rem;
+  transition: border-color 0.15s ease;
+}
+
+.pa-form select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f7f8fc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 1.1rem;
+}
+
+.pa-form select.is-vazio,
+.pa-form input::placeholder {
+  color: rgba(247, 248, 252, 0.4);
+}
+
+.pa-form select option {
+  color: #0b0d12;
+}
+
+.pa-form input:focus,
+.pa-form select:focus {
+  outline: none;
+  border-color: var(--pa-azul-claro);
+}
+
+.pa-form input:-webkit-autofill {
+  -webkit-text-fill-color: var(--pa-texto);
+  -webkit-box-shadow: 0 0 0 100px #0b0d12 inset;
+  caret-color: var(--pa-texto);
+}
+
+/* O código vai em maiúsculas no envio; o campo já mostra assim. */
+.pa-form__voucher {
+  text-transform: uppercase;
+}
+
+.pa-form__voucher::placeholder {
+  text-transform: none;
+}
+
+.pa-form [aria-invalid="true"] {
+  border-color: #ff6b6b;
+}
+
+.pa-form__erro {
+  font-size: 0.75rem;
+  color: #ff8a8a;
+}
+
+.pa-form__enviar {
+  width: 100%;
+  margin-top: 1.4rem;
+}
+
+.pa-form__legal {
+  margin: 0.8rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--pa-suave);
+}
+
+.pa-form--ok {
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+  padding: 2rem 1.5rem;
+}
+
+.pa-form--ok h3 {
+  margin: 0.4rem 0 0;
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+.pa-form--ok p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--pa-suave);
+}
+
+.pa-form__check {
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 0;
-  background: #3a43e3;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 8px;
+  background: var(--pa-azul);
   color: #fff;
-  cursor: pointer;
 }
 
-.pa-tf__nav button:disabled {
-  opacity: 0.45;
-  cursor: default;
+.pa-form__check svg {
+  width: 1.4rem;
+  height: 1.4rem;
 }
 
-.pa-tf__nav svg {
-  width: 1.1rem;
-  height: 1.1rem;
-}
+@media (min-width: 640px) {
+  .pa-form {
+    padding: 1.75rem;
+  }
 
-@media (min-width: 768px) {
-  .pa-tf__nav {
-    right: 2rem;
-    bottom: 2rem;
+  .pa-form__grade {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem 1rem;
+  }
+
+  .pa-form__campo--inteiro {
+    grid-column: 1 / -1;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .pa-tf,
-  .pa-tf__pergunta {
-    animation: none;
+@media (min-width: 900px) {
+  .pa-cadastro {
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: start;
+    gap: 3rem;
+  }
+
+  .pa-cadastro__texto {
+    position: sticky;
+    top: 2rem;
+    padding-top: 0.5rem;
+  }
+
+  .pa-form__enviar {
+    width: auto;
+  }
+
+  .pa-form__legal {
+    text-align: left;
   }
 }
 
