@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { MAKE_WEBHOOK_URL, EXCEL_WEBHOOK_URL } from "@/lib/webhooks";
 import { capturarTracking } from "@/lib/tracking";
 import { digitsOnly, isValidPhone, maskPhone } from "@/lib/telefone";
@@ -101,6 +101,125 @@ function voucherDaUrl(): string {
   } catch {
     return "";
   }
+}
+
+// Seletor de faturamento próprio. O <select> nativo abria a lista com o
+// fundo escuro do campo e as opções em texto escuro: nada se lia. Este segue
+// o padrão ARIA de combobox só de seleção: o botão abre, as setas andam,
+// Enter ou Espaço escolhem, Esc e clique fora fecham.
+function Seletor({
+  valor,
+  erro,
+  aoEscolher,
+}: {
+  valor: string;
+  erro?: string;
+  aoEscolher: (valor: string) => void;
+}) {
+  const [aberto, setAberto] = useState(false);
+  const [ativo, setAtivo] = useState(0);
+  const raiz = useRef<HTMLDivElement>(null);
+  const botao = useRef<HTMLButtonElement>(null);
+  const idLista = useId();
+  const escolhido = faturamentoOptions.find((o) => o.value === valor);
+
+  useEffect(() => {
+    if (!aberto) return;
+    const fora = (e: PointerEvent) => {
+      if (!raiz.current?.contains(e.target as Node)) setAberto(false);
+    };
+    document.addEventListener("pointerdown", fora);
+    return () => document.removeEventListener("pointerdown", fora);
+  }, [aberto]);
+
+  function abrir() {
+    const i = faturamentoOptions.findIndex((o) => o.value === valor);
+    setAtivo(i >= 0 ? i : 0);
+    setAberto(true);
+  }
+
+  function escolher(i: number) {
+    aoEscolher(faturamentoOptions[i].value);
+    setAberto(false);
+    botao.current?.focus();
+  }
+
+  function teclas(e: React.KeyboardEvent) {
+    const n = faturamentoOptions.length;
+    if (!aberto) {
+      if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
+        e.preventDefault();
+        abrir();
+      }
+      return;
+    }
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setAtivo((i) => (i + 1) % n);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setAtivo((i) => (i - 1 + n) % n);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      setAtivo(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      setAtivo(n - 1);
+    } else if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      escolher(ativo);
+    } else if (e.key === "Escape" || e.key === "Tab") {
+      setAberto(false);
+    }
+  }
+
+  return (
+    <div className="pa-sel" ref={raiz}>
+      <button
+        ref={botao}
+        type="button"
+        id="pa-f-fat"
+        name="fat"
+        role="combobox"
+        className={`pa-sel__botao${escolhido ? "" : " is-vazio"}`}
+        aria-haspopup="listbox"
+        aria-expanded={aberto}
+        aria-controls={idLista}
+        aria-labelledby="pa-f-fat-rotulo pa-f-fat"
+        aria-activedescendant={aberto ? `${idLista}-${ativo}` : undefined}
+        aria-invalid={erro ? true : undefined}
+        aria-describedby={erro ? "pa-f-fat-erro" : undefined}
+        onClick={() => (aberto ? setAberto(false) : abrir())}
+        onKeyDown={teclas}
+      >
+        <span>{escolhido ? escolhido.label : "Selecione uma faixa"}</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      {aberto ? (
+        <ul className="pa-sel__lista" id={idLista} role="listbox" aria-labelledby="pa-f-fat-rotulo">
+          {faturamentoOptions.map((o, i) => (
+            <li
+              key={o.value}
+              id={`${idLista}-${i}`}
+              role="option"
+              aria-selected={o.value === valor}
+              className={`pa-sel__opcao${i === ativo ? " is-ativa" : ""}`}
+              onPointerEnter={() => setAtivo(i)}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => escolher(i)}
+            >
+              {o.label}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
 }
 
 // A URL não muda enquanto a página está aberta: nada a assinar.
@@ -213,20 +332,13 @@ export function FormularioInline() {
           <Erro campo="voucher" msg={erros.voucher} />
         </label>
 
-        <label className="pa-form__campo pa-form__campo--inteiro">
-          <span>Faturamento mensal do escritório</span>
-          <select {...props("fat")} onChange={(e) => muda("fat", e.target.value)} className={v.fat ? undefined : "is-vazio"}>
-            <option value="" disabled>
-              Selecione uma faixa
-            </option>
-            {faturamentoOptions.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
+        {/* div, não label: um clique numa opção dentro de <label> seria
+            repassado ao botão e reabriria a lista. */}
+        <div className="pa-form__campo pa-form__campo--inteiro">
+          <span id="pa-f-fat-rotulo">Faturamento mensal do escritório</span>
+          <Seletor valor={valores.fat} erro={erros.fat} aoEscolher={(valor) => muda("fat", valor)} />
           <Erro campo="fat" msg={erros.fat} />
-        </label>
+        </div>
       </div>
 
       <button type="submit" className="pa-btn pa-form__enviar">
