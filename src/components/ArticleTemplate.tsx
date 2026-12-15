@@ -199,8 +199,10 @@ export default function ArticleTemplate({
         </header>
 
         <div className="px-6 py-16 sm:px-8 sm:py-20 lg:px-[5%] lg:py-28">
-          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-20">
-            <div className="max-w-3xl">
+          {/* minmax(0,1fr) também no mobile: sem isso, conteúdo largo (tabelas com
+              min-width) estica a coluna e a página inteira ganha rolagem lateral. */}
+          <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-20">
+            <div className="min-w-0 max-w-3xl">
               <p className="font-canela text-2xl leading-[1.35] text-neutral-900 sm:text-3xl">
                 {introLabel ? <strong className="font-semibold">{introLabel} </strong> : null}
                 {intro}
