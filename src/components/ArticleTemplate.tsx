@@ -9,6 +9,7 @@ import {
   ClockIcon,
 } from "@/components/icons";
 import ArticleByline from "@/components/ArticleByline";
+import ContactTrigger from "@/components/ContactTrigger";
 import JsonLd from "@/components/JsonLd";
 import NewsletterForm from "@/components/NewsletterForm";
 import ArticleRichText, {
@@ -102,8 +103,7 @@ type ArticleCta = {
   title: string;
   /** Texto com link, ex.: "[Agende um diagnóstico](/servicos) com o time...". */
   text: string;
-  /** Botão opcional, além do link no texto. */
-  href?: string;
+  /** Texto do botão que abre o formulário de contato (padrão: "Agende um diagnóstico"). */
   label?: string;
 };
 
@@ -333,15 +333,10 @@ export default function ArticleTemplate({
                     <p className="mt-4 text-sm leading-relaxed text-white/75 sm:text-base [&_a]:text-white [&_a]:decoration-white/40">
                       <RichInline text={cta.text} />
                     </p>
-                    {cta.href && cta.label ? (
-                    <Link
-                      href={cta.href}
-                      className="mt-6 inline-flex items-center gap-2 bg-[#3A43E3] px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#2f37c4]"
-                    >
-                      {cta.label}
-                      <ArrowUpRightIcon className="h-3.5 w-3.5" />
-                    </Link>
-                    ) : null}
+                    <ContactTrigger className="mt-7 inline-flex items-center gap-3 bg-[#3A43E3] px-7 py-4 text-sm font-semibold uppercase tracking-wider text-white shadow-[0_10px_30px_-10px_rgba(58,67,227,0.8)] transition-colors hover:bg-[#2f37c9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                      {cta.label ?? "Agende um diagnóstico"}
+                      <ArrowUpRightIcon className="h-4 w-4" />
+                    </ContactTrigger>
                   </section>
                 ) : null}
 
