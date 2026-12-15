@@ -11,7 +11,13 @@ import {
 import ArticleByline from "@/components/ArticleByline";
 import JsonLd from "@/components/JsonLd";
 import NewsletterForm from "@/components/NewsletterForm";
-import { articleSchema, breadcrumbSchema, schemaGraph } from "@/lib/schema";
+import ArticleRichText, {
+  ImageCreditLine,
+  RichInline,
+  type ArticleBlock,
+  type ImageCredit,
+} from "@/components/ArticleRichText";
+import { articleSchema, breadcrumbSchema, faqSchema, schemaGraph } from "@/lib/schema";
 
 type IconName = "clock" | "check" | "chart";
 
@@ -36,7 +42,9 @@ type ArticleSection = {
   id: string;
   title: string;
   summary: string;
-  paragraphs: string[];
+  paragraphs?: string[];
+  /** Conteúdo rico (subtítulos, listas, tabelas, figuras), depois dos parágrafos. */
+  blocks?: ArticleBlock[];
   figure?: ArticleFigure;
   cards?: ArticleCard[];
   metrics?: ArticleMetric[];
@@ -66,6 +74,37 @@ export type ArticleTemplateProps = {
   /** ISO 8601 — data real de publicação, não a data do build. */
   publishedAt: string;
   updatedAt?: string;
+  /* Campos opcionais para guias longos. Ausentes, nada muda na página. */
+  /** Rótulo em negrito antes da introdução (ex.: "Resposta curta:"). */
+  introLabel?: string;
+  /** Parágrafos comuns logo depois da introdução. Aceitam **negrito** e [link](/caminho). */
+  lead?: string[];
+  /** Ex.: "Leitura de cerca de 14 minutos". */
+  readingTime?: string;
+  coverCredit?: ImageCredit;
+  /** Quantos itens o sumário lateral mostra. Padrão: 4. */
+  tocLimit?: number;
+  /** Perguntas frequentes visíveis na página; também geram o FAQPage no JSON-LD. */
+  faq?: ArticleFaqItem[];
+  /** Aviso discreto depois do FAQ. */
+  notice?: string;
+  cta?: ArticleCta;
+  /** Lista de fontes. Aceita [link](url). */
+  sources?: string[];
+};
+
+type ArticleFaqItem = {
+  question: string;
+  answer: string;
+};
+
+type ArticleCta = {
+  title: string;
+  /** Texto com link, ex.: "[Agende um diagnóstico](/servicos) com o time...". */
+  text: string;
+  /** Botão opcional, além do link no texto. */
+  href?: string;
+  label?: string;
 };
 
 const METRIC_ICONS = {
@@ -87,6 +126,15 @@ export default function ArticleTemplate({
   path,
   publishedAt,
   updatedAt,
+  introLabel,
+  lead,
+  readingTime,
+  coverCredit,
+  tocLimit = 4,
+  faq,
+  notice,
+  cta,
+  sources,
 }: ArticleTemplateProps) {
   return (
     <main className="flex-1 bg-white">
@@ -106,6 +154,7 @@ export default function ArticleTemplate({
             { name: "Notícias", path: "/noticias" },
             { name: title, path },
           ]),
+          ...(faq && faq.length > 0 ? [faqSchema(path, faq)] : []),
         )}
       />
       <Header />
@@ -139,17 +188,33 @@ export default function ArticleTemplate({
               <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/70 sm:text-xl">
                 {description}
               </p>
-              <ArticleByline publishedAt={publishedAt} updatedAt={updatedAt} />
+              <ArticleByline publishedAt={publishedAt} updatedAt={updatedAt} readingTime={readingTime} />
             </div>
           </div>
+          {coverCredit ? (
+            <p className="absolute bottom-4 right-6 z-10 text-[0.7rem] text-white/45 sm:right-8 lg:right-[5%]">
+              <ImageCreditLine credit={coverCredit} />
+            </p>
+          ) : null}
         </header>
 
         <div className="px-6 py-16 sm:px-8 sm:py-20 lg:px-[5%] lg:py-28">
           <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-20">
             <div className="max-w-3xl">
               <p className="font-canela text-2xl leading-[1.35] text-neutral-900 sm:text-3xl">
+                {introLabel ? <strong className="font-semibold">{introLabel} </strong> : null}
                 {intro}
               </p>
+
+              {lead && lead.length > 0 ? (
+                <div className="text-base leading-relaxed text-neutral-600 sm:text-lg">
+                  {lead.map((paragraph) => (
+                    <p key={paragraph} className="mt-6">
+                      <RichInline text={paragraph} />
+                    </p>
+                  ))}
+                </div>
+              ) : null}
 
               <div className="mt-12 space-y-10 text-base leading-relaxed text-neutral-600 sm:text-lg">
                 {sections.map((section) => (
@@ -157,11 +222,13 @@ export default function ArticleTemplate({
                     <h2 className="font-canela text-3xl leading-tight text-neutral-900 sm:text-4xl">
                       {section.title}
                     </h2>
-                    {section.paragraphs.map((paragraph) => (
+                    {section.paragraphs?.map((paragraph) => (
                       <p key={paragraph} className="mt-5">
                         {paragraph}
                       </p>
                     ))}
+
+                    {section.blocks ? <ArticleRichText blocks={section.blocks} /> : null}
 
                     {section.figure ? (
                       <figure className="mt-8">
@@ -235,6 +302,63 @@ export default function ArticleTemplate({
                     ) : null}
                   </section>
                 ))}
+
+                {faq && faq.length > 0 ? (
+                  <section id="perguntas-frequentes" className="scroll-mt-28">
+                    <h2 className="font-canela text-3xl leading-tight text-neutral-900 sm:text-4xl">
+                      Perguntas frequentes
+                    </h2>
+                    <div className="mt-6 divide-y divide-neutral-200 border-y border-neutral-200">
+                      {faq.map((item) => (
+                        <div key={item.question} className="py-6">
+                          <h3 className="font-canela text-xl leading-tight text-neutral-900 sm:text-2xl">
+                            {item.question}
+                          </h3>
+                          <p className="mt-3">{item.answer}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                ) : null}
+
+                {notice ? (
+                  <p className="border-l-2 border-[#3A43E3] bg-neutral-50 px-5 py-4 text-sm italic leading-relaxed text-neutral-600">
+                    {notice}
+                  </p>
+                ) : null}
+
+                {cta ? (
+                  <section className="bg-[#101317] p-7 text-white sm:p-9">
+                    <h2 className="font-canela text-2xl leading-tight sm:text-3xl">{cta.title}</h2>
+                    <p className="mt-4 text-sm leading-relaxed text-white/75 sm:text-base [&_a]:text-white [&_a]:decoration-white/40">
+                      <RichInline text={cta.text} />
+                    </p>
+                    {cta.href && cta.label ? (
+                    <Link
+                      href={cta.href}
+                      className="mt-6 inline-flex items-center gap-2 bg-[#3A43E3] px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#2f37c4]"
+                    >
+                      {cta.label}
+                      <ArrowUpRightIcon className="h-3.5 w-3.5" />
+                    </Link>
+                    ) : null}
+                  </section>
+                ) : null}
+
+                {sources && sources.length > 0 ? (
+                  <section id="fontes" className="scroll-mt-28">
+                    <h2 className="font-canela text-2xl leading-tight text-neutral-900 sm:text-3xl">
+                      Fontes do artigo
+                    </h2>
+                    <ul className="mt-5 list-disc space-y-2 pl-6 text-sm leading-relaxed marker:text-[#3A43E3]">
+                      {sources.map((source) => (
+                        <li key={source} className="pl-1">
+                          <RichInline text={source} />
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ) : null}
               </div>
 
               <section className="mt-14 grid overflow-hidden bg-[#3A43E3] text-white sm:grid-cols-[1fr_0.8fr]">
@@ -270,7 +394,7 @@ export default function ArticleTemplate({
                 Neste artigo
               </p>
               <ol className="mt-5 space-y-3 text-sm leading-relaxed text-neutral-600">
-                {sections.slice(0, 4).map((section, index) => (
+                {sections.slice(0, tocLimit).map((section, index) => (
                   <li key={section.id}>
                     <a
                       href={`#${section.id}`}

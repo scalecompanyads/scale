@@ -49,6 +49,12 @@ const ROUTES: Entry[] = [
     priority: 0.6,
     lastModified: "2026-08-22T15:55:48-03:00",
   },
+  {
+    path: "/conteudos/trafego-pago-para-advogados-oab",
+    changeFrequency: "monthly",
+    priority: 0.6,
+    lastModified: "2026-12-15T12:25:04-03:00",
+  },
   { path: "/scale-advogados", changeFrequency: "monthly", priority: 0.5 },
   { path: "/politica-de-privacidade", changeFrequency: "yearly", priority: 0.3 },
   { path: "/termos-de-uso", changeFrequency: "yearly", priority: 0.3 },

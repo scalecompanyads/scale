@@ -19,13 +19,21 @@ export const metadata: Metadata = {
 
 const ARTICLES = [
   {
+    id: "trafego-pago-oab",
+    category: "Tráfego pago",
+    title: "Tráfego pago para advogados: o que a OAB permite",
+    text: "O que o Provimento 205/2021 permite e proíbe no Google Ads e no Instagram, com exemplos de anúncios, checklist e cuidados de LGPD.",
+    href: "/conteudos/trafego-pago-para-advogados-oab",
+    image: "/images/article-trafego-pago-oab/cover.jpg",
+    featured: true,
+  },
+  {
     id: "estrategia",
     category: "Estratégia",
     title: "A aquisição jurídica não pode depender apenas de indicação.",
     text: "O que muda quando o escritório passa a tratar aquisição como uma operação contínua, com canal, processo e acompanhamento.",
     href: "/conteudos/aquisicao-juridica-operacao-continua",
     image: "/images/article-acquisition-cover.png",
-    featured: true,
   },
   {
     id: "aquisicao-juridica",

@@ -124,6 +124,31 @@ export function breadcrumbSchema(trail: BreadcrumbStep[]) {
   };
 }
 
+type FaqItem = {
+  question: string;
+  /** Texto puro: o mesmo que aparece visível na página. */
+  answer: string;
+};
+
+/**
+ * FAQPage para artigos que têm uma seção de perguntas frequentes visível. As
+ * perguntas e respostas precisam ser as mesmas da página — o Google ignora (ou
+ * penaliza) FAQ marcada que o leitor não vê.
+ */
+export function faqSchema(path: string, items: FaqItem[]) {
+  return {
+    "@type": "FAQPage",
+    "@id": `${absoluteUrl(path)}#faq`,
+    isPartOf: { "@id": WEBSITE_ID },
+    inLanguage: "pt-BR",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}
+
 /**
  * Agrupa as entidades de uma página em um único bloco JSON-LD. Preferimos um
  * `@graph` a vários `<script>` soltos porque as referências por `@id` só se

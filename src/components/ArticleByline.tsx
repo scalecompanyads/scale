@@ -11,6 +11,8 @@ type ArticleBylineProps = {
   /** ISO 8601 — a data real de publicação, não a data do build. */
   publishedAt: string;
   updatedAt?: string;
+  /** Opcional, ex.: "Leitura de cerca de 14 minutos". */
+  readingTime?: string;
 };
 
 /**
@@ -22,6 +24,7 @@ type ArticleBylineProps = {
 export default function ArticleByline({
   publishedAt,
   updatedAt,
+  readingTime,
 }: ArticleBylineProps) {
   return (
     <p className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs uppercase tracking-wider text-white/50">
@@ -34,6 +37,12 @@ export default function ArticleByline({
           <span>
             Atualizado em <time dateTime={updatedAt}>{formatDate(updatedAt)}</time>
           </span>
+        </>
+      ) : null}
+      {readingTime ? (
+        <>
+          <span aria-hidden="true">·</span>
+          <span>{readingTime}</span>
         </>
       ) : null}
     </p>
