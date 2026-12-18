@@ -55,6 +55,12 @@ const ROUTES: Entry[] = [
     priority: 0.6,
     lastModified: "2026-12-15T12:25:04-03:00",
   },
+  {
+    path: "/conteudos/revisao-provimento-205",
+    changeFrequency: "monthly",
+    priority: 0.6,
+    lastModified: "2026-12-18T14:45:00-03:00",
+  },
   { path: "/scale-advogados", changeFrequency: "monthly", priority: 0.5 },
   { path: "/politica-de-privacidade", changeFrequency: "yearly", priority: 0.3 },
   { path: "/termos-de-uso", changeFrequency: "yearly", priority: 0.3 },

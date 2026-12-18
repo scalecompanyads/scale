@@ -8,14 +8,21 @@ import NewsletterForm from "@/components/NewsletterForm";
 import { StaggerGroup, StaggerItem } from "@/components/motion/Stagger";
 
 const FEATURED_ARTICLE = {
-  category: "Tráfego pago",
-  title: "Tráfego pago para advogados: o que a OAB permite",
-  text: "O que o Provimento 205/2021 permite e proíbe no Google Ads e no Instagram, com exemplos de anúncios, checklist e cuidados de LGPD.",
-  href: "/conteudos/trafego-pago-para-advogados-oab",
-  image: "/images/article-trafego-pago-oab/cover.jpg",
+  category: "Notícia",
+  title: "Revisão do Provimento 205: o que já se sabe e o que não muda",
+  text: "A OAB anunciou a fase final da revisão, mas ainda não publicou texto novo. O que não muda e o que revisar nas peças que estão no ar.",
+  href: "/conteudos/revisao-provimento-205",
+  image: "/images/article-revisao-provimento-205/cover.jpg",
 };
 
 const ARTICLES = [
+  {
+    category: "Tráfego pago",
+    title: "Tráfego pago para advogados: o que a OAB permite",
+    text: "O que o Provimento 205/2021 permite e proíbe no Google Ads e no Instagram, com exemplos de anúncios, checklist e cuidados de LGPD.",
+    href: "/conteudos/trafego-pago-para-advogados-oab",
+    image: "/images/article-trafego-pago-oab/cover.jpg",
+  },
   {
     category: "Estratégia",
     title: "A aquisição jurídica não pode depender apenas de indicação.",

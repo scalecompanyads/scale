@@ -19,13 +19,21 @@ export const metadata: Metadata = {
 
 const ARTICLES = [
   {
+    id: "revisao-provimento-205",
+    category: "Notícia",
+    title: "Revisão do Provimento 205: o que já se sabe e o que não muda",
+    text: "A OAB anunciou a fase final da revisão, mas ainda não publicou texto novo. O que não muda e o que revisar nas peças que estão no ar.",
+    href: "/conteudos/revisao-provimento-205",
+    image: "/images/article-revisao-provimento-205/cover.jpg",
+    featured: true,
+  },
+  {
     id: "trafego-pago-oab",
     category: "Tráfego pago",
     title: "Tráfego pago para advogados: o que a OAB permite",
     text: "O que o Provimento 205/2021 permite e proíbe no Google Ads e no Instagram, com exemplos de anúncios, checklist e cuidados de LGPD.",
     href: "/conteudos/trafego-pago-para-advogados-oab",
     image: "/images/article-trafego-pago-oab/cover.jpg",
-    featured: true,
   },
   {
     id: "estrategia",
