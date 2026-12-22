@@ -182,10 +182,10 @@ export default function ArticleTemplate({
               <span className="font-canela text-xs font-bold uppercase tracking-wider text-[#588DFF]">
                 {category}
               </span>
-              <h1 className="font-canela mt-5 text-5xl leading-[1.03] sm:text-6xl lg:text-7xl">
+              <h1 className="font-canela mt-5 text-[2rem] leading-[1.12] sm:text-6xl sm:leading-[1.03] lg:text-7xl lg:leading-[1.03]">
                 {title}
               </h1>
-              <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/70 sm:text-xl">
+              <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/70 sm:mt-8 sm:text-xl">
                 {description}
               </p>
               <ArticleByline publishedAt={publishedAt} updatedAt={updatedAt} readingTime={readingTime} />
@@ -203,7 +203,7 @@ export default function ArticleTemplate({
               min-width) estica a coluna e a página inteira ganha rolagem lateral. */}
           <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-20">
             <div className="min-w-0 max-w-3xl">
-              <p className="font-canela text-2xl leading-[1.35] text-neutral-900 sm:text-3xl">
+              <p className="font-canela text-xl leading-[1.35] text-neutral-900 sm:text-3xl">
                 {introLabel ? <strong className="font-semibold">{introLabel} </strong> : null}
                 {intro}
               </p>
@@ -221,7 +221,7 @@ export default function ArticleTemplate({
               <div className="mt-12 space-y-10 text-base leading-relaxed text-neutral-600 sm:text-lg">
                 {sections.map((section) => (
                   <section key={section.id} id={section.id} className="scroll-mt-28">
-                    <h2 className="font-canela text-3xl leading-tight text-neutral-900 sm:text-4xl">
+                    <h2 className="font-canela text-2xl leading-tight text-neutral-900 sm:text-4xl">
                       {section.title}
                     </h2>
                     {section.paragraphs?.map((paragraph) => (
@@ -263,7 +263,7 @@ export default function ArticleTemplate({
                               <span className={`font-canela text-xs font-bold tracking-wider ${isBlue ? "text-white/65" : "text-[#3A43E3]"}`}>
                                 {String(index + 1).padStart(2, "0")}
                               </span>
-                              <h3 className={`font-canela mt-5 text-2xl ${isBlue ? "text-white" : "text-neutral-900"}`}>
+                              <h3 className={`font-canela mt-5 text-xl sm:text-2xl ${isBlue ? "text-white" : "text-neutral-900"}`}>
                                 {card.title}
                               </h3>
                               <p className={`mt-3 text-sm leading-relaxed ${isBlue ? "text-white/80" : "text-neutral-600"}`}>
@@ -298,7 +298,7 @@ export default function ArticleTemplate({
                     ) : null}
 
                     {section.quote ? (
-                      <blockquote className="font-canela mt-8 text-2xl leading-[1.3] text-neutral-900 sm:text-3xl">
+                      <blockquote className="font-canela mt-8 text-xl leading-[1.3] text-neutral-900 sm:text-3xl">
                         “{section.quote}”
                       </blockquote>
                     ) : null}
@@ -307,13 +307,13 @@ export default function ArticleTemplate({
 
                 {faq && faq.length > 0 ? (
                   <section id="perguntas-frequentes" className="scroll-mt-28">
-                    <h2 className="font-canela text-3xl leading-tight text-neutral-900 sm:text-4xl">
+                    <h2 className="font-canela text-2xl leading-tight text-neutral-900 sm:text-4xl">
                       Perguntas frequentes
                     </h2>
                     <div className="mt-6 divide-y divide-neutral-200 border-y border-neutral-200">
                       {faq.map((item) => (
                         <div key={item.question} className="py-6">
-                          <h3 className="font-canela text-xl leading-tight text-neutral-900 sm:text-2xl">
+                          <h3 className="font-canela text-lg leading-tight text-neutral-900 sm:text-2xl">
                             {item.question}
                           </h3>
                           <p className="mt-3">{item.answer}</p>
@@ -331,7 +331,7 @@ export default function ArticleTemplate({
 
                 {cta ? (
                   <section className="bg-[#101317] p-7 text-white sm:p-9">
-                    <h2 className="font-canela text-2xl leading-tight sm:text-3xl">{cta.title}</h2>
+                    <h2 className="font-canela text-xl leading-tight sm:text-3xl">{cta.title}</h2>
                     <p className="mt-4 text-sm leading-relaxed text-white/75 sm:text-base [&_a]:text-white [&_a]:decoration-white/40">
                       <RichInline text={cta.text} />
                     </p>
@@ -344,7 +344,7 @@ export default function ArticleTemplate({
 
                 {sources && sources.length > 0 ? (
                   <section id="fontes" className="scroll-mt-28">
-                    <h2 className="font-canela text-2xl leading-tight text-neutral-900 sm:text-3xl">
+                    <h2 className="font-canela text-xl leading-tight text-neutral-900 sm:text-3xl">
                       Fontes do artigo
                     </h2>
                     <ul className="mt-5 list-disc space-y-2 pl-6 text-sm leading-relaxed marker:text-[#3A43E3]">
@@ -363,7 +363,7 @@ export default function ArticleTemplate({
                   <span className="font-canela text-xs font-bold uppercase tracking-wider text-white/65">
                     Conteúdos da Scale
                   </span>
-                  <h2 className="font-canela mt-4 text-3xl leading-[1.1] sm:text-4xl">
+                  <h2 className="font-canela mt-4 text-2xl leading-[1.1] sm:text-4xl">
                     Receba os próximos artigos antes de todo mundo.
                   </h2>
                   <p className="mt-4 text-sm leading-relaxed text-white/80">
@@ -416,7 +416,7 @@ export default function ArticleTemplate({
                 <span className="font-canela text-xs font-bold uppercase tracking-wider text-[#3A43E3]">
                   Continue lendo
                 </span>
-                <h2 className="font-canela mt-4 text-4xl leading-tight text-neutral-900 sm:text-5xl">
+                <h2 className="font-canela mt-4 text-3xl leading-tight text-neutral-900 sm:text-5xl">
                   Artigos relacionados
                 </h2>
               </div>
@@ -452,7 +452,7 @@ export default function ArticleTemplate({
                         <p className="text-xs font-semibold uppercase tracking-wider text-[#3A43E3]">
                           {article.category}
                         </p>
-                        <h3 className="font-canela mt-5 text-2xl leading-tight text-neutral-900">
+                        <h3 className="font-canela mt-5 text-xl leading-tight text-neutral-900 sm:text-2xl">
                           {article.title}
                         </h3>
                         <p className="mt-4 text-sm leading-relaxed text-neutral-600">

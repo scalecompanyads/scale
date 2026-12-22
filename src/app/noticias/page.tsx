@@ -116,7 +116,7 @@ export default function NewsPage() {
                   <p className="text-xs font-semibold uppercase tracking-wider text-white/65">
                     {FEATURED_ARTICLE.category}
                   </p>
-                  <h2 className="font-canela mt-5 text-4xl leading-tight sm:text-5xl lg:text-6xl">
+                  <h2 className="font-canela mt-5 text-[2rem] leading-tight sm:text-5xl lg:text-6xl">
                     {FEATURED_ARTICLE.title}
                   </h2>
                   <p className="mt-6 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
@@ -136,7 +136,7 @@ export default function NewsPage() {
                       <span className="font-canela text-xs font-bold uppercase tracking-wider text-[#3A43E3]">
                         Continue lendo
                       </span>
-                      <h2 id="outros-artigos" className="font-canela mt-4 text-4xl leading-tight text-neutral-900 sm:text-5xl">
+                      <h2 id="outros-artigos" className="font-canela mt-4 text-3xl leading-tight text-neutral-900 sm:text-5xl">
                         Outros artigos
                       </h2>
                     </div>
@@ -165,7 +165,7 @@ export default function NewsPage() {
                             <p className="text-xs font-semibold uppercase tracking-wider text-[#3A43E3]">
                               {article.category}
                             </p>
-                            <h3 className="font-canela mt-4 text-2xl leading-tight text-neutral-900">
+                            <h3 className="font-canela mt-4 text-xl leading-tight text-neutral-900 sm:text-2xl">
                               {article.title}
                             </h3>
                             <p className="mt-4 text-sm leading-relaxed text-neutral-600">{article.text}</p>

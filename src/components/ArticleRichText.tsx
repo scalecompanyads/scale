@@ -100,7 +100,7 @@ export default function ArticleRichText({ blocks }: { blocks: ArticleBlock[] }) 
             );
           case "h3":
             return (
-              <h3 key={index} className="font-canela mt-9 text-2xl leading-tight text-neutral-900 sm:text-[1.7rem]">
+              <h3 key={index} className="font-canela mt-9 text-xl leading-tight text-neutral-900 sm:text-[1.7rem]">
                 <RichInline text={block.text} />
               </h3>
             );
