@@ -19,13 +19,21 @@ export const metadata: Metadata = {
 
 const ARTICLES = [
   {
+    id: "google-meu-negocio",
+    category: "Tutorial",
+    title: "Google Meu Negócio para advogados: como configurar o Perfil da Empresa passo a passo",
+    text: "O Perfil da Empresa no Google em 10 passos, do cadastro à rotina de avaliações, dentro das diretrizes do Google e das regras da OAB.",
+    href: "/conteudos/google-meu-negocio-para-advogados",
+    image: "/images/article-google-meu-negocio/cover.jpg",
+    featured: true,
+  },
+  {
     id: "revisao-provimento-205",
     category: "Notícia",
     title: "Revisão do Provimento 205: o que já se sabe e o que não muda",
     text: "A OAB anunciou a fase final da revisão, mas ainda não publicou texto novo. O que não muda e o que revisar nas peças que estão no ar.",
     href: "/conteudos/revisao-provimento-205",
     image: "/images/article-revisao-provimento-205/cover.jpg",
-    featured: true,
   },
   {
     id: "trafego-pago-oab",
