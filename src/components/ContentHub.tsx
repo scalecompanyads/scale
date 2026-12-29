@@ -8,14 +8,21 @@ import NewsletterForm from "@/components/NewsletterForm";
 import { StaggerGroup, StaggerItem } from "@/components/motion/Stagger";
 
 const FEATURED_ARTICLE = {
-  category: "Notícia",
-  title: "IA na advocacia: o que a OAB já decidiu em 2026 e como aplicar no escritório",
-  text: "Recomendação 001/2024, Plano Nacional e Resolução 16/2026: o que a OAB decidiu sobre IA e o que muda no escritório e no marketing.",
-  href: "/conteudos/ia-na-advocacia-oab",
-  image: "/images/article-ia-na-advocacia/cover.jpg",
+  category: "Tutorial",
+  title: "ChatGPT para advogados: como usar com segurança sem expor dados de clientes",
+  text: "Passo a passo para usar ChatGPT e Claude com sigilo: configurações de privacidade, anonimização, prompts seguros e o que a OAB recomenda.",
+  href: "/conteudos/chatgpt-para-advogados",
+  image: "/images/article-chatgpt-para-advogados/cover.jpg",
 };
 
 const ARTICLES = [
+  {
+    category: "Notícia",
+    title: "IA na advocacia: o que a OAB já decidiu em 2026 e como aplicar no escritório",
+    text: "Recomendação 001/2024, Plano Nacional e Resolução 16/2026: o que a OAB decidiu sobre IA e o que muda no escritório e no marketing.",
+    href: "/conteudos/ia-na-advocacia-oab",
+    image: "/images/article-ia-na-advocacia/cover.jpg",
+  },
   {
     category: "Tutorial",
     title: "Google Meu Negócio para advogados: como configurar o Perfil da Empresa passo a passo",
